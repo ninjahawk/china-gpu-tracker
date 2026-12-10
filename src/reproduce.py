@@ -39,7 +39,8 @@ def main():
                        "source": source})
 
     # --- 1. what an L20D is -------------------------------------------------------------
-    ncu = [o for o in obs if o["kind"] == "ncu_device"]
+    # only the original wiki tree; schema_discussion/ etc. hold byte-identical copies
+    ncu = [o for o in obs if o["kind"] == "ncu_device" and o["file"].startswith("kernel_wiki/")]
     sig = Counter((o["name"], o["cc"], o["sm_count"], o["total_memory"], o["pci_device_id"],
                    o["pci_subsys_id"], o["pci_ext_device_id"]) for o in ncu)
     (name, cc, sms, mem, dev, sub, ext), n = sig.most_common(1)[0]
@@ -93,15 +94,18 @@ def main():
 
     # --- 3. census size ------------------------------------------------------------------------
     ncu_dirs = {os.path.dirname(o["file"]) for o in ncu}
-    ts = [o for o in obs if o["finished_at"]]
-    add("n-uuids", "87 different GPU UUIDs in the snapshot",
-        f"{len(gpus)} distinct UUIDs ({sum(1 for r in gpus if r['hosts'])} with a host name, "
-        f"{sum(1 for r in gpus if r['pci_buses'])} with a PCI bus)",
-        len(gpus) == 87, "data/derived/gpus.csv")
+    ts = {(o["file"], o["uuid"]) for o in obs if o["finished_at"] and o["file"].startswith("kernel_wiki/")}
+    u1030 = {o["uuid"] for o in obs if o["uuid"] and "aka-cuda-operators-20261030" in o["file"]}
+    extra = {g["uuid"] for g in gpus} - u1030
+    add("n-uuids", "87 different GPU UUIDs (in the 2026-10-30 kernel wiki)",
+        f"{len(u1030)} distinct UUIDs in the 2026-10-30 wiki; {len(extra)} more appear only in nvidia-smi "
+        f"output of the 2026-10-21 validation runs, for {len(gpus)} in the whole snapshot",
+        len(u1030) == 87, "data/derived/observations.csv")
+    n1030 = sum(1 for d in ncu_dirs if "20261030" in d)
     add("n-captures", "20 profile captures",
-        f"{len(ncu_dirs)} ncu capture folders ({sum(1 for d in ncu_dirs if '20261030' in d)} in the 2026-10-30 wiki, "
-        f"{sum(1 for d in ncu_dirs if '20261019' in d)} in the 2026-10-19 wiki); {len(ts)} records carry a finished_at timestamp",
-        "PARTIAL" if len(ncu_dirs) != 20 else True, "KernelSchema ncu folders")
+        f"{n1030} Nsight capture folders in the 2026-10-30 wiki (plus {len(ncu_dirs) - n1030} in the 2026-10-19 wiki); "
+        f"{len(ts)} of them carry start/finish timestamps",
+        n1030 == 20, "KernelSchema ncu folders")
     labels = Counter(r["gpu_label"] for r in hosts)
     clusters = Counter(r["cluster"] for r in hosts)
     add("all-l20d", "All hosts are L20D-labelled Agate pods",

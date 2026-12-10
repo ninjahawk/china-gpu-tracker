@@ -22,7 +22,9 @@ TAR = os.path.join(ROOT, "data", "raw", "evidence", "kernelschema_gpu_records.ta
 OUT = os.path.join(ROOT, "data", "derived")
 
 UUID_RE = re.compile(r"(?:GPU-)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})")
-GPU_UUID_TEXT_RE = re.compile(r"GPU-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})")
+GPU_UUID_TEXT_RE = re.compile(r"GPU-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})")
+# nvidia-smi --query-gpu=name,uuid,... rows
+SMI_ROW_RE = re.compile(r"(NVIDIA [A-Za-z0-9 ]+?)\s*,\s*GPU-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})")
 BUS_RE = re.compile(r"GPU ([0-9A-Fa-f]{8}):([0-9A-Fa-f]{2}):([0-9A-Fa-f]{2})\.(\d)")
 HOST_RE = re.compile(r"agate-[a-z0-9]+-asi-[a-z0-9-]+-worker-[a-z0-9]{5}")
 
@@ -140,18 +142,27 @@ def main():
             "pci_subsys_id": "%08X" % int(a.get("device__attribute_gpu_pci_sub_system_id", "0") or 0),
         })
 
-    # pass 3: free-text GPU-<uuid> mentions that no structured record covered
-    seen = {o["uuid"] for o in obs}
+    # pass 3: nvidia-smi query output embedded as text ("NVIDIA L20D, GPU-<uuid>, ..."),
+    # one row per (file, uuid) so that re-sightings in other runs count as recaptures
+    blank = {"host": "", "pci_bus": "", "sm_count": "", "cpu_affinity": "", "driver": "",
+             "job_id": "", "started_at": "", "finished_at": "", "total_memory": "", "cc": "",
+             "pci_device_id": "", "pci_ext_device_id": "", "pci_subsys_id": ""}
     for path, text in files.items():
-        for m in GPU_UUID_TEXT_RE.finditer(text.lower()):
-            u = m.group(1)
-            if u not in seen:
+        got = set()
+        for m in SMI_ROW_RE.finditer(text):
+            u = m.group(2).lower()
+            if u not in got:
+                got.add(u)
+                obs.append({"file": path, "snapshot": snapshot_of(path), "kind": "smi_text",
+                            "uuid": u, "name": m.group(1).strip(), **blank})
+        # any other GPU-<uuid> string not covered by a structured record or an smi row
+        seen = {o["uuid"] for o in obs}
+        for m in GPU_UUID_TEXT_RE.finditer(text):
+            u = m.group(1).lower()
+            if u not in seen and u not in got:
+                got.add(u)
                 obs.append({"file": path, "snapshot": snapshot_of(path), "kind": "text_only",
-                            "uuid": u, "name": "", "host": "", "pci_bus": "", "sm_count": "",
-                            "cpu_affinity": "", "driver": "", "job_id": "", "started_at": "",
-                            "finished_at": "", "total_memory": "", "cc": "", "pci_device_id": "",
-                            "pci_ext_device_id": "", "pci_subsys_id": ""})
-                seen.add(u)
+                            "uuid": u, "name": "", **blank})
 
     # host strings that appear in text without a UUID next to them
     host_text = defaultdict(set)

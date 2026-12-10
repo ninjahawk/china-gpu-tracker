@@ -2,7 +2,7 @@
  {
   "id": "L20D-signature",
   "claim": "L20D reports CC 10.3, 148 SMs, 287,428,771,840 B, PCI id 0x26BA10DE / subsystem 0x1957, extended id 0x3182",
-  "ours": "211 ncu device records, 1 distinct signature(s): NVIDIA L20D, CC 10.3, 148 SMs, 287,428,771,840 B, id 0x26BA10DE, subsys 0x1957, ext 0x3182",
+  "ours": "201 ncu device records, 1 distinct signature(s): NVIDIA L20D, CC 10.3, 148 SMs, 287,428,771,840 B, id 0x26BA10DE, subsys 0x1957, ext 0x3182",
   "status": "MATCH",
   "source": "KernelSchema ncu/*.csv"
  },
@@ -43,16 +43,16 @@
  },
  {
   "id": "n-uuids",
-  "claim": "87 different GPU UUIDs in the snapshot",
-  "ours": "87 distinct UUIDs (48 with a host name, 38 with a PCI bus)",
+  "claim": "87 different GPU UUIDs (in the 2026-10-30 kernel wiki)",
+  "ours": "87 distinct UUIDs in the 2026-10-30 wiki; 3 more appear only in nvidia-smi output of the 2026-10-21 validation runs, for 90 in the whole snapshot",
   "status": "MATCH",
-  "source": "data/derived/gpus.csv"
+  "source": "data/derived/observations.csv"
  },
  {
   "id": "n-captures",
   "claim": "20 profile captures",
-  "ours": "22 ncu capture folders (21 in the 2026-10-30 wiki, 1 in the 2026-10-19 wiki); 21 records carry a finished_at timestamp",
-  "status": "PARTIAL",
+  "ours": "20 Nsight capture folders in the 2026-10-30 wiki (plus 1 in the 2026-10-19 wiki); 20 of them carry start/finish timestamps",
+  "status": "MATCH",
   "source": "KernelSchema ncu folders"
  },
  {

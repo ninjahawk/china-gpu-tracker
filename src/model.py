@@ -14,8 +14,9 @@ Quantities
 3. Pool estimate       the benchmark platform hands jobs GPUs from a shared pool.
                        How often the same UUID comes back is a capture-recapture
                        experiment: few repeats => a large pool. Estimators:
-                         - Chao1 (bias-corrected): a lower-bound-type estimator that
-                           stays valid when some GPUs are drawn more often than others;
+                         - Chao2 (bias-corrected, incidence form): with independent
+                           occasions it is a lower-bound-type estimator under unequal
+                           draw rates; negatively dependent draws (batches) push it up;
                          - uniform-pool simulation (each benchmark draws its k GPUs
                            uniformly from N, no repeats within one benchmark);
                          - the same with unequal draw propensities (gamma, CV 0.5/1.0);
@@ -46,8 +47,17 @@ def load():
 
 
 def benchmark_of(path):
+    """Capture occasion a file belongs to, or None. Only the original wiki tree counts
+    (schema_discussion/ etc. hold byte-identical copies)."""
+    if not path.startswith("kernel_wiki/"):
+        return None
     m = re.search(r"aka-cuda-operators-20261030/operators/(.+?)/performance", path)
-    return m.group(1) if m else None
+    if m:
+        return "1030:" + m.group(1)
+    m = re.search(r"aka-four-problems-20261019/validation-20261021/results/([^/]+?)(?:\.job\.json|\.submission\.json|\.submission\.log)?/", path + "/")
+    if m and m.group(1) not in ("latest_collection.log",):
+        return "1021:" + m.group(1)
+    return None
 
 
 def occasions(obs, kinds=None, drop=()):
@@ -65,11 +75,14 @@ def freq(occ):
     return len(c), sum(len(s) for s in occ.values()), Counter(c.values())
 
 
-def chao1(S, f):
-    f1, f2 = f.get(1, 0), f.get(2, 0)
-    est = S + f1 * (f1 - 1) / (2 * (f2 + 1))
-    var = (f1 * (f1 - 1) / (2 * (f2 + 1)) + f1 * (2 * f1 - 1) ** 2 / (4 * (f2 + 1) ** 2)
-           + f1 ** 2 * (f1 - 1) ** 2 * f2 / (4 * (f2 + 1) ** 4))
+def chao2(S, f, m):
+    """Bias-corrected Chao2 for incidence data over m occasions (Chao 1987; EstimateS form).
+    f[k] = number of boards seen on exactly k occasions."""
+    q1, q2 = f.get(1, 0), f.get(2, 0)
+    a = (m - 1) / m
+    est = S + a * q1 * (q1 - 1) / (2 * (q2 + 1))
+    var = (a * q1 * (q1 - 1) / (2 * (q2 + 1)) + a ** 2 * q1 * (2 * q1 - 1) ** 2 / (4 * (q2 + 1) ** 2)
+           + a ** 2 * q1 ** 2 * q2 * (q1 - 1) ** 2 / (4 * (q2 + 1) ** 4))
     T = est - S
     if T <= 0:
         return est, S, S
@@ -124,7 +137,7 @@ def pool_estimate(ks, S, rng, cv=0.0, reps=2000):
 def chapman(n1, n2, m):
     N = (n1 + 1) * (n2 + 1) / (m + 1) - 1
     var = (n1 + 1) * (n2 + 1) * (n1 - m) * (n2 - m) / ((m + 1) ** 2 * (m + 2))
-    # log-normal style interval on the unobserved part (Chao 1987, as for Chao1)
+    # log-normal style interval on the unobserved part (Chao 1987, as for Chao2)
     S = n1 + n2 - m
     T = N - S
     C = math.exp(1.96 * math.sqrt(math.log(1 + var / T ** 2)))
@@ -167,23 +180,26 @@ def main():
     # ---------------- capture-recapture ----------------
     occ = occasions(obs)
     S, D, f = freq(occ)
+    M = len(occ)
     ks = [len(s) for s in occ.values()]
-    ch = chao1(S, f)
+    ch = chao2(S, f, M)
     uni = pool_estimate(ks, S, rng)
     het05 = pool_estimate(ks, S, rng, cv=0.5)
     het10 = pool_estimate(ks, S, rng, cv=1.0)
     host_occ = occasions(obs, kinds={"env_host"})
-    dev_occ = {b: s for b, s in occ.items() if b not in host_occ}
+    dev_occ = {b: s for b, s in occ.items() if b not in host_occ and b.startswith("1030:")}
     n1 = len(set().union(*host_occ.values()))
     n2 = len(set().union(*dev_occ.values()))
-    m = len(set().union(*host_occ.values()) & set().union(*dev_occ.values()))
-    cp = chapman(n1, n2, m)
+    mm = len(set().union(*host_occ.values()) & set().union(*dev_occ.values()))
+    cp = chapman(n1, n2, mm)
     out["capture"] = {
-        "benchmarks": len(occ), "draws": D, "distinct": S, "repeat_draws": D - S,
+        "occasions": M, "occasions_1030": sum(b.startswith("1030:") for b in occ),
+        "occasions_1021": sum(b.startswith("1021:") for b in occ),
+        "draws": D, "distinct": S, "repeat_draws": D - S,
         "freq": {str(k): v for k, v in sorted(f.items())},
-        "chao1": {"point": ch[0], "lo95": ch[1], "hi95": ch[2]},
+        "chao2": {"point": ch[0], "lo95": ch[1], "hi95": ch[2]},
         "uniform": uni, "gamma_cv0.5": het05, "gamma_cv1.0": het10,
-        "chapman": {"n1": n1, "n2": n2, "m": m, "point": cp[0], "lo95": cp[1], "hi95": cp[2]},
+        "chapman": {"n1": n1, "n2": n2, "m": mm, "point": cp[0], "lo95": cp[1], "hi95": cp[2]},
     }
 
     # concurrency: Nsight captures carry start/finish times; the scheduler cannot give one
@@ -203,26 +219,40 @@ def main():
                           "peak_simultaneous": peak, "started_within_15s": first_burst,
                           "first_start_unix": starts[0], "last_finish_unix": max(b for _, b, _ in iv.values())}
 
-    # variant: the timed captures overlap, i.e. they were drawn together without replacement;
-    # treat them as one capture occasion instead of one per benchmark
-    timed = defaultdict(set)
-    for o in obs:
-        b = benchmark_of(o["file"])
-        if b and o["finished_at"]:
-            timed[b].add(o["uuid"])
-    occ_c = {b: s - timed.get(b, set()) for b, s in occ.items()}
-    occ_c = {b: s for b, s in occ_c.items() if s}
-    occ_c["timed-capture-batch"] = set().union(*timed.values())
-    S_c, _, f_c = freq(occ_c)
-    ch_c = chao1(S_c, f_c)
-    uni_c = pool_estimate([len(s) for s in occ_c.values()], S_c, rng)
-    out["capture"]["batch_as_one_occasion"] = {"chao1": ch_c[0], "chao1_lo95": ch_c[1], "chao1_hi95": ch_c[2],
-                                               "uniform": uni_c["point"], "freq": {str(k): v for k, v in sorted(f_c.items())}}
+    # dependence variants: draws made together (one batch) cannot repeat a board, so they are
+    # one draw-without-replacement occasion rather than several independent ones
+    def merged(groups):
+        o2 = {}
+        for b, s_ in occ.items():
+            g = next((name for name, pred in groups if pred(b)), None)
+            o2.setdefault(g or b, set()).update(s_)
+        return o2
 
-    # central estimate = Chao1; range = widest of the 95% intervals of the defensible estimators
-    lo = min(ch[1], uni["lo95"])
-    hi = max(ch[2], uni["hi95"])
-    out["central"] = {"estimator": "Chao1 (bias-corrected)", "point": ch[0], "lo95": lo, "hi95": hi}
+    timed = {b for b, _ in iv}
+    variants = {
+        "timed": ("Overlapping timed captures as one occasion", merged([("timed", lambda b: b in timed)])),
+        "nsight": ("Whole 10-29 Nsight batch (both arms) as one occasion",
+                   merged([("nsight", lambda b: b in dev_occ)])),
+        "v1021": ("10-21 validation runs as one occasion", merged([("v1021", lambda b: b.startswith("1021:"))])),
+        "both": ("Both batches as one occasion each",
+                 merged([("nsight", lambda b: b in dev_occ), ("v1021", lambda b: b.startswith("1021:"))])),
+    }
+    var_out = {}
+    for key, (label, o2) in variants.items():
+        S2, _, f2 = freq(o2)
+        c2 = chao2(S2, f2, len(o2))
+        var_out[key] = {"label": label, "occasions": len(o2), "freq": {str(k): v for k, v in sorted(f2.items())},
+                        "point": c2[0], "lo95": c2[1], "hi95": c2[2]}
+    out["capture"]["dependence_variants"] = var_out
+
+    # central = Chao2 on independent benchmark occasions; range = envelope of the 95% intervals
+    # of Chao2 under every dependence assumption and of the uniform-pool simulation
+    pts = [ch[0]] + [v["point"] for v in var_out.values()]
+    lo = min([ch[1], uni["lo95"]] + [v["lo95"] for v in var_out.values()])
+    hi = max([ch[2], uni["hi95"]] + [v["hi95"] for v in var_out.values()])
+    out["central"] = {"estimator": "Chao2 (bias-corrected)", "point": ch[0],
+                      "point_min": min(pts + [uni["point"]]), "point_max": max(pts + [uni["point"]]),
+                      "lo95": lo, "hi95": hi}
 
     # ---------------- sensitivity ----------------
     rows = []
@@ -230,27 +260,26 @@ def main():
     def row(name, floor, est, note):
         rows.append({"assumption": name, "floor": floor, "central": est, "note": note})
 
-    row("Baseline", out["floors"]["installed_floor"], ch[0], "87 UUIDs, 8-GPU servers, Chao1 over 44 benchmarks")
+    row("Baseline", out["floors"]["installed_floor"], ch[0],
+        f"{S_all} UUIDs, 8-GPU servers, Chao2 over {M} occasions")
     row("Servers not fully populated / not 8-GPU", S_all, ch[0], "installed floor falls back to the observed count")
     row("Only site-attested GPUs count as 'in China'", out["floors"]["mainland_site_attested"], None,
-        "40 Ulanqab + 8 'sh' pods; the other 39 share the platform but name no site")
+        f"{out['floors']['ulanqab_attested']} Ulanqab + {site.get('sh', 0)} 'sh' pods; the rest share the platform but name no site")
     row("'sh' is not a mainland site", out["floors"]["ulanqab_attested"], None, "Ulanqab only (site code na130 confirmed)")
     drop4 = {g["uuid"] for g in gpus if not g["names"] and not g["sm_counts"]}
     occ4 = occasions(obs, drop=drop4)
     S4, _, f4 = freq(occ4)
-    row("Drop the 4 UUIDs that carry no device name / SM count",
+    row(f"Drop the {len(drop4)} UUIDs that carry no device name / SM count",
         max(math.ceil(S4 / GPUS_PER_SERVER), servers_bus) * GPUS_PER_SERVER,
-        chao1(S4, f4)[0], f"{S4} UUIDs remain")
-    S_h, _, f_h = freq(host_occ)
-    row("Host-record benchmarks only", None, chao1(S_h, f_h)[0], f"{S_h} UUIDs, freq {dict(f_h)}")
-    S_d, _, f_d = freq(dev_occ)
-    row("Device-record benchmarks only", None, chao1(S_d, f_d)[0], f"{S_d} UUIDs, freq {dict(f_d)}")
-    row("Overlapping timed captures as one draw-without-replacement occasion", None, ch_c[0],
-        f"Chao1 95%: {ch_c[1]:.0f}-{ch_c[2]:.0f}; uniform-pool simulation {uni_c['point']:.0f}")
-    row("Uniform pool (every GPU equally likely)", None, uni["point"], f"95%: {uni['lo95']:.0f}-{uni['hi95']:.0f}")
-    row("Unequal propensities, CV 0.5", None, het05["point"], f"95%: {het05['lo95']:.0f}-{het05['hi95']:.0f}")
-    row("Unequal propensities, CV 1.0", None, het10["point"], f"95%: {het10['lo95']:.0f}-{het10['hi95']:.0f}")
-    row("Two pipelines as independent samples (Chapman)", None, cp[0], f"n1={n1}, n2={n2}, overlap={m}")
+        chao2(S4, f4, len(occ4))[0], f"{S4} UUIDs remain")
+    for key in ("timed", "nsight", "v1021", "both"):
+        v = var_out[key]
+        row(v["label"], None, v["point"], f"Chao2 95%: {v['lo95']:.0f}-{v['hi95']:.0f}; {v['occasions']} occasions")
+    row("Uniform pool, simulated benchmark design", None, uni["point"], f"95%: {uni['lo95']:.0f}-{uni['hi95']:.0f}")
+    row("Uneven use across boards, CV 0.5 (upper-side scenario)", None, het05["point"], f"95%: {het05['lo95']:.0f}-{het05['hi95']:.0f}")
+    row("Uneven use across boards, CV 1.0 (upper-side scenario)", None, het10["point"], f"95%: {het10['lo95']:.0f}-{het10['hi95']:.0f}")
+    row("Two pipelines as independent samples, Chapman (upper-side scenario)", None, cp[0],
+        f"n1={n1}, n2={n2}, overlap={mm}; pipelines partly use different pools, which inflates this")
     out["sensitivity"] = rows
 
     # ---------------- documented counts (other classes; not UUID-based) ----------------
@@ -265,15 +294,19 @@ def main():
     gh = os.path.join(DER, "github_uuids.csv")
     if os.path.exists(gh):
         rows_gh = list(csv.DictReader(open(gh)))
-        by = defaultdict(set)
-        repos = defaultdict(set)
+        by, repos, posts = defaultdict(set), defaultdict(set), defaultdict(set)
+        unlinked = set()
         for r in rows_gh:
-            if r["class"]:
+            if r["codename"]:  # only boards reporting under a disguised name count
                 by[r["class"]].add(r["uuid"])
                 repos[r["class"]].add(r["repo"])
+                posts[r["class"]].add(r["url"])
+            elif r["class"]:
+                unlinked.add(r["uuid"])
         ks_uuids = {g["uuid"] for g in gpus}
-        out["github"] = {c: {"uuids": len(s), "repos": len(repos[c]),
+        out["github"] = {c: {"uuids": len(s), "repos": len(repos[c]), "posts": len(posts[c]),
                              "overlap_with_kernelschema": len(s & ks_uuids)} for c, s in sorted(by.items())}
+        out["github_true_name_only"] = len(unlinked)
 
     json.dump(out, open(os.path.join(RES, "model.json"), "w"), indent=1, default=float)
 
@@ -288,11 +321,14 @@ def main():
     print(f"observed {fl['observed_uuids']} UUIDs; sites {fl['observed_by_site']}; buses {fl['pci_bus_counts']}")
     print(f"servers >= {fl['servers_floor']} {fl['servers_floor_parts']} -> installed floor {fl['installed_floor']}")
     c = out["capture"]
-    print(f"capture: {c['benchmarks']} benchmarks, {c['draws']} draws, {c['distinct']} distinct, freq {c['freq']}")
-    print(f"  chao1 {ch[0]:.0f} ({ch[1]:.0f}-{ch[2]:.0f}); uniform {uni['point']:.0f} ({uni['lo95']}-{uni['hi95']}); "
+    print(f"capture: {c['occasions']} occasions ({c['occasions_1030']}+{c['occasions_1021']}), {c['draws']} draws, "
+          f"{c['distinct']} distinct, freq {c['freq']}")
+    print(f"  chao2 {ch[0]:.0f} ({ch[1]:.0f}-{ch[2]:.0f}); uniform {uni['point']:.0f} ({uni['lo95']}-{uni['hi95']}); "
           f"cv0.5 {het05['point']:.0f}; cv1.0 {het10['point']:.0f}; chapman {cp[0]:.0f} ({cp[1]:.0f}-{cp[2]:.0f})")
+    for kk, v in var_out.items():
+        print(f"  variant {kk}: {v['point']:.0f} ({v['lo95']:.0f}-{v['hi95']:.0f}) occ={v['occasions']} f={v['freq']}")
     print(f"central {out['central']}")
-    print(f"concurrency {out['concurrency']}; batch variant chao1 {ch_c[0]:.0f}, uniform {uni_c['point']:.0f}")
+    print(f"concurrency {out['concurrency']}")
     if "github" in out:
         print("github:", out["github"])
 

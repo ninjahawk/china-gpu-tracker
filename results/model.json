@@ -1,9 +1,9 @@
 {
  "floors": {
-  "observed_uuids": 87,
+  "observed_uuids": 90,
   "observed_by_site": {
    "wlcb": 40,
-   "unattributed": 39,
+   "unattributed": 42,
    "sh": 8
   },
   "observed_by_cluster": {
@@ -24,889 +24,891 @@
    "EB": 5
   },
   "distinct_buses": 8,
-  "servers_floor": 11,
+  "servers_floor": 12,
   "servers_floor_parts": {
-   "pigeonhole": 11,
+   "pigeonhole": 12,
    "max_same_bus": 8,
    "per_cluster_sum": 7
   },
-  "installed_floor": 88,
+  "installed_floor": 96,
   "mainland_site_attested": 48,
   "ulanqab_attested": 40
  },
  "capture": {
-  "benchmarks": 44,
-  "draws": 105,
-  "distinct": 87,
-  "repeat_draws": 18,
+  "occasions": 49,
+  "occasions_1030": 44,
+  "occasions_1021": 5,
+  "draws": 111,
+  "distinct": 90,
+  "repeat_draws": 21,
   "freq": {
-   "1": 72,
-   "2": 12,
-   "3": 3
+   "1": 74,
+   "2": 11,
+   "3": 5
   },
-  "chao1": {
-   "point": 283.61538461538464,
-   "lo95": 185.49819771510082,
-   "hi95": 479.4702214275035
+  "chao2": {
+   "point": 310.48979591836735,
+   "lo95": 199.57711759108474,
+   "hi95": 533.6669915478658
   },
   "uniform": {
-   "point": 265.2658111824015,
-   "lo95": 193.0,
-   "hi95": 429.0,
+   "point": 249.3670237540754,
+   "lo95": 176.0,
+   "hi95": 365.0,
    "curve": [
     {
-     "N": 87,
-     "mean_S": 61.4315
+     "N": 90,
+     "mean_S": 64.253
     },
     {
-     "N": 93,
-     "mean_S": 63.489
+     "N": 96,
+     "mean_S": 66.271
     },
     {
-     "N": 98,
-     "mean_S": 64.9275
+     "N": 102,
+     "mean_S": 68.213
     },
     {
-     "N": 105,
-     "mean_S": 66.829
+     "N": 108,
+     "mean_S": 69.7785
     },
     {
-     "N": 111,
-     "mean_S": 68.321
+     "N": 115,
+     "mean_S": 71.7325
     },
     {
-     "N": 118,
-     "mean_S": 70.071
+     "N": 122,
+     "mean_S": 73.448
     },
     {
-     "N": 126,
-     "mean_S": 71.6885
+     "N": 130,
+     "mean_S": 74.982
     },
     {
-     "N": 134,
-     "mean_S": 73.1905
+     "N": 138,
+     "mean_S": 76.749
     },
     {
-     "N": 142,
-     "mean_S": 74.7265
+     "N": 146,
+     "mean_S": 78.1645
     },
     {
-     "N": 151,
-     "mean_S": 76.1665
+     "N": 156,
+     "mean_S": 79.948
     },
     {
-     "N": 161,
-     "mean_S": 77.646
+     "N": 165,
+     "mean_S": 81.1925
     },
     {
-     "N": 171,
-     "mean_S": 78.8995
+     "N": 176,
+     "mean_S": 82.9955
     },
     {
-     "N": 182,
-     "mean_S": 80.083
+     "N": 187,
+     "mean_S": 84.092
     },
     {
-     "N": 193,
-     "mean_S": 81.446
+     "N": 199,
+     "mean_S": 85.549
     },
     {
-     "N": 205,
-     "mean_S": 82.5695
+     "N": 211,
+     "mean_S": 86.6915
     },
     {
-     "N": 218,
-     "mean_S": 83.7355
+     "N": 224,
+     "mean_S": 88.0525
     },
     {
-     "N": 232,
-     "mean_S": 84.8135
+     "N": 238,
+     "mean_S": 89.1865
     },
     {
-     "N": 247,
-     "mean_S": 85.859
+     "N": 253,
+     "mean_S": 90.26
     },
     {
-     "N": 263,
-     "mean_S": 86.8455
+     "N": 269,
+     "mean_S": 91.384
     },
     {
-     "N": 279,
-     "mean_S": 87.9365
+     "N": 286,
+     "mean_S": 92.328
     },
     {
-     "N": 297,
-     "mean_S": 88.8035
+     "N": 304,
+     "mean_S": 93.397
     },
     {
-     "N": 316,
-     "mean_S": 89.6055
+     "N": 323,
+     "mean_S": 94.357
     },
     {
-     "N": 336,
-     "mean_S": 90.5755
+     "N": 343,
+     "mean_S": 95.148
     },
     {
-     "N": 357,
-     "mean_S": 91.2255
+     "N": 365,
+     "mean_S": 96.02
     },
     {
-     "N": 379,
-     "mean_S": 91.9495
+     "N": 388,
+     "mean_S": 96.8325
     },
     {
-     "N": 403,
-     "mean_S": 92.68
+     "N": 412,
+     "mean_S": 97.495
     },
     {
-     "N": 429,
-     "mean_S": 93.3055
+     "N": 438,
+     "mean_S": 98.3515
     },
     {
-     "N": 456,
-     "mean_S": 94.0185
+     "N": 466,
+     "mean_S": 98.97
     },
     {
-     "N": 485,
-     "mean_S": 94.7365
+     "N": 495,
+     "mean_S": 99.7025
     },
     {
-     "N": 516,
-     "mean_S": 95.188
+     "N": 526,
+     "mean_S": 100.405
     },
     {
-     "N": 548,
-     "mean_S": 95.6735
+     "N": 559,
+     "mean_S": 100.828
     },
     {
-     "N": 583,
-     "mean_S": 96.2035
+     "N": 594,
+     "mean_S": 101.5295
     },
     {
-     "N": 620,
-     "mean_S": 96.7525
+     "N": 631,
+     "mean_S": 102.1285
     },
     {
-     "N": 659,
-     "mean_S": 97.24
+     "N": 671,
+     "mean_S": 102.449
     },
     {
-     "N": 701,
-     "mean_S": 97.6
+     "N": 713,
+     "mean_S": 102.9985
     },
     {
-     "N": 745,
-     "mean_S": 98.1
+     "N": 758,
+     "mean_S": 103.374
     },
     {
-     "N": 792,
-     "mean_S": 98.5365
+     "N": 805,
+     "mean_S": 103.8965
     },
     {
-     "N": 842,
-     "mean_S": 98.834
+     "N": 856,
+     "mean_S": 104.3155
     },
     {
-     "N": 896,
-     "mean_S": 99.181
+     "N": 909,
+     "mean_S": 104.5745
     },
     {
-     "N": 952,
-     "mean_S": 99.5625
+     "N": 966,
+     "mean_S": 104.974
     },
     {
-     "N": 1012,
-     "mean_S": 99.8775
+     "N": 1027,
+     "mean_S": 105.242
     },
     {
-     "N": 1077,
-     "mean_S": 100.159
+     "N": 1091,
+     "mean_S": 105.5935
     },
     {
-     "N": 1145,
-     "mean_S": 100.4825
+     "N": 1160,
+     "mean_S": 105.922
     },
     {
-     "N": 1217,
-     "mean_S": 100.687
+     "N": 1233,
+     "mean_S": 106.346
     },
     {
-     "N": 1294,
-     "mean_S": 100.9285
+     "N": 1310,
+     "mean_S": 106.521
     },
     {
-     "N": 1376,
-     "mean_S": 101.1855
+     "N": 1392,
+     "mean_S": 106.7815
     },
     {
-     "N": 1463,
-     "mean_S": 101.411
+     "N": 1480,
+     "mean_S": 106.999
     },
     {
-     "N": 1556,
-     "mean_S": 101.597
+     "N": 1573,
+     "mean_S": 107.2735
     },
     {
-     "N": 1654,
-     "mean_S": 101.7955
+     "N": 1671,
+     "mean_S": 107.46
     },
     {
-     "N": 1759,
-     "mean_S": 102.032
+     "N": 1776,
+     "mean_S": 107.633
     },
     {
-     "N": 1870,
-     "mean_S": 102.0715
+     "N": 1888,
+     "mean_S": 107.8265
     },
     {
-     "N": 1988,
-     "mean_S": 102.361
+     "N": 2006,
+     "mean_S": 108.082
     },
     {
-     "N": 2114,
-     "mean_S": 102.559
+     "N": 2132,
+     "mean_S": 108.2645
     },
     {
-     "N": 2248,
-     "mean_S": 102.6945
+     "N": 2266,
+     "mean_S": 108.4075
     },
     {
-     "N": 2390,
-     "mean_S": 102.734
+     "N": 2408,
+     "mean_S": 108.577
     },
     {
-     "N": 2542,
-     "mean_S": 102.9295
+     "N": 2559,
+     "mean_S": 108.669
     },
     {
-     "N": 2702,
-     "mean_S": 103.0115
+     "N": 2720,
+     "mean_S": 108.8
     },
     {
-     "N": 2873,
-     "mean_S": 103.1785
+     "N": 2890,
+     "mean_S": 108.952
     },
     {
-     "N": 3055,
-     "mean_S": 103.242
+     "N": 3072,
+     "mean_S": 109.04
     },
     {
-     "N": 3248,
-     "mean_S": 103.3325
+     "N": 3264,
+     "mean_S": 109.1105
     },
     {
-     "N": 3454,
-     "mean_S": 103.462
+     "N": 3469,
+     "mean_S": 109.264
     },
     {
-     "N": 3673,
-     "mean_S": 103.5725
+     "N": 3687,
+     "mean_S": 109.394
     },
     {
-     "N": 3905,
-     "mean_S": 103.6525
+     "N": 3918,
+     "mean_S": 109.497
     },
     {
-     "N": 4152,
-     "mean_S": 103.681
+     "N": 4164,
+     "mean_S": 109.558
     },
     {
-     "N": 4415,
-     "mean_S": 103.8015
+     "N": 4426,
+     "mean_S": 109.676
     },
     {
-     "N": 4694,
-     "mean_S": 103.878
+     "N": 4703,
+     "mean_S": 109.722
     },
     {
-     "N": 4991,
-     "mean_S": 103.961
+     "N": 4999,
+     "mean_S": 109.8035
     },
     {
-     "N": 5307,
-     "mean_S": 103.9545
+     "N": 5312,
+     "mean_S": 109.8635
     },
     {
-     "N": 5643,
-     "mean_S": 104.0465
+     "N": 5646,
+     "mean_S": 109.9615
     },
     {
      "N": 6000,
-     "mean_S": 104.121
+     "mean_S": 110.051
     }
    ]
   },
   "gamma_cv0.5": {
-   "point": 325.16349809885935,
-   "lo95": 218.0,
-   "hi95": 485.0,
+   "point": 298.73636363636365,
+   "lo95": 224.0,
+   "hi95": 495.0,
    "curve": [
     {
-     "N": 87,
-     "mean_S": 57.374
+     "N": 90,
+     "mean_S": 59.854
     },
     {
-     "N": 93,
-     "mean_S": 59.118
+     "N": 96,
+     "mean_S": 62.182
     },
     {
-     "N": 98,
-     "mean_S": 60.782
+     "N": 102,
+     "mean_S": 63.64
     },
     {
-     "N": 105,
-     "mean_S": 62.49
+     "N": 108,
+     "mean_S": 65.254
     },
     {
-     "N": 111,
-     "mean_S": 64.08
+     "N": 115,
+     "mean_S": 67.292
     },
     {
-     "N": 118,
-     "mean_S": 65.778
+     "N": 122,
+     "mean_S": 69.048
     },
     {
-     "N": 126,
-     "mean_S": 67.622
+     "N": 130,
+     "mean_S": 70.418
     },
     {
-     "N": 134,
-     "mean_S": 69.042
+     "N": 138,
+     "mean_S": 72.226
     },
     {
-     "N": 142,
-     "mean_S": 70.676
+     "N": 146,
+     "mean_S": 74.068
     },
     {
-     "N": 151,
-     "mean_S": 71.88
+     "N": 156,
+     "mean_S": 75.336
     },
     {
-     "N": 161,
-     "mean_S": 73.632
+     "N": 165,
+     "mean_S": 76.956
     },
     {
-     "N": 171,
-     "mean_S": 74.958
+     "N": 176,
+     "mean_S": 78.656
     },
     {
-     "N": 182,
-     "mean_S": 76.122
+     "N": 187,
+     "mean_S": 80.084
     },
     {
-     "N": 193,
-     "mean_S": 77.406
+     "N": 199,
+     "mean_S": 81.182
     },
     {
-     "N": 205,
-     "mean_S": 78.89
+     "N": 211,
+     "mean_S": 83.006
     },
     {
-     "N": 218,
-     "mean_S": 80.036
+     "N": 224,
+     "mean_S": 84.06
     },
     {
-     "N": 232,
-     "mean_S": 81.102
+     "N": 238,
+     "mean_S": 85.452
     },
     {
-     "N": 247,
-     "mean_S": 82.578
+     "N": 253,
+     "mean_S": 86.536
     },
     {
-     "N": 263,
-     "mean_S": 83.678
+     "N": 269,
+     "mean_S": 88.042
     },
     {
-     "N": 279,
-     "mean_S": 84.786
+     "N": 286,
+     "mean_S": 89.066
     },
     {
-     "N": 297,
-     "mean_S": 85.826
+     "N": 304,
+     "mean_S": 90.386
     },
     {
-     "N": 316,
-     "mean_S": 86.518
+     "N": 323,
+     "mean_S": 91.21
     },
     {
-     "N": 336,
-     "mean_S": 87.57
+     "N": 343,
+     "mean_S": 91.984
     },
     {
-     "N": 357,
-     "mean_S": 88.546
+     "N": 365,
+     "mean_S": 93.028
     },
     {
-     "N": 379,
-     "mean_S": 89.512
+     "N": 388,
+     "mean_S": 93.678
     },
     {
-     "N": 403,
-     "mean_S": 90.21
+     "N": 412,
+     "mean_S": 94.864
     },
     {
-     "N": 429,
-     "mean_S": 91.082
+     "N": 438,
+     "mean_S": 95.384
     },
     {
-     "N": 456,
-     "mean_S": 91.926
+     "N": 466,
+     "mean_S": 96.496
     },
     {
-     "N": 485,
-     "mean_S": 92.422
+     "N": 495,
+     "mean_S": 97.44
     },
     {
-     "N": 516,
-     "mean_S": 93.242
+     "N": 526,
+     "mean_S": 97.992
     },
     {
-     "N": 548,
-     "mean_S": 93.746
+     "N": 559,
+     "mean_S": 98.668
     },
     {
-     "N": 583,
-     "mean_S": 94.228
+     "N": 594,
+     "mean_S": 99.676
     },
     {
-     "N": 620,
-     "mean_S": 94.798
+     "N": 631,
+     "mean_S": 100.242
     },
     {
-     "N": 659,
-     "mean_S": 95.592
+     "N": 671,
+     "mean_S": 100.676
     },
     {
-     "N": 701,
-     "mean_S": 95.828
+     "N": 713,
+     "mean_S": 101.114
     },
     {
-     "N": 745,
-     "mean_S": 96.672
+     "N": 758,
+     "mean_S": 101.784
     },
     {
-     "N": 792,
-     "mean_S": 96.958
+     "N": 805,
+     "mean_S": 102.326
     },
     {
-     "N": 842,
-     "mean_S": 97.434
+     "N": 856,
+     "mean_S": 102.526
     },
     {
-     "N": 896,
-     "mean_S": 97.88
+     "N": 909,
+     "mean_S": 103.242
     },
     {
-     "N": 952,
-     "mean_S": 98.36
+     "N": 966,
+     "mean_S": 103.518
     },
     {
-     "N": 1012,
-     "mean_S": 98.61
+     "N": 1027,
+     "mean_S": 103.91
     },
     {
-     "N": 1077,
-     "mean_S": 99.154
+     "N": 1091,
+     "mean_S": 104.352
     },
     {
-     "N": 1145,
-     "mean_S": 99.264
+     "N": 1160,
+     "mean_S": 104.82
     },
     {
-     "N": 1217,
-     "mean_S": 99.58
+     "N": 1233,
+     "mean_S": 104.942
     },
     {
-     "N": 1294,
-     "mean_S": 100.058
+     "N": 1310,
+     "mean_S": 105.55
     },
     {
-     "N": 1376,
-     "mean_S": 100.292
+     "N": 1392,
+     "mean_S": 105.822
     },
     {
-     "N": 1463,
-     "mean_S": 100.566
+     "N": 1480,
+     "mean_S": 106.188
     },
     {
-     "N": 1556,
-     "mean_S": 100.758
+     "N": 1573,
+     "mean_S": 106.438
     },
     {
-     "N": 1654,
-     "mean_S": 101.218
+     "N": 1671,
+     "mean_S": 106.532
     },
     {
-     "N": 1759,
-     "mean_S": 101.172
+     "N": 1776,
+     "mean_S": 106.898
     },
     {
-     "N": 1870,
-     "mean_S": 101.648
+     "N": 1888,
+     "mean_S": 107.114
     },
     {
-     "N": 1988,
-     "mean_S": 101.682
+     "N": 2006,
+     "mean_S": 107.392
     },
     {
-     "N": 2114,
-     "mean_S": 101.902
+     "N": 2132,
+     "mean_S": 107.568
     },
     {
-     "N": 2248,
-     "mean_S": 102.048
+     "N": 2266,
+     "mean_S": 107.718
     },
     {
-     "N": 2390,
-     "mean_S": 102.094
+     "N": 2408,
+     "mean_S": 107.81
     },
     {
-     "N": 2542,
-     "mean_S": 102.44
+     "N": 2559,
+     "mean_S": 108.096
     },
     {
-     "N": 2702,
-     "mean_S": 102.49
+     "N": 2720,
+     "mean_S": 108.4
     },
     {
-     "N": 2873,
-     "mean_S": 102.696
+     "N": 2890,
+     "mean_S": 108.448
     },
     {
-     "N": 3055,
-     "mean_S": 102.79
+     "N": 3072,
+     "mean_S": 108.688
     },
     {
-     "N": 3248,
-     "mean_S": 102.93
+     "N": 3264,
+     "mean_S": 108.838
     },
     {
-     "N": 3454,
-     "mean_S": 103.12
+     "N": 3469,
+     "mean_S": 108.826
     },
     {
-     "N": 3673,
-     "mean_S": 103.24
+     "N": 3687,
+     "mean_S": 109.006
     },
     {
-     "N": 3905,
-     "mean_S": 103.28
+     "N": 3918,
+     "mean_S": 109.118
     },
     {
-     "N": 4152,
-     "mean_S": 103.366
+     "N": 4164,
+     "mean_S": 109.25
     },
     {
-     "N": 4415,
-     "mean_S": 103.456
+     "N": 4426,
+     "mean_S": 109.236
     },
     {
-     "N": 4694,
-     "mean_S": 103.548
+     "N": 4703,
+     "mean_S": 109.456
     },
     {
-     "N": 4991,
-     "mean_S": 103.724
+     "N": 4999,
+     "mean_S": 109.548
     },
     {
-     "N": 5307,
-     "mean_S": 103.746
+     "N": 5312,
+     "mean_S": 109.622
     },
     {
-     "N": 5643,
-     "mean_S": 103.856
+     "N": 5646,
+     "mean_S": 109.67
     },
     {
      "N": 6000,
-     "mean_S": 103.934
+     "mean_S": 109.77
     }
    ]
   },
   "gamma_cv1.0": {
-   "point": 496.15999999999985,
-   "lo95": 316.0,
-   "hi95": 792.0,
+   "point": 461.69672131147524,
+   "lo95": 323.0,
+   "hi95": 758.0,
    "curve": [
     {
-     "N": 87,
-     "mean_S": 48.282
+     "N": 90,
+     "mean_S": 50.502
     },
     {
-     "N": 93,
-     "mean_S": 50.35
+     "N": 96,
+     "mean_S": 52.216
     },
     {
-     "N": 98,
-     "mean_S": 51.71
+     "N": 102,
+     "mean_S": 53.924
     },
     {
-     "N": 105,
-     "mean_S": 53.186
+     "N": 108,
+     "mean_S": 55.296
     },
     {
-     "N": 111,
-     "mean_S": 54.856
+     "N": 115,
+     "mean_S": 57.558
     },
     {
-     "N": 118,
-     "mean_S": 56.48
+     "N": 122,
+     "mean_S": 58.99
     },
     {
-     "N": 126,
-     "mean_S": 57.942
+     "N": 130,
+     "mean_S": 60.61
     },
     {
-     "N": 134,
-     "mean_S": 59.792
+     "N": 138,
+     "mean_S": 62.3
     },
     {
-     "N": 142,
-     "mean_S": 60.872
+     "N": 146,
+     "mean_S": 63.874
     },
     {
-     "N": 151,
-     "mean_S": 62.662
+     "N": 156,
+     "mean_S": 65.28
     },
     {
-     "N": 161,
-     "mean_S": 64.208
+     "N": 165,
+     "mean_S": 67.314
     },
     {
-     "N": 171,
-     "mean_S": 65.414
+     "N": 176,
+     "mean_S": 68.672
     },
     {
-     "N": 182,
-     "mean_S": 67.542
+     "N": 187,
+     "mean_S": 70.142
     },
     {
-     "N": 193,
-     "mean_S": 68.692
+     "N": 199,
+     "mean_S": 71.856
     },
     {
-     "N": 205,
-     "mean_S": 70.126
+     "N": 211,
+     "mean_S": 73.678
     },
     {
-     "N": 218,
-     "mean_S": 71.576
+     "N": 224,
+     "mean_S": 74.844
     },
     {
-     "N": 232,
-     "mean_S": 72.916
+     "N": 238,
+     "mean_S": 76.422
     },
     {
-     "N": 247,
-     "mean_S": 74.306
+     "N": 253,
+     "mean_S": 77.938
     },
     {
-     "N": 263,
-     "mean_S": 75.658
+     "N": 269,
+     "mean_S": 79.258
     },
     {
-     "N": 279,
-     "mean_S": 77.126
+     "N": 286,
+     "mean_S": 80.358
     },
     {
-     "N": 297,
-     "mean_S": 78.648
+     "N": 304,
+     "mean_S": 81.916
     },
     {
-     "N": 316,
-     "mean_S": 79.344
+     "N": 323,
+     "mean_S": 83.248
     },
     {
-     "N": 336,
-     "mean_S": 80.308
+     "N": 343,
+     "mean_S": 84.476
     },
     {
-     "N": 357,
-     "mean_S": 81.78
+     "N": 365,
+     "mean_S": 85.638
     },
     {
-     "N": 379,
-     "mean_S": 82.586
+     "N": 388,
+     "mean_S": 86.83
     },
     {
-     "N": 403,
-     "mean_S": 83.536
+     "N": 412,
+     "mean_S": 87.812
     },
     {
-     "N": 429,
-     "mean_S": 85.122
+     "N": 438,
+     "mean_S": 89.174
     },
     {
-     "N": 456,
-     "mean_S": 85.896
+     "N": 466,
+     "mean_S": 90.15
     },
     {
-     "N": 485,
-     "mean_S": 86.73
+     "N": 495,
+     "mean_S": 90.84
     },
     {
-     "N": 516,
-     "mean_S": 87.48
+     "N": 526,
+     "mean_S": 92.054
     },
     {
-     "N": 548,
-     "mean_S": 88.572
+     "N": 559,
+     "mean_S": 92.904
     },
     {
-     "N": 583,
-     "mean_S": 89.468
+     "N": 594,
+     "mean_S": 93.866
     },
     {
-     "N": 620,
-     "mean_S": 89.87
+     "N": 631,
+     "mean_S": 94.806
     },
     {
-     "N": 659,
-     "mean_S": 90.61
+     "N": 671,
+     "mean_S": 95.596
     },
     {
-     "N": 701,
-     "mean_S": 91.922
+     "N": 713,
+     "mean_S": 96.148
     },
     {
-     "N": 745,
-     "mean_S": 92.144
+     "N": 758,
+     "mean_S": 96.758
     },
     {
-     "N": 792,
-     "mean_S": 93.298
+     "N": 805,
+     "mean_S": 97.668
     },
     {
-     "N": 842,
-     "mean_S": 93.696
+     "N": 856,
+     "mean_S": 98.644
     },
     {
-     "N": 896,
-     "mean_S": 94.38
+     "N": 909,
+     "mean_S": 99.324
     },
     {
-     "N": 952,
-     "mean_S": 94.766
+     "N": 966,
+     "mean_S": 99.94
     },
     {
-     "N": 1012,
-     "mean_S": 95.264
+     "N": 1027,
+     "mean_S": 100.292
     },
     {
-     "N": 1077,
-     "mean_S": 95.91
+     "N": 1091,
+     "mean_S": 101.284
     },
     {
-     "N": 1145,
-     "mean_S": 96.428
+     "N": 1160,
+     "mean_S": 101.264
     },
     {
-     "N": 1217,
-     "mean_S": 96.866
+     "N": 1233,
+     "mean_S": 102.054
     },
     {
-     "N": 1294,
-     "mean_S": 97.16
+     "N": 1310,
+     "mean_S": 102.37
     },
     {
-     "N": 1376,
-     "mean_S": 97.626
+     "N": 1392,
+     "mean_S": 103.118
     },
     {
-     "N": 1463,
-     "mean_S": 98.162
+     "N": 1480,
+     "mean_S": 103.228
     },
     {
-     "N": 1556,
-     "mean_S": 98.402
+     "N": 1573,
+     "mean_S": 103.868
     },
     {
-     "N": 1654,
-     "mean_S": 98.716
+     "N": 1671,
+     "mean_S": 104.134
     },
     {
-     "N": 1759,
-     "mean_S": 99.196
+     "N": 1776,
+     "mean_S": 104.63
     },
     {
-     "N": 1870,
-     "mean_S": 99.364
+     "N": 1888,
+     "mean_S": 105.07
     },
     {
-     "N": 1988,
-     "mean_S": 99.904
+     "N": 2006,
+     "mean_S": 105.374
     },
     {
-     "N": 2114,
-     "mean_S": 100.158
+     "N": 2132,
+     "mean_S": 105.43
     },
     {
-     "N": 2248,
-     "mean_S": 100.47
+     "N": 2266,
+     "mean_S": 105.818
     },
     {
-     "N": 2390,
-     "mean_S": 100.732
+     "N": 2408,
+     "mean_S": 106.348
     },
     {
-     "N": 2542,
-     "mean_S": 100.84
+     "N": 2559,
+     "mean_S": 106.432
     },
     {
-     "N": 2702,
-     "mean_S": 101.324
+     "N": 2720,
+     "mean_S": 106.884
     },
     {
-     "N": 2873,
-     "mean_S": 101.372
+     "N": 2890,
+     "mean_S": 107.012
     },
     {
-     "N": 3055,
-     "mean_S": 101.558
+     "N": 3072,
+     "mean_S": 107.278
     },
     {
-     "N": 3248,
-     "mean_S": 101.736
+     "N": 3264,
+     "mean_S": 107.498
     },
     {
-     "N": 3454,
-     "mean_S": 101.916
+     "N": 3469,
+     "mean_S": 107.622
     },
     {
-     "N": 3673,
-     "mean_S": 102.146
+     "N": 3687,
+     "mean_S": 107.876
     },
     {
-     "N": 3905,
-     "mean_S": 102.378
+     "N": 3918,
+     "mean_S": 107.942
     },
     {
-     "N": 4152,
-     "mean_S": 102.35
+     "N": 4164,
+     "mean_S": 108.214
     },
     {
-     "N": 4415,
-     "mean_S": 102.408
+     "N": 4426,
+     "mean_S": 108.476
     },
     {
-     "N": 4694,
-     "mean_S": 102.89
+     "N": 4703,
+     "mean_S": 108.44
     },
     {
-     "N": 4991,
-     "mean_S": 102.92
+     "N": 4999,
+     "mean_S": 108.55
     },
     {
-     "N": 5307,
-     "mean_S": 102.934
+     "N": 5312,
+     "mean_S": 108.734
     },
     {
-     "N": 5643,
-     "mean_S": 103.086
+     "N": 5646,
+     "mean_S": 108.892
     },
     {
      "N": 6000,
-     "mean_S": 103.33
+     "mean_S": 109.042
     }
    ]
   },
@@ -918,15 +920,54 @@
    "lo95": 263.7410433938339,
    "hi95": 1176.1729436667792
   },
-  "batch_as_one_occasion": {
-   "chao1": 306.0,
-   "chao1_lo95": 195.62879440786705,
-   "chao1_hi95": 528.512770729292,
-   "uniform": 269.43827751196176,
-   "freq": {
-    "1": 73,
-    "2": 11,
-    "3": 3
+  "dependence_variants": {
+   "timed": {
+    "label": "Overlapping timed captures as one occasion",
+    "occasions": 30,
+    "freq": {
+     "1": 76,
+     "2": 9,
+     "3": 5
+    },
+    "point": 365.5,
+    "lo95": 223.3271581305955,
+    "hi95": 659.2782405641228
+   },
+   "nsight": {
+    "label": "Whole 10-29 Nsight batch (both arms) as one occasion",
+    "occasions": 25,
+    "freq": {
+     "1": 77,
+     "2": 8,
+     "3": 5
+    },
+    "point": 402.1066666666667,
+    "lo95": 238.44367612305882,
+    "hi95": 746.2123353575876
+   },
+   "v1021": {
+    "label": "10-21 validation runs as one occasion",
+    "occasions": 45,
+    "freq": {
+     "1": 74,
+     "2": 12,
+     "3": 4
+    },
+    "point": 293.15213675213676,
+    "lo95": 192.20183665452305,
+    "hi95": 493.8165263748456
+   },
+   "both": {
+    "label": "Both batches as one occasion each",
+    "occasions": 21,
+    "freq": {
+     "1": 77,
+     "2": 9,
+     "3": 4
+    },
+    "point": 368.66666666666663,
+    "lo95": 225.09143552467148,
+    "hi95": 664.833710290458
    }
   }
  },
@@ -939,29 +980,31 @@
   "last_finish_unix": 1793245480.0507755
  },
  "central": {
-  "estimator": "Chao1 (bias-corrected)",
-  "point": 283.61538461538464,
-  "lo95": 185.49819771510082,
-  "hi95": 479.4702214275035
+  "estimator": "Chao2 (bias-corrected)",
+  "point": 310.48979591836735,
+  "point_min": 249.3670237540754,
+  "point_max": 402.1066666666667,
+  "lo95": 176.0,
+  "hi95": 746.2123353575876
  },
  "sensitivity": [
   {
    "assumption": "Baseline",
-   "floor": 88,
-   "central": 283.61538461538464,
-   "note": "87 UUIDs, 8-GPU servers, Chao1 over 44 benchmarks"
+   "floor": 96,
+   "central": 310.48979591836735,
+   "note": "90 UUIDs, 8-GPU servers, Chao2 over 49 occasions"
   },
   {
    "assumption": "Servers not fully populated / not 8-GPU",
-   "floor": 87,
-   "central": 283.61538461538464,
+   "floor": 90,
+   "central": 310.48979591836735,
    "note": "installed floor falls back to the observed count"
   },
   {
    "assumption": "Only site-attested GPUs count as 'in China'",
    "floor": 48,
    "central": null,
-   "note": "40 Ulanqab + 8 'sh' pods; the other 39 share the platform but name no site"
+   "note": "40 Ulanqab + 8 'sh' pods; the rest share the platform but name no site"
   },
   {
    "assumption": "'sh' is not a mainland site",
@@ -972,50 +1015,56 @@
   {
    "assumption": "Drop the 4 UUIDs that carry no device name / SM count",
    "floor": 88,
-   "central": 278.5,
-   "note": "83 UUIDs remain"
+   "central": 306.77479338842977,
+   "note": "86 UUIDs remain"
   },
   {
-   "assumption": "Host-record benchmarks only",
+   "assumption": "Overlapping timed captures as one occasion",
    "floor": null,
-   "central": 153.85714285714286,
-   "note": "48 UUIDs, freq {1: 39, 3: 3, 2: 6}"
+   "central": 365.5,
+   "note": "Chao2 95%: 223-659; 30 occasions"
   },
   {
-   "assumption": "Device-record benchmarks only",
+   "assumption": "Whole 10-29 Nsight batch (both arms) as one occasion",
    "floor": null,
-   "central": 227.25,
-   "note": "42 UUIDs, freq {1: 39, 2: 3}"
+   "central": 402.1066666666667,
+   "note": "Chao2 95%: 238-746; 25 occasions"
   },
   {
-   "assumption": "Overlapping timed captures as one draw-without-replacement occasion",
+   "assumption": "10-21 validation runs as one occasion",
    "floor": null,
-   "central": 306.0,
-   "note": "Chao1 95%: 196-529; uniform-pool simulation 269"
+   "central": 293.15213675213676,
+   "note": "Chao2 95%: 192-494; 45 occasions"
   },
   {
-   "assumption": "Uniform pool (every GPU equally likely)",
+   "assumption": "Both batches as one occasion each",
    "floor": null,
-   "central": 265.2658111824015,
-   "note": "95%: 193-429"
+   "central": 368.66666666666663,
+   "note": "Chao2 95%: 225-665; 21 occasions"
   },
   {
-   "assumption": "Unequal propensities, CV 0.5",
+   "assumption": "Uniform pool, simulated benchmark design",
    "floor": null,
-   "central": 325.16349809885935,
-   "note": "95%: 218-485"
+   "central": 249.3670237540754,
+   "note": "95%: 176-365"
   },
   {
-   "assumption": "Unequal propensities, CV 1.0",
+   "assumption": "Uneven use across boards, CV 0.5 (upper-side scenario)",
    "floor": null,
-   "central": 496.15999999999985,
-   "note": "95%: 316-792"
+   "central": 298.73636363636365,
+   "note": "95%: 224-495"
   },
   {
-   "assumption": "Two pipelines as independent samples (Chapman)",
+   "assumption": "Uneven use across boards, CV 1.0 (upper-side scenario)",
+   "floor": null,
+   "central": 461.69672131147524,
+   "note": "95%: 323-758"
+  },
+  {
+   "assumption": "Two pipelines as independent samples, Chapman (upper-side scenario)",
    "floor": null,
    "central": 525.75,
-   "note": "n1=48, n2=42, overlap=3"
+   "note": "n1=48, n2=42, overlap=3; pipelines partly use different pools, which inflates this"
   }
  ],
  "documented": [
@@ -1049,15 +1098,12 @@
   }
  ],
  "github": {
-  "GB200": {
-   "uuids": 4,
-   "repos": 1,
-   "overlap_with_kernelschema": 0
-  },
   "H200": {
    "uuids": 13,
    "repos": 3,
+   "posts": 6,
    "overlap_with_kernelschema": 0
   }
- }
+ },
+ "github_true_name_only": 4
 }

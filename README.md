@@ -8,7 +8,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Data](https://img.shields.io/badge/Data-public_GitHub-181717?logo=github&logoColor=white)](data/raw/MANIFEST.json)
-[![Reproduction](https://img.shields.io/badge/Reproduction-17%2F19_match-2ea44f)](results/reproduction.md)
+[![Reproduction](https://img.shields.io/badge/Reproduction-18%2F19_match-2ea44f)](results/reproduction.md)
 [![Review](https://img.shields.io/badge/Adversarial_review-logged-e8a13c)](review/REVIEW-LOG.md)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -20,13 +20,14 @@
 
 ## Headline
 
-> **At least 87 physically distinct NVIDIA B300 GPUs** appear by board UUID in one public snapshot
+> **At least 90 physically distinct NVIDIA B300 GPUs** appear by board UUID in one public snapshot
 > of Alibaba's internal kernel wiki, all reporting under the disguised name "L20D". 48 of them are
 > attributed by host name to mainland clusters (40 in Ulanqab, Inner Mongolia; 8 in an `sh` cluster).
-> Because they sit in 8-GPU servers, at least **11 servers / 88 B300s** must be installed.
+> Because they sit in 8-GPU servers, at least **12 servers / 96 B300s** must be installed.
 >
-> How often the same board comes back across benchmarks says the pool those benchmarks draw from
-> holds **about 280 B300s (95% range 185–479)**, and more if some boards are used more than others.
+> How often the same board comes back across benchmark runs says the pool those runs draw from
+> holds **about 310 B300s (95% interval 200–534)**. Depending on how much the runs' draws depend on
+> each other, the point estimate moves between 249 and 402 (widest interval 176–746).
 
 These are floors on what one company's one benchmarking platform touched over a few weeks, not an
 estimate of China's national stock. Read *What this cannot see* before quoting them.
@@ -48,7 +49,7 @@ A comment under the post suggested the obvious next step: a GPU UUID is burned i
 does that, end to end:
 
 1. **Reproduce** every factual claim in the post from the primary sources, fetched fresh, with our
-   own parser (17 of 19 checks match; the two gaps are explained below).
+   own parser (18 of 19 checks match; the one gap is explained below).
 2. **Count** distinct UUIDs, by GPU class and by site.
 3. **Bound** the installed hardware using server geometry (8 GPUs per server, 8 distinct PCI slots).
 4. **Estimate** the size of the pool the benchmarks draw from with capture-recapture statistics,
@@ -58,14 +59,15 @@ does that, end to end:
 
 ## What the data shows
 
-**1. Every "L20D" is the same B300 part.** All 211 Nsight Compute device records in the snapshot
+**1. Every "L20D" is the same B300 part.** All 201 Nsight Compute device records in the wiki
 carry one identical signature: compute capability 10.3, 148 SMs, 287,428,771,840 bytes of memory,
 PCI ID `0x26BA10DE` (the L20's) with extended ID `0x3182`, which NVIDIA's own driver 580.105.08
 chip list names *NVIDIA B300 SXM6 AC*. Memory clock × bus width gives 7,672 GB/s.
 
-**2. 87 distinct boards, and the census is not saturating.** 105 GPU assignments across 44
-benchmarks landed on 87 different UUIDs; 72 boards were seen once, 12 twice, 3 three times. If the
-pool were small, the curve below would bend flat as boards repeat. It barely bends. The platform
+**2. 90 distinct boards, and the census is not saturating.** 111 GPU assignments across 49
+benchmark runs (44 in the 2026-10-30 wiki, 5 validation runs from 2026-10-21) landed on 90 different
+UUIDs; 74 boards were seen in one run, 11 in two, 5 in three. If the pool were small, the curve below
+would bend flat as boards repeat. It barely bends. The platform
 also hands out many boards at once: on 29 October at 03:34 UTC, 16 profiling jobs started within
 15 seconds on 16 different B300s, and all 16 were running at the same moment.
 
@@ -82,16 +84,18 @@ clusters (`asi-wlcb-lj-01`, `asi-wlcb-ai-infra-lj-01`) and 8 in `asi-sh-ai-infra
 
 | Class (disguised name) | Hard floor: distinct UUIDs | Where the UUIDs come from | Site attested | Documented in text (not UUID) |
 |---|---:|---|---|---|
-| **B300** (`L20D`) | **87** (≥ 88 installed) | Alibaba kernel-wiki snapshot | 40 Ulanqab, 8 `sh`, 39 not named | 16 (2 servers × 8, rtp-llm handoff) |
-| **H200** (`H20D`, `H20Z`, `L20X`) | **13** | 4 public issues / PRs (vLLM, vLLM-Omni) | no | – |
-| **GB200** (`L20A`) | **4** | 1 public issue (dcgm-exporter) | no | 32 (gc-moe benchmark doc) |
+| **B300** (`L20D`) | **90** (≥ 96 installed) | Alibaba kernel-wiki snapshot | 40 Ulanqab, 8 `sh`, 42 not named | 16 (2 servers × 8, rtp-llm handoff) |
+| **H200** (`H20D`, `H20Z`, `L20X`) | **13** | 6 public issues / PRs in 3 repositories | no | – |
+| **GB200** (`L20A`) | 0 | – | – | 32 (gc-moe benchmark doc) |
 | **B200** (`L20C`) | 0 | – | – | 8 (rtp-llm decode doc) |
 | **H100** (`L20Z`) | 0 | – | – | 8 (gc-moe benchmark doc) |
 
 Only the B300 row is located. The other disguised names are China-market labels, but the same
 naming scheme is also used on Alibaba hardware abroad (the post notes GB300 pools in Johor), so a
-disguised name alone does not prove a location. Documented counts are text claims in the same
-repositories and may overlap the UUID counts; they are never added to them.
+disguised name alone does not prove a location. Only boards that report a disguised name are
+counted; 4 GB200 UUIDs in a public issue that report the true name are left out. Documented counts
+are text claims in the same repositories and may overlap the UUID counts; they are never added to
+them.
 
 ## Method
 
@@ -105,7 +109,8 @@ public sources (fetch.py, pinned commits, sha256 + fetch time in data/raw/MANIFE
   └─ Alibaba Cloud region table       na130 = cn-wulanchabu (Ulanqab)
         │
 extract.py      JSON environment records + Nsight CSV device attributes
-                → observations.csv (441 rows) → gpus.csv (87 UUIDs) → hosts.csv (48 pods)
+                + nvidia-smi rows embedded in run logs
+                → observations.csv (465 rows) → gpus.csv (90 UUIDs) → hosts.csv (48 pods)
 reproduce.py    19 checks of the post's claims → results/reproduction.md
 census_github.py  GitHub issue search for each disguised name → github_uuids.csv
 model.py        floors, server packing, capture-recapture, sensitivity → results/model.json
@@ -113,26 +118,31 @@ figures.py      → figures/*.png          check_readme.py → every README numb
 ```
 
 **Identity.** A UUID (`GPU-xxxxxxxx-…`) is NVIDIA's per-board identifier. Two records with the same
-UUID are one board; two UUIDs are two boards. Each of the 87 UUIDs maps to exactly one PCI bus and at
-most one host, so there is no sign of reused or synthetic IDs.
+UUID are one board; two UUIDs are two boards. No UUID maps to more than one PCI bus or more than
+one host, so there is no sign of reused or synthetic IDs.
 
 **Installed floor.** HGX B300 servers hold 8 GPUs (the rtp-llm handoff says "每台8×B300", 8 × B300
-per machine). 87 boards need at least ⌈87/8⌉ = 11 servers; the 8 boards on bus `0x68` need at least 8;
-the three clusters need at least 4 + 2 + 1 = 7. The binding constraint is 11 servers, so at least 88
+per machine). 90 boards need at least ⌈90/8⌉ = 12 servers; the 8 boards on bus `0x68` need at least 8;
+the three clusters need at least 4 + 2 + 1 = 7. The binding constraint is 12 servers, so at least 96
 B300s are installed.
 
-**Pool estimate.** Each benchmark asks the platform for GPUs and records the UUIDs it got. Treating
-each of the 44 benchmarks as a capture occasion, the number of boards seen once (f₁ = 72) and twice
-(f₂ = 12) gives the bias-corrected Chao1 estimate
+**Pool estimate.** Each benchmark run asks the platform for GPUs and records the UUIDs it got.
+Treating each of the 49 runs as a capture occasion, the number of boards seen in exactly one run
+(Q₁ = 74) and in exactly two (Q₂ = 11) gives the bias-corrected Chao2 estimate for incidence data
 
-  N̂ = S + f₁(f₁−1) / (2(f₂+1)) = 87 + 72·71 / 26 ≈ 284,
+  N̂ = S + ((m−1)/m) · Q₁(Q₁−1) / (2(Q₂+1)) = 90 + (48/49) · 74·73 / 24 ≈ 310,
 
-with Chao's log-normal 95% interval 185–479. Chao1 is the standard choice here because it is a
-*lower-bound-type* estimator: when some boards are drawn more often than others it under-, never
-over-, estimates. A direct simulation of the benchmark design (each benchmark draws its 2–4 boards
-uniformly from N) gives 265 (193–429). Letting draw propensities vary across boards raises the
-estimate (325 at CV 0.5, 496 at CV 1.0), and treating the two benchmark pipelines in the wiki as
-two independent samples (48 and 42 boards, 3 in common) gives 526 (264–1176).
+with Chao's log-normal 95% interval 200–534. With independent runs, Chao2 errs low when some boards
+are drawn more often than others. The runs are not fully independent, though. The 20 Nsight
+profiles of 29 October were launched as one batch (16 started within 15 seconds), and a batch cannot
+put two jobs on one board at once, which removes repeats and pushes the estimate up. Boards are also
+handed out again within minutes of release, which adds repeats and pushes it down. The sensitivity
+table recomputes Chao2 with each batch merged into one occasion (293 to 402) and with a direct
+simulation of the run design in which every run draws its 1–4 boards uniformly from N (249,
+95% interval 176–365). Two further scenarios sit on the upper side and are reported separately:
+uneven use across boards (462 at CV 1.0) and a two-source Chapman estimate that treats the two
+benchmark pipelines as independent samples (526). The pipelines partly draw from different
+sub-pools, which inflates the second.
 
 ## Sensitivity
 
@@ -140,22 +150,23 @@ Every number above rests on a stated assumption. Changing one at a time:
 
 | Assumption changed | Hard floor | Central (pool) |
 |---|---:|---:|
-| Baseline | 88 | 284 |
-| Servers not fully populated, or not 8-GPU | 87 | 284 |
+| Baseline | 96 | 310 |
+| Servers not fully populated, or not 8-GPU | 90 | 310 |
 | Only site-attested boards count as "in China" | 48 | – |
 | `sh` is not a mainland site | 40 | – |
-| Drop the 4 UUIDs with no device name / SM count | 88 | 278 |
-| Host-record benchmarks only | – | 154 |
-| Device-record benchmarks only | – | 227 |
-| Overlapping timed captures as one draw (no repeats inside it) | – | 306 |
-| Uniform pool (all boards equally likely) | – | 265 |
-| Uneven use, CV 0.5 | – | 325 |
-| Uneven use, CV 1.0 | – | 496 |
-| Two pipelines as independent samples (Chapman) | – | 526 |
+| Drop the 4 UUIDs with no device name / SM count | 88 | 307 |
+| Overlapping timed captures as one occasion | – | 366 |
+| Whole 10-29 Nsight batch (both arms) as one occasion | – | 402 |
+| 10-21 validation runs as one occasion | – | 293 |
+| Both batches as one occasion each | – | 369 |
+| Uniform pool, simulated run design | – | 249 |
+| Uneven use across boards, CV 0.5 (upper side) | – | 299 |
+| Uneven use across boards, CV 1.0 (upper side) | – | 462 |
+| Two pipelines as independent samples, Chapman (upper side) | – | 526 |
 
 Full table with notes: [`results/sensitivity.md`](results/sensitivity.md).
 
-**What would make the floor wrong.** The 87 is wrong only if UUIDs are not unique per board
+**What would make the floor wrong.** The 90 is wrong only if UUIDs are not unique per board
 (virtualization layers can synthesize them; we see no duplicate-bus or multi-host UUIDs that would
 indicate it), if the snapshot was fabricated or mixes data from elsewhere (it is a third-party copy;
 its records are internally consistent and match the Alibaba-owned repositories), or if L20D is not a
@@ -166,7 +177,7 @@ from the naming pattern.
 ## What this cannot see
 
 - **Everything outside one platform.** The census covers boards that one Alibaba kernel-benchmark
-  service touched in late October 2026 (the snapshot is dated 2026-10-30; the timestamped records are from 2026-10-29). Production inference fleets, training
+  service touched between 21 and 29 October 2026 (the wiki snapshot is dated 2026-10-30). Production inference fleets, training
   clusters, other Alibaba sites, and every other company are invisible unless they leak UUIDs too.
 - **The rest of each cluster.** The pool estimate is the set of boards the benchmark scheduler can
   hand out, not the size of the Ulanqab cluster. A dev pool is usually a small slice of a site.
@@ -178,13 +189,14 @@ from the naming pattern.
 ## Reproduction of the original post
 
 [`results/reproduction.md`](results/reproduction.md) lists each claim beside what our run finds.
-17 of 19 match exactly, including the specific UUID → PCI bus `EB` → Ulanqab host walk-through and
-the 87-UUID count. Two do not match exactly:
+18 of 19 match exactly, including the specific UUID → PCI bus `EB` → Ulanqab host walk-through, the
+"20 profile captures" and the 87 UUIDs of the 2026-10-30 wiki. Two points go beyond a match:
 
-- *"20 profile captures"*: we find 22 Nsight capture folders (21 in the 2026-10-30 wiki, 1 in the
-  2026-10-19 wiki) and 21 records with completion timestamps; the post's wording is ambiguous.
 - *The September 28 PyTorch trace* is no longer in any rtp-llm commit we could fetch (the handoff
-  tree was deleted). The same device properties come from the 211 Nsight records instead.
+  tree was deleted). The same device properties come from the 201 Nsight records instead.
+- The same snapshot holds **3 more B300 UUIDs** that the post's count does not include. They appear
+  only inside `nvidia-smi` output saved by five validation runs of 2026-10-21 (in a second wiki
+  folder), next to two boards that are also among the 87. Including them gives 90.
 
 ## Adversarial review
 
@@ -212,7 +224,7 @@ minutes at the unauthenticated rate limit). All randomness is seeded.
 A lower bound from leaks measures carelessness as much as hardware: the count rises with how much
 an operator publishes, not only with how much it owns. The pool estimate assumes the benchmark
 scheduler draws boards without regard to what earlier benchmarks used; a scheduler that pins jobs
-to a few servers would make 284 an underestimate, while one that deliberately rotates through boards
+to a few servers would make 310 an underestimate, while one that deliberately rotates through boards
 would make it an overestimate. All site attributions come from host names chosen by the operator.
 Nothing here says how the hardware reached China or whether any law was broken.
 

@@ -39,24 +39,27 @@ def title(ax, t, sub):
 
 def fig_estimates(m):
     c = m["capture"]
+    v = c["dependence_variants"]
     rows = [
-        ("Chao1 (central)", c["chao1"], BLUE),
-        ("Uniform pool", c["uniform"], GRAY),
-        ("Uneven use, CV 0.5", c["gamma_cv0.5"], GRAY),
-        ("Uneven use, CV 1.0", c["gamma_cv1.0"], GRAY),
-        ("Two-pipeline (Chapman)", c["chapman"], GRAY),
+        ("Chao2, each run independent (central)", c["chao2"], BLUE),
+        ("Chao2, 10-21 runs as one batch", v["v1021"], "#6aabf1"),
+        ("Chao2, 10-29 Nsight batch as one", v["nsight"], "#6aabf1"),
+        ("Chao2, both batches as one each", v["both"], "#6aabf1"),
+        ("Uniform pool, simulated design", c["uniform"], "#6aabf1"),
+        ("Uneven use, CV 1.0 (upper side)", c["gamma_cv1.0"], GRAY),
+        ("Two pipelines, Chapman (upper side)", c["chapman"], GRAY),
     ]
-    fig, ax = plt.subplots(figsize=(9, 4.4))
+    fig, ax = plt.subplots(figsize=(9.4, 5.0))
     y = np.arange(len(rows))[::-1]
     floor = m["floors"]["observed_uuids"]
     ax.axvspan(0, floor, color="#eef4fc", zorder=0)
     ax.axvline(floor, color=BLUE, lw=1.5, ls=(0, (4, 3)), zorder=1)
-    ax.text(floor + 10, 1.5, f"{floor} distinct B300s seen\nby UUID (hard floor)",
+    ax.text(floor + 10, 0.5, f"{floor} distinct B300s seen\nby UUID (hard floor)",
             ha="left", va="center", fontsize=9.5, color=INK)
     for yi, (lab, e, col) in zip(y, rows):
-        ax.plot([e["lo95"], e["hi95"]], [yi, yi], color=col if col != GRAY else "#9a9a9a", lw=2,
-                solid_capstyle="round", zorder=2)
-        ax.plot(e["point"], yi, "o", ms=9 if col == BLUE else 8, color=col if col != GRAY else "#7a7a7a",
+        line = "#9a9a9a" if col == GRAY else col
+        ax.plot([e["lo95"], e["hi95"]], [yi, yi], color=line, lw=2, solid_capstyle="round", zorder=2)
+        ax.plot(e["point"], yi, "o", ms=9 if col == BLUE else 7.5, color="#7a7a7a" if col == GRAY else col,
                 mec=SURFACE, mew=2, zorder=3)
         ax.text(e["hi95"] + 18, yi, f"{e['point']:.0f}  ({e['lo95']:.0f}–{e['hi95']:.0f})",
                 va="center", fontsize=9.5, color=INK)
@@ -69,20 +72,18 @@ def fig_estimates(m):
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     title(ax, "How many B300s does the platform draw from?",
-          "Capture-recapture over 105 GPU assignments in 44 public benchmark records")
+          f"Capture-recapture over {c['draws']} GPU assignments in {c['occasions']} public benchmark runs")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "pool_estimates.png"), dpi=170)
     plt.close(fig)
 
 
 def fig_discovery(m):
-    obs = list(csv.DictReader(open(os.path.join(ROOT, "data", "derived", "observations.csv"))))
-    occ = defaultdict(set)
-    for o in obs:
-        mm = re.search(r"aka-cuda-operators-20261030/operators/(.+?)/performance", o["file"])
-        if mm and o["uuid"]:
-            occ[mm.group(1)].add(o["uuid"])
-    sets = list(occ.values())
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import model
+    obs, _, _ = model.load()
+    sets = list(model.occasions(obs).values())
     rng = np.random.default_rng(1)
     curves = []
     for _ in range(500):
@@ -133,7 +134,7 @@ def fig_floor(m):
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     ax.tick_params(axis="x", length=0)
-    title(ax, "Exactly eight PCI slots", f"{fl['with_bus']} GPUs with a bus id; 8 share 0x68, so ≥ 8 servers")
+    title(ax, "Exactly eight PCI slots", f"{fl['with_bus']} GPUs with a bus id; {max(buses.values())} share 0x68, so ≥ {max(buses.values())} servers")
 
     ax = axes[1]
     s = fl["observed_by_site"]
@@ -150,7 +151,7 @@ def fig_floor(m):
     ax.set_xlabel("Distinct GPUs")
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
-    title(ax, "Where the 87 sit", "From the pod host name of each UUID")
+    title(ax, f"Where the {sum(s.values())} sit", "From the pod host name of each UUID")
     fig.tight_layout(w_pad=3)
     fig.savefig(os.path.join(FIG, "floor_breakdown.png"), dpi=170)
     plt.close(fig)
