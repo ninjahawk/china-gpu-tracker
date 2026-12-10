@@ -67,3 +67,15 @@ audit numbers (`in-cgt-r2.txt`).
 | 36 | Don't add the documented 16 | Never added. | ALREADY SO |
 | 37 | Non-random sampling (step 2) | Carried into the model review. | → STAGE 2 |
 
+## Stage 1, round 2: reviewer on the audit results (`in-cgt-r2.txt` → `out-cgt-r2.md`)
+
+Verdict: "The central finding is now defensible, subject to the evidence ladder and provenance
+limitations." Most material objections resolved; three remained.
+
+| # | Objection | Response | Status |
+|---|---|---|---|
+| R2.1 | 90 UUIDs ≠ 90 B300s by direct evidence: 66 with hardware-level evidence, 19 direct | Headline now carries the ladder (66 / 19); "B300" kept for all 90 with reasons (identical signature in all 201 device records, Alibaba's own statements, no counter-example). | FIXED (wording) + REBUTTED (label) |
+| R2.2 | Installed capacity (≥ 96, ≥ 48 in Ulanqab) needs assumptions about server population | Removed from the headline as a fact; stated as conditional on full 8-GPU boards. The Ulanqab installed figure moved to the sensitivity table with its two assumptions. Rebutted the 5-server arithmetic (disjoint clusters give 4 + 2) but stated the assumption since the reviewer earlier flagged cluster aliasing. | FIXED |
+| R2.3 | Same-bus argument has a temporal limit (sequential swaps through one slot) | Accepted and written into Method; the binding ⌈90/8⌉ step does not depend on it. | FIXED |
+| R2.4 | "16 running" should be "16 allocated / held" | Reworded. | FIXED |
+
