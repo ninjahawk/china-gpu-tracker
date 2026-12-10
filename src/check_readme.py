@@ -105,6 +105,7 @@ def main():
         (f"and {au['persistence']['uuids_in_2plus_snapshots']} boards reappear eight days apart", "persistence dates"),
         (f"All {au['csv_link']['bus_agrees']} Nsight records attached to a UUID" if au["csv_link"]["bus_disagrees"] == 0 else "@@", "csv link"),
         (f"The {au['copies']['nsight_csv_payloads']} Nsight measurement payloads are all different" if au["copies"]["payloads_shared_by_different_folders"] == 0 else "@@", "copies"),
+        (f"Each of those {au['concurrency_evidence']['boards']}\nreports the B300's own PCI ID directly." if au["concurrency_evidence"]["boards"] == au["concurrency_evidence"]["with_direct_b300_pci_id"] else "@@", "concurrency evidence"),
         ("No UUID\n  has two PCI addresses" if au["conflicts"]["uuids_with_conflicting_attributes"] == 0 else "@@", "conflicts"),
     ]
     bad = [(frag, what) for frag, what in expect if frag not in readme]

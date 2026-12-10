@@ -219,11 +219,11 @@
     3
    ],
    [
-    "nvidia-smi+scheduler env (host+uuid)",
+    "benchmark env (torch/NVML)+scheduler env (host+uuid)",
     2
    ],
    [
-    "benchmark env (torch/NVML)+scheduler env (host+uuid)",
+    "nvidia-smi+scheduler env (host+uuid)",
     2
    ],
    [
@@ -235,6 +235,10 @@
  "copies": {
   "nsight_csv_payloads": 201,
   "payloads_shared_by_different_folders": 0
+ },
+ "concurrency_evidence": {
+  "boards": 16,
+  "with_direct_b300_pci_id": 16
  },
  "ledger": {
   "evidence_class_counts": {

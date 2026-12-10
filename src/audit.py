@@ -280,6 +280,15 @@ def main():
         w.writeheader()
         w.writerows(rows)
     ev_counts = Counter(r["evidence_class"][0] for r in rows)
+    # evidence class of the boards running at the peak-concurrency instant
+    iv = {}
+    for o in obs:
+        if o["started_at"] and o["finished_at"] and o["file"].startswith("kernel_wiki/"):
+            iv[(o["file"].split("/performance")[0], o["uuid"])] = (float(o["started_at"]), float(o["finished_at"]))
+    t_pk = max((a for a, _ in iv.values()), key=lambda t: sum(1 for a, b in iv.values() if a <= t < b))
+    peak_u = {u for (_, u), (a, b) in iv.items() if a <= t_pk < b}
+    cls = {r["uuid"]: r["evidence_class"][0] for r in rows}
+    out["concurrency_evidence"] = {"boards": len(peak_u), "with_direct_b300_pci_id": sum(cls[u] == "A" for u in peak_u)}
     cross = Counter((r["evidence_class"][0], r["site_label"] or "none") for r in rows)
     out["ledger"] = {"evidence_class_counts": dict(sorted(ev_counts.items())),
                      "evidence_x_site": {f"{a}/{b}": n for (a, b), n in sorted(cross.items())}}
