@@ -1,0 +1,20 @@
+uuid,device_name,codename,class,parse,repo,url,created_at
+2e2b6342-3996-51b9-5480-e20df571e09c,NVIDIA GB200,,GB200,same-line (true model name),NVIDIA/dcgm-exporter,https://github.com/NVIDIA/dcgm-exporter/issues/581,2025-11-10T11:33:19Z
+5679a9d0-6f32-6a97-ff37-fce5fd1a2ac9,NVIDIA GB200,,GB200,same-line (true model name),NVIDIA/dcgm-exporter,https://github.com/NVIDIA/dcgm-exporter/issues/581,2025-11-10T11:33:19Z
+67ff7ed1-19b8-1998-84ef-59fc0cbb0f3e,NVIDIA GB200,,GB200,same-line (true model name),NVIDIA/dcgm-exporter,https://github.com/NVIDIA/dcgm-exporter/issues/581,2025-11-10T11:33:19Z
+c0c859b5-876c-b6f1-c6d7-bde487c326a1,NVIDIA GB200,,GB200,same-line (true model name),NVIDIA/dcgm-exporter,https://github.com/NVIDIA/dcgm-exporter/issues/581,2025-11-10T11:33:19Z
+02a30a02-5a12-bb1b-10a8-2e4fc0dfe167,NVIDIA H20D,H20D,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47528,2026-07-03T06:40:22Z
+0412dc4d-715a-cc10-aca3-07ee6e83f248,NVIDIA H20D,H20D,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47528,2026-07-03T06:40:22Z
+196bca97-798a-1255-b462-71b1a32a0124,NVIDIA H20Z,H20Z,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47421,2026-07-02T09:59:34Z
+325151b3-3d9b-aeaa-66d5-70b5989da0cb,NVIDIA H20D,H20D,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47528,2026-07-03T06:40:22Z
+46890c79-bf10-5b49-3d4a-a6b78f956122,NVIDIA L20X,L20X,H200,same-line,InferMatrixLab/system1-omni,https://github.com/InferMatrixLab/system1-omni/pull/186,2026-10-26T04:21:51Z
+46890c79-bf10-5b49-3d4a-a6b78f956122,NVIDIA L20X,L20X,H200,same-line,vllm-project/vllm-omni,https://github.com/vllm-project/vllm-omni/pull/10068,2026-11-09T13:02:08Z
+74686e20-1b86-e2b5-32e3-cee14db6d96c,NVIDIA L20X,L20X,H200,same-line,vllm-project/vllm-omni,https://github.com/vllm-project/vllm-omni/pull/10068,2026-11-09T13:02:08Z
+76ec3aee-7fec-b98c-562a-7697a4be04c7,NVIDIA L20X,L20X,H200,same-line,vllm-project/vllm-omni,https://github.com/vllm-project/vllm-omni/pull/11601,2026-12-03T07:40:05Z
+76ec3aee-7fec-b98c-562a-7697a4be04c7,NVIDIA L20X,L20X,H200,same-line,InferMatrixLab/system1-omni,https://github.com/InferMatrixLab/system1-omni/pull/186,2026-10-26T04:21:51Z
+77bda939-9a99-bbc1-4f1c-747fbea7ee4d,NVIDIA H20D,H20D,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47528,2026-07-03T06:40:22Z
+77ccab11-16d3-c88e-bc7b-ea344e42e8c1,NVIDIA H20D,H20D,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47528,2026-07-03T06:40:22Z
+9e1d939b-57c9-2be6-2f25-5f4cb5d5fe4c,NVIDIA H20D,H20D,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47528,2026-07-03T06:40:22Z
+adc44fb4-743b-6d47-2fe6-3d3d345deef1,NVIDIA H20D,H20D,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47528,2026-07-03T06:40:22Z
+c2bead55-8621-7076-336f-43e4722b6a57,NVIDIA L20X,L20X,H200,same-line,vllm-project/vllm-omni,https://github.com/vllm-project/vllm-omni/pull/10221,2026-11-12T03:11:46Z
+cad3bc97-64e9-565b-b34a-67ef9f91b769,NVIDIA H20D,H20D,H200,single codename in body,vllm-project/vllm,https://github.com/vllm-project/vllm/issues/47528,2026-07-03T06:40:22Z

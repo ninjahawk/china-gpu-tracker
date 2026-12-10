@@ -1,0 +1,73 @@
+You are a hostile peer reviewer. I am reproducing an OSINT finding and I want you to attack it. Be specific and adversarial; do not be polite. You cannot see my files, so everything you need is below.
+
+CONTEXT. A LessWrong post (agg, 2026-12-10, "Are Alibaba's B300s in China?") claims: (1) GPUs named "NVIDIA L20D" in Alibaba's public GitHub repos are really NVIDIA B300s with a desensitized name; (2) a public snapshot of Alibaba's internal kernel wiki (github.com/bcacdwk/KernelSchema @2d5e8bd, folder kernel_wiki/aka-cuda-operators-20261030) contains benchmark records with per-GPU UUIDs, PCI bus ids and pod host names; the post says "20 profile captures across 87 different UUIDs"; (3) the hosts decode as agate-l20d-asi-<site>-...-lj-01-..., where wlcb = Wulanchabu/Ulanqab (Alibaba site code na130). A comment then proposed: count distinct GPU UUIDs to put a lower bound on how many of these GPUs exist.
+
+STEP 1 (this message): my independent reproduction. Step 2 (later message) will be a lower-bound / central-estimate model.
+
+MY PIPELINE
+- fetch.py clones the 4 repos at the commits the post cites (KernelSchema 2d5e8bd; alibaba/rtp-llm e140b0a, bddcc05, cbccbf6, fda7e78; alibaba/atrex-kernel-agent ac16c19; alibaba/gc-moe 740d1f9), and downloads NVIDIA's driver 580.105.08 supported-chips list, NVIDIA's CUDA compute-capability table and Alibaba Cloud's region table. Every file gets URL + sha256 + fetch time.
+- extract.py packs every KernelSchema file matching gpu_uuid | GPU-<uuid> | pci_bus_id | agate-l20d | "host": | display_name (443 files), then:
+  (a) walks every JSON object that has a gpu_uuid or uuid key plus a name/host key (agent session objects that have a session_id are dropped); the PCI bus is parsed from the 'clock_lock_output' string ("GPU 00000000:EB:00.0"); 
+  (b) parses Nsight Compute CSVs (device__attribute_* columns) and links a CSV to a UUID only when the result.json in the same folder names exactly one UUID;
+  (c) adds any free-text GPU-<uuid> string not already covered (found none).
+  UUIDs are lower-cased and the 'GPU-' prefix stripped before de-duplication.
+
+Code excerpt (UUID record walk):
+    def cb(d, parent):
+        u = norm_uuid(str(d.get("gpu_uuid", "") or d.get("uuid", "")))
+        if not u or not ("gpu_uuid" in d or "name" in d or "host" in d): return
+        if "session_id" in d: return          # agent-session uuids, not GPUs
+        mb = BUS_RE.search(str(d.get("clock_lock_output", "")))   # r"GPU ([0-9A-F]{8}):([0-9A-F]{2}):([0-9A-F]{2})\.(\d)"
+        ...
+
+RESULTS (every line produced by reproduce.py from the files above):
+1. [MATCH] CLAIM: L20D reports CC 10.3, 148 SMs, 287,428,771,840 B, PCI id 0x26BA10DE / subsystem 0x1957, extended id 0x3182
+   OURS: 211 ncu device records, 1 distinct signature(s): NVIDIA L20D, CC 10.3, 148 SMs, 287,428,771,840 B, id 0x26BA10DE, subsys 0x1957, ext 0x3182
+2. [MATCH] CLAIM: Extended device id 0x3182 is the B300 SXM6 AC in NVIDIA's driver 580.105.08 chip list
+   OURS: 0x3182 -> 'NVIDIA B300 SXM6 AC'; 0x26BA -> ['NVIDIA L20 (subsys 1957)', 'NVIDIA L20 (subsys 1990)']
+3. [MATCH] CLAIM: Compute capability 10.3 = GB300 / B300
+   OURS: NVIDIA table row 10.3: 'NVIDIA GB300 NVIDIA B300 NVIDIA GB300 (DGX Station)'
+4. [MATCH] CLAIM: Memory clock x bus width = 7672 GB/s (above the 6500 GB/s cap)
+   OURS: 3.996 GHz x 2 (DDR) x 7680 bit / 8 = 7672 GB/s
+5. [MATCH] CLAIM: UUID 153af237-... sits at PCI 0000:EB:00.0 and is an L20D
+   OURS: buses=EB, names=NVIDIA L20D
+6. [MATCH] CLAIM: Searching the UUID gives host agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-5n694
+   OURS: hosts=agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-5n694
+7. [MATCH] CLAIM: 87 different GPU UUIDs in the snapshot
+   OURS: 87 distinct UUIDs (48 with a host name, 38 with a PCI bus)
+8. [PARTIAL] CLAIM: 20 profile captures
+   OURS: 22 ncu capture folders (21 in the 2026-10-30 wiki, 1 in the 2026-10-19 wiki); 21 records carry a finished_at timestamp
+9. [MATCH] CLAIM: All hosts are L20D-labelled Agate pods
+   OURS: host labels: {'l20d': 48}; clusters: {'asi-sh-ai-infra-lj-01': 8, 'asi-wlcb-ai-infra-lj-01': 25, 'asi-wlcb-lj-01': 15}
+10. [MATCH] CLAIM: Every GPU with a name or SM count is an L20D / 148-SM part
+   OURS: 0 with another name, 0 with another SM count; 4 UUIDs carry neither
+11. [MATCH] CLAIM: HANDOFF_BF16_20260925.md line 125: machines 144/145, each 8xB300; L20D is not an L20
+   OURS: 实验机器为同集群的144/145，每台8×B300。机器名 L20D 不代表 L20 GPU。源码、权重、日志和缓存均在本地 SSD5。完整操作路径、容器名、PID/端口和恢复方式写在本机配套 `OPERATIONS_PRIVATE.md`，不要从旧会话复制过期 PID 直接 kill。
+12. [MATCH] CLAIM: atrex detect_arch(): B300 reporting as L20D is 'DESENSITIZED'
+   OURS: DESENSITIZED (e.g. a B300 reporting as 'L20D')
+13. [MATCH] CLAIM: GLM-5.3 calibration for WLCB l20d_wlcb_zhipu
+   OURS: `glm53-calibration.json` 保存 WLCB `l20d_wlcb_zhipu` 的近似标定，不能作为所有 GLM 硬件的通用公式。
+14. [MATCH] CLAIM: Dashboard asi_wlcb_ai_infra_lj_01, deployment under site code na130
+   OURS: asi_wlcb_ai_infra_lj_01/log?ip=10.46.133.123&fp=/slave/whale_prod_GLM-5_2-online-quant-l20d_GLM-5_2-online-quant-l20d_na130_auto_tpm_g00.prefill_part0_S396888_3...
+15. [MATCH] CLAIM: Site code na130 = Ulanqab (Alibaba region table)
+   OURS: cn-wulanchabu-na130-a01 \n \n \n 华北 6（乌兰察布） \n \n \n China (Ulan
+16. [MATCH] CLAIM: L20C = CC 10.0 / 148 SM part (B200 class)
+   OURS: 验收配置：L20C 8 卡，CUDA Runtime CC 10.0 / 148 SM，D 端 TP1/DP8/EP8，
+17. [MATCH] CLAIM: L20A = GB200
+   OURS: 2026-11-09；GC MoE 0.5.0；DeepGEMM MegaMoE 2.8.2+local；32 × NVIDIA GB200（设备报告名 L20A，compute capability 10.0），CUDA Graph。FP8 激活、FP4 routed 权重。
+18. [MATCH] CLAIM: L20Z = H100
+   OURS: | 硬件 | 8 × NVIDIA L20Z（H100），每卡 132 SM、81559 MiB；GPU 间 NV18 互连 |
+19. [NOT FOUND] CLAIM: Sep-28 PyTorch trace in rtp-llm shows L20D with CC 10.3, 287.4 GB, 148 SMs
+   OURS: trace path is not present in any rtp-llm commit we could locate (the k3 handoff tree was removed); the same properties are read directly from 211 ncu device records above
+
+Further facts from the same extraction:
+- 441 observation rows: 211 Nsight device records, 133 host-bearing environment records, 87 device environment records, 10 UUID-only references.
+- The 87 UUIDs split as: 48 with a pod host name (each host string maps to exactly 1 UUID and each UUID to exactly 1 host), 38 with a PCI bus, 3 with both, 4 with neither name nor SM count (they appear only as gpu_uuid fields inside the same L20D benchmark folders).
+- Host clusters: asi-wlcb-ai-infra-lj-01 = 25 UUIDs, asi-wlcb-lj-01 = 15, asi-sh-ai-infra-lj-01 = 8 (I read 'sh' as Shanghai; not independently verified yet).
+- PCI buses seen (38 UUIDs): 1B x2, 32 x5, 68 x8, 75 x6, 9B x4, BB x5, DB x3, EB x5 -> exactly 8 distinct buses.
+- Every record names driver 580.105.08; 21 records have finished_at timestamps, all between 2026-10-29 03:35 and 03:44 UTC.
+- The post's Sep-28 PyTorch trace (rtp-llm example/k3/main_migration/handoff/20260928_fp8_snapshot/...) is not present in any rtp-llm commit I could fetch; I use the 211 Nsight records for the same properties instead.
+
+WHAT I WANT FROM YOU
+Attack the reproduction: (1) Is any identification step wrong or overclaimed (L20D=B300; UUID = distinct physical GPU; host -> site; wlcb = Ulanqab; sh = Shanghai)? (2) Could the 87-UUID count be inflated (e.g., MIG instance UUIDs, virtualized/vGPU UUIDs, regenerated UUIDs, copied/fabricated test data, the snapshot being a fork that mixes data) or deflated? (3) Are there extraction bugs you can see in the logic (double counting, missed fields, the CSV-to-UUID link)? (4) Anything I should check that I did not?
+Number every objection, label it MATERIAL (changes a number or a conclusion) or MINOR, and say exactly what evidence or computation would resolve it. If you claim to have computed or verified something, show the code and output.
