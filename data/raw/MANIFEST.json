@@ -23,7 +23,7 @@
   "data/raw/evidence/kernelschema_gpu_records.tar.gz": {
    "fetched": "2026-12-10T22:41:14Z",
    "note": "subset: files matching gpu_uuid / GPU-<uuid> / pci_bus_id / agate-l20d / host / display_name",
-   "sha256": "36bff57e558dcd69bcfdb95ba80399b6fda249537628bb103f43f9256cc3f1df",
+   "sha256": "fa1811d4441c75b16fe660f3b3ba66d06d84ce8cd94b3881f6d7c03247e3f99c",
    "url": "https://github.com/bcacdwk/KernelSchema/tree/2d5e8bd0da39182f040e0a8c9e2b66c9e33eb0e9"
   },
   "data/raw/evidence/nvidia_cuda_gpus.html": {

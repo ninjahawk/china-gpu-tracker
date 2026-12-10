@@ -182,9 +182,14 @@ def main():
              r'gpu_uuid|GPU-[0-9a-f]{8}-|pci_bus_id|agate-l20d|"host":|device__attribute_display_name', "."],
             cwd=ks, capture_output=True, text=True).stdout.split()
         files = sorted(p[2:] for p in out)
-        with tarfile.open(tar, "w:gz") as t:
+        import gzip
+
+        def norm(ti):  # byte-identical archive on every run
+            ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname, ti.mode = 0, 0, 0, "", "", 0o644
+            return ti
+        with gzip.GzipFile(tar, "wb", mtime=0) as gz, tarfile.open(fileobj=gz, mode="w") as t:
             for f in files:
-                t.add(os.path.join(ks, f), arcname=f)
+                t.add(os.path.join(ks, f), arcname=f, filter=norm)
         print(f"  packed {len(files)} KernelSchema files", flush=True)
     rel = os.path.relpath(tar, ROOT)
     prev = manifest["files"].get(rel, {})
