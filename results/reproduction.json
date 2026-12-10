@@ -1,0 +1,135 @@
+[
+ {
+  "id": "L20D-signature",
+  "claim": "L20D reports CC 10.3, 148 SMs, 287,428,771,840 B, PCI id 0x26BA10DE / subsystem 0x1957, extended id 0x3182",
+  "ours": "211 ncu device records, 1 distinct signature(s): NVIDIA L20D, CC 10.3, 148 SMs, 287,428,771,840 B, id 0x26BA10DE, subsys 0x1957, ext 0x3182",
+  "status": "MATCH",
+  "source": "KernelSchema ncu/*.csv"
+ },
+ {
+  "id": "ext-id-3182",
+  "claim": "Extended device id 0x3182 is the B300 SXM6 AC in NVIDIA's driver 580.105.08 chip list",
+  "ours": "0x3182 -> 'NVIDIA B300 SXM6 AC'; 0x26BA -> ['NVIDIA L20 (subsys 1957)', 'NVIDIA L20 (subsys 1990)']",
+  "status": "MATCH",
+  "source": "download.nvidia.com .../580.105.08/README/supportedchips.html"
+ },
+ {
+  "id": "cc-10.3",
+  "claim": "Compute capability 10.3 = GB300 / B300",
+  "ours": "NVIDIA table row 10.3: 'NVIDIA GB300 NVIDIA B300 NVIDIA GB300 (DGX Station)'",
+  "status": "MATCH",
+  "source": "developer.nvidia.com/cuda/gpus"
+ },
+ {
+  "id": "mem-bw",
+  "claim": "Memory clock x bus width = 7672 GB/s (above the 6500 GB/s cap)",
+  "ours": "3.996 GHz x 2 (DDR) x 7680 bit / 8 = 7672 GB/s",
+  "status": "MATCH",
+  "source": "KernelSchema ncu csv"
+ },
+ {
+  "id": "uuid-153af237-bus",
+  "claim": "UUID 153af237-... sits at PCI 0000:EB:00.0 and is an L20D",
+  "ours": "buses=EB, names=NVIDIA L20D",
+  "status": "MATCH",
+  "source": "KernelSchema result.json + 0.csv"
+ },
+ {
+  "id": "uuid-153af237-host",
+  "claim": "Searching the UUID gives host agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-5n694",
+  "ours": "hosts=agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-5n694",
+  "status": "MATCH",
+  "source": "KernelSchema SUMMARY/ACCEPTANCE.json"
+ },
+ {
+  "id": "n-uuids",
+  "claim": "87 different GPU UUIDs in the snapshot",
+  "ours": "87 distinct UUIDs (48 with a host name, 38 with a PCI bus)",
+  "status": "MATCH",
+  "source": "data/derived/gpus.csv"
+ },
+ {
+  "id": "n-captures",
+  "claim": "20 profile captures",
+  "ours": "22 ncu capture folders (21 in the 2026-10-30 wiki, 1 in the 2026-10-19 wiki); 21 records carry a finished_at timestamp",
+  "status": "PARTIAL",
+  "source": "KernelSchema ncu folders"
+ },
+ {
+  "id": "all-l20d",
+  "claim": "All hosts are L20D-labelled Agate pods",
+  "ours": "host labels: {'l20d': 48}; clusters: {'asi-sh-ai-infra-lj-01': 8, 'asi-wlcb-ai-infra-lj-01': 25, 'asi-wlcb-lj-01': 15}",
+  "status": "MATCH",
+  "source": "data/derived/hosts.csv"
+ },
+ {
+  "id": "all-b300-class",
+  "claim": "Every GPU with a name or SM count is an L20D / 148-SM part",
+  "ours": "0 with another name, 0 with another SM count; 4 UUIDs carry neither",
+  "status": "MATCH",
+  "source": "data/derived/gpus.csv"
+ },
+ {
+  "id": "handoff-125",
+  "claim": "HANDOFF_BF16_20260925.md line 125: machines 144/145, each 8xB300; L20D is not an L20",
+  "ours": "实验机器为同集群的144/145，每台8×B300。机器名 L20D 不代表 L20 GPU。源码、权重、日志和缓存均在本地 SSD5。完整操作路径、容器名、PID/端口和恢复方式写在本机配套 `OPERATIONS_PRIVATE.md`，不要从旧会话复制过期 PID 直接 kill。",
+  "status": "MATCH",
+  "source": "rtp-llm@e140b0a"
+ },
+ {
+  "id": "atrex-docstring",
+  "claim": "atrex detect_arch(): B300 reporting as L20D is 'DESENSITIZED'",
+  "ours": "DESENSITIZED (e.g. a B300 reporting as 'L20D')",
+  "status": "MATCH",
+  "source": "atrex-kernel-agent@ac16c19 orchestrator/optimize.py"
+ },
+ {
+  "id": "glm-wlcb",
+  "claim": "GLM-5.3 calibration for WLCB l20d_wlcb_zhipu",
+  "ours": "`glm53-calibration.json` 保存 WLCB `l20d_wlcb_zhipu` 的近似标定，不能作为所有 GLM 硬件的通用公式。",
+  "status": "MATCH",
+  "source": "rtp-llm@cbccbf6 whale_mock/README.md"
+ },
+ {
+  "id": "dashboard-na130",
+  "claim": "Dashboard asi_wlcb_ai_infra_lj_01, deployment under site code na130",
+  "ours": "asi_wlcb_ai_infra_lj_01/log?ip=10.46.133.123&fp=/slave/whale_prod_GLM-5_2-online-quant-l20d_GLM-5_2-online-quant-l20d_na130_auto_tpm_g00.prefill_part0_S396888_3...",
+  "status": "MATCH",
+  "source": "rtp-llm@fda7e78 docs/remote_jit_cache_warmup_comparison.md"
+ },
+ {
+  "id": "na130-ulanqab",
+  "claim": "Site code na130 = Ulanqab (Alibaba region table)",
+  "ours": "cn-wulanchabu-na130-a01 \\n \\n \\n 华北 6（乌兰察布） \\n \\n \\n China (Ulan",
+  "status": "MATCH",
+  "source": "help.aliyun.com regional-name-change-announcement"
+ },
+ {
+  "id": "l20c-b200",
+  "claim": "L20C = CC 10.0 / 148 SM part (B200 class)",
+  "ours": "验收配置：L20C 8 卡，CUDA Runtime CC 10.0 / 148 SM，D 端 TP1/DP8/EP8，",
+  "status": "MATCH",
+  "source": "rtp-llm@bddcc05 docs/glm53_decode_optimization_20261104.md"
+ },
+ {
+  "id": "l20a-gb200",
+  "claim": "L20A = GB200",
+  "ours": "2026-11-09；GC MoE 0.5.0；DeepGEMM MegaMoE 2.8.2+local；32 × NVIDIA GB200（设备报告名 L20A，compute capability 10.0），CUDA Graph。FP8 激活、FP4 routed 权重。",
+  "status": "MATCH",
+  "source": "gc-moe docs/sm100/gb200_gc_moe.md"
+ },
+ {
+  "id": "l20z-h100",
+  "claim": "L20Z = H100",
+  "ours": "| 硬件 | 8 × NVIDIA L20Z（H100），每卡 132 SM、81559 MiB；GPU 间 NV18 互连 |",
+  "status": "MATCH",
+  "source": "gc-moe docs/sm90/h100_gc_moe.md"
+ },
+ {
+  "id": "trace-file",
+  "claim": "Sep-28 PyTorch trace in rtp-llm shows L20D with CC 10.3, 287.4 GB, 148 SMs",
+  "ours": "trace path is not present in any rtp-llm commit we could locate (the k3 handoff tree was removed); the same properties are read directly from 211 ncu device records above",
+  "status": "NOT FOUND",
+  "source": "rtp-llm"
+ }
+]

@@ -1,0 +1,14 @@
+# job/runtime files
+/.cache/
+/BRIEF.md
+/run.sh
+/status
+/out.jsonl
+/err.log
+/HANDOFF.md
+# full upstream clones are large; fetch.py re-creates them
+/data/raw/repos/
+__pycache__/
+*.pyc
+/review/chatgpt_send.sh
+/review/relay.log

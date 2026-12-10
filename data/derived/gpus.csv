@@ -1,0 +1,88 @@
+uuid,names,hosts,clusters,sites,pci_buses,sm_counts,total_memory,cc,pci_ext_device_id,snapshots,kinds,n_files,first_seen_unix,last_seen_unix
+00860419-bc33-5101-5163-4b555c93bb76,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-p7744,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+011f1f2f-7b17-4b38-7b06-5ff23615bf9c,NVIDIA L20D,,,,EB,,,,,aka-cuda-operators-20261030,env_device,1,,
+0408ab58-2651-36cc-a744-0340e34a5d20,NVIDIA L20D,,,,1B,,,,,aka-cuda-operators-20261030,env_device,1,,
+069e8c7e-ad36-30ba-0f2c-5062ba64d36b,NVIDIA L20D,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-hll57,asi-wlcb-lj-01,wlcb,EB,148,,,,aka-cuda-operators-20261030,env_device|env_host,4,,
+0a185945-8573-9fd4-e1b9-a6031c716a26,NVIDIA L20D,,,,BB,,,,,aka-cuda-operators-20261030,env_device,1,,
+0a62b9fa-48e8-9ffb-e87a-a5b4c42c3def,NVIDIA L20D,,,,75,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245063.9327557,1793245063.9327557
+0b3a12b2-74a3-ec15-e781-3e6cc000a06d,NVIDIA L20D,,,,DB,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245044.9178743,1793245044.9178743
+0d77c2ef-9313-5142-01a6-c61e39cdd3ad,,agate-l20d-asi-sh-ai-infra-lj-01-1-0-v1-dlqs2-work-worker-xck9m,asi-sh-ai-infra-lj-01,sh,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+0dcf054a-1da2-45bc-448b-5d814525f5ad,NVIDIA L20D,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-fkptd,asi-wlcb-lj-01,wlcb,9B,148,,,,aka-cuda-operators-20261030,env_device|env_host,3,,
+10c22632-355c-be90-d8d9-245920f25d46,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-tprq6,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+117047c9-a2f9-e5b6-47d9-bb464b47e7c3,,agate-l20d-asi-sh-ai-infra-lj-01-1-0-v1-dlqs2-work-worker-64ckr,asi-sh-ai-infra-lj-01,sh,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+153af237-eab4-3b61-87cb-7efbcd4c48d5,NVIDIA L20D,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-5n694,asi-wlcb-lj-01,wlcb,EB,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|env_host|ncu_device,15,1793245188.5473266,1793245188.5473266
+17cb19d7-da69-a540-ed0d-36c002610f42,NVIDIA L20D,,,,DB,,,,,aka-cuda-operators-20261030,env_device,1,,
+19cae9f4-e4dc-0dd5-4e10-fec6f0c7fa58,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-w227k,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,3,,
+1e4db296-84cc-8b07-c554-b6b2b5bbeb73,NVIDIA L20D,,,,75,,,,,aka-cuda-operators-20261030|other,env_device,2,,
+250e4117-9f41-fa47-29f0-9e0ccc904999,,agate-l20d-asi-sh-ai-infra-lj-01-1-0-v1-dlqs2-work-worker-l4tlg,asi-sh-ai-infra-lj-01,sh,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+25195fc9-7dea-88b2-a13f-54f2fe7d7302,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-n28ht,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+25c93b55-70f6-24b6-9edb-8b00225df005,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-cf67s,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+2a90c096-b090-8553-c9eb-6c0c21ff7bf7,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-gst9q,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+2b180edb-c863-585a-4f10-c341971f00d3,NVIDIA L20D,,,,32,,,,,aka-cuda-operators-20261030,env_device,1,,
+2d7ada3c-4b87-48ba-5c78-b06ed8dfc7ff,NVIDIA L20D,,,,BB,,,,,aka-cuda-operators-20261030,env_device,2,,
+32081f00-6c50-05f5-04c1-beae0c5c1a99,NVIDIA L20D,,,,68,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245004.255228,1793245004.255228
+36694f67-0fee-344c-b55e-579cb7a0cdeb,NVIDIA L20D,,,,75,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245053.9244468,1793245053.9244468
+39cf00b3-0f52-4c28-e4fa-7bab028cfdfd,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-wmvnl,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+3e3685e1-078c-108b-2c8f-87b361ffe7af,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-52xxz,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+4049a0d4-e5fa-7f73-fa46-8019aae54613,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-rrbpv,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,3,,
+40b960be-29cf-527c-8e0c-e12b27f2a35c,NVIDIA L20D,,,,BB,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245059.8897977,1793245059.8897977
+4353b3c6-da4e-1d7c-5d9c-0918cda5a2fe,NVIDIA L20D,,,,68,,,,,aka-cuda-operators-20261030,env_device,1,,
+4eafc4bf-4618-c953-4875-00d4da82213b,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-5lvmd,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+515cf406-09a5-ab29-d612-fdff7adbf406,NVIDIA L20D,,,,68,,,,,aka-cuda-operators-20261030,env_device,1,,
+521cadc0-f2b9-7ffa-507c-88892c71a2d5,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-kg7c2,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+527b4a90-2945-5fec-aa68-215c39614465,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-mmxjf,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+5af8db9a-e021-bab3-9dae-d59f184636cf,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-bj5zg,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,4,,
+5c5e98ea-050e-731b-8eb6-1ded56c56bc2,,agate-l20d-asi-sh-ai-infra-lj-01-1-0-v1-dlqs2-work-worker-4xvtl,asi-sh-ai-infra-lj-01,sh,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+5de18faf-7a3b-6724-d752-4e76030c2d5e,NVIDIA L20D,,,,9B,,,,,aka-cuda-operators-20261030,env_device,1,,
+5e6b5abb-61e8-a617-439d-2cf6386ef956,NVIDIA L20D,,,,EB,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793244935.6898577,1793244935.6898577
+602106cd-6b40-56e3-b929-589f51d4d271,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-zw65d,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+61989171-97b2-3ae9-dfe7-3fc08356075e,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-4wfsk,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+61dd0ce7-5a2a-674e-f77e-baa184283fa2,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-dvtmw,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+638c3832-dcf5-d870-dd62-8197d6ac7d1d,NVIDIA L20D,,,,32,,,,,aka-cuda-operators-20261030,env_device,1,,
+66e37ae0-d08a-c8b0-ef21-fa76ec61b06a,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-x72mg,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,4,,
+6710865e-fe0b-a5da-0344-4cdaa09386b5,,agate-l20d-asi-sh-ai-infra-lj-01-1-0-v1-dlqs2-work-worker-7kjcw,asi-sh-ai-infra-lj-01,sh,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+6ba4e5bd-a1cd-e4e0-014b-061a1cef7b1d,NVIDIA L20D,,,,EB,,,,,aka-cuda-operators-20261030,env_device,1,,
+6c56a8d2-7b1e-e69d-5b98-dfc5ec6e56f7,NVIDIA L20D,,,,68,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245038.1564374,1793245038.1564374
+6c71aff6-5942-648b-65dc-089238045f88,NVIDIA L20D,,,,75,,,,,aka-cuda-operators-20261030,env_device,1,,
+733feac4-8d91-dc75-48fc-b78e61a9a865,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-vpxsp,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,3,,
+78bdba8e-281d-20da-38c4-cb981178dc9b,NVIDIA L20D,,,,75,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245480.0507755,1793245480.0507755
+7e8be5da-32b7-6efa-9e72-3a06073b4715,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-2vnzm,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,4,,
+822140e8-0fa8-1a97-2eb0-cf40296c0ad2,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-px4nt,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,3,,
+82d3b2c8-6c9f-afab-72cd-638c241c8fe3,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-bcm8p,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+84ac5f93-9c09-c120-4411-99933e30a45c,,agate-l20d-asi-sh-ai-infra-lj-01-1-0-v1-dlqs2-work-worker-x4sf7,asi-sh-ai-infra-lj-01,sh,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+85461d18-d1c5-2a0c-c545-2c008574386b,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-np7jr,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+8fb78de4-5c8c-75f7-59f4-d5e94fa51a10,NVIDIA L20D,,,,75,,,,,aka-cuda-operators-20261030,env_device,1,,
+8fc626e7-e414-6afd-5485-7dd1568594ac,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-x8bls,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+92b813fb-e87f-8df0-9bed-cf9eceaa6bc0,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-hgdv9,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+95549778-0993-e471-b886-0ce28e7ca123,NVIDIA L20D,,,,68,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245212.0032203,1793245212.0032203
+9652feeb-b76e-a92f-72f2-1443da6db3ab,,agate-l20d-asi-sh-ai-infra-lj-01-1-0-v1-dlqs2-work-worker-f4qxc,asi-sh-ai-infra-lj-01,sh,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+996ee7ef-2a14-f460-a9f3-b3ce0e179f7f,NVIDIA L20D,,,,68,,,,,aka-cuda-operators-20261030,env_device,1,,
+99c8335a-603a-63aa-09e5-1a56e9f847e8,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-brkr5,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+9afad03a-df4a-6de9-6d34-272d5d417b15,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-24rhs,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+9bd992df-f3d9-71a7-f67b-7d59a27355c7,NVIDIA L20D,,,,32,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,26,1793245243.2471752,1793245243.2471752
+9c4d3e86-a5fe-b14e-d9c6-c18c0ec238c3,NVIDIA L20D,,,,BB,,,,,aka-cuda-operators-20261030,env_device,1,,
+9e5fd60f-a06d-4ad6-4c41-6ec4c81507b9,NVIDIA L20D,,,,68,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,26,1793244967.839705,1793245137.6281705
+a031372a-3d74-7631-c306-11617e7df9f9,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-gzlr6,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+a3903509-5354-0c6a-f598-524711501ead,NVIDIA L20D,,,,9B,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245039.4969218,1793245039.4969218
+a53fcd81-8b3a-45a5-52c3-5ee81d471475,NVIDIA L20D,,,,32,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245193.8592644,1793245193.8592644
+a6728dbf-17f9-dc9e-f241-31dcd5d1fa57,NVIDIA L20D,,,,1B,,,,,aka-cuda-operators-20261030,env_device,1,,
+b613cc93-a4da-67ce-f56b-e34fb71b6dd7,NVIDIA L20D,,,,DB,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245010.5584931,1793245010.5584931
+b84bda2c-5503-683d-8889-307f55c0c947,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-8zq98,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+b8dcc255-d3c7-bf6f-3f64-1344b459e3a6,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-x8jcs,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+bf34567e-8526-ccd9-a786-8a7416cb2f0c,NVIDIA L20D,,,,9B,148,287428771840,10.3,3182,aka-cuda-operators-20261030|other,env_device|ncu_device,15,1793245082.300584,1793245082.300584
+c0402006-8979-275f-6363-903c7c2d08f4,,,,,,,,,,aka-cuda-operators-20261030,uuid_ref,2,,
+c05fb7cb-e4f4-7272-2449-a6764c807c01,,,,,,,,,,aka-cuda-operators-20261030,uuid_ref,4,,
+c06e6d45-acd7-5cdb-1e57-d126b76bbf00,NVIDIA L20D,,,,32,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245206.744677,1793245206.744677
+c7a141ae-e649-3fee-b548-a11135e10ff7,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-fr8gl,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,1,,
+cc712376-96ea-c68d-85d8-bc07c3b8ed41,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-gvb9g,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+d107679b-b415-5cc5-6345-3c96666bf191,,,,,,,,,,aka-cuda-operators-20261030,uuid_ref,2,,
+d9072a45-69ee-4bd8-7a34-d2b1646b29fe,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-kc9bz,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,4,,
+dd1558e5-0ddc-d30c-fc1f-9555c4513134,,agate-l20d-asi-wlcb-lj-01-1-0-v1-tct5f-worker-d7da-worker-f285f,asi-wlcb-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+de3a1683-d935-1612-590d-3944caba0198,,,,,,,,,,aka-cuda-operators-20261030,uuid_ref,2,,
+e0ca4c7d-36fe-0274-5ab2-0c21bd78f077,NVIDIA L20D,,,,BB,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793244998.571125,1793244998.571125
+e24ba66d-2d72-fa74-cc72-d11bc3a543b7,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-w7kn5,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,5,,
+e385aba6-4660-062a-3eff-b49c4f855ecd,,agate-l20d-asi-sh-ai-infra-lj-01-1-0-v1-dlqs2-work-worker-vxx76,asi-sh-ai-infra-lj-01,sh,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+f65e448e-384c-f524-f502-e026c2bcb7a6,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-h4tv5,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+f911601d-b05e-4442-166b-4cc7aa7b8bd2,NVIDIA L20D,,,,68,148,287428771840,10.3,3182,aka-cuda-operators-20261030,env_device|ncu_device,13,1793245049.2966826,1793245049.2966826
+f988bd0a-3c68-1c69-41a1-d21f0e68e502,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-jpwpl,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,
+fdf67fc7-8d62-1ab5-2253-91ddb022057d,,agate-l20d-asi-wlcb-ai-infra-lj-01-1-0-v1-kt9c7-wo-worker-gxq86,asi-wlcb-ai-infra-lj-01,wlcb,,148,,,,aka-cuda-operators-20261030,env_host,2,,

@@ -1,0 +1,105 @@
+{
+ "files": {
+  "data/raw/evidence/aliyun_regional_name_change.html": {
+   "fetched": "2026-12-10T22:44:27Z",
+   "sha256": "31244c073f98c6cc517f3e8432e2ecf2ae6bc972bb2aba0430ac10066fbcc483",
+   "url": "https://help.aliyun.com/zh/user-center/product-overview/regional-name-change-announcement"
+  },
+  "data/raw/evidence/atrex-kernel-agent/ac16c190e5/orchestrator/optimize.py": {
+   "fetched": "2026-12-10T22:41:14Z",
+   "sha256": "470454ba928956ba50311a35e7fe3a0e0b829d9b1859ef205243a7f2a93f5794",
+   "url": "https://github.com/alibaba/atrex-kernel-agent/blob/ac16c190e5fd56e505c15c8ac1c59688263e9a4a/orchestrator/optimize.py"
+  },
+  "data/raw/evidence/gc-moe/740d1f9d2b/docs/sm100/gb200_gc_moe.md": {
+   "fetched": "2026-12-10T22:41:14Z",
+   "sha256": "c8a1d3b7b0a1f738941f7c64c6afb81956a876af8d33993d23091112398dd75f",
+   "url": "https://github.com/alibaba/gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm100/gb200_gc_moe.md"
+  },
+  "data/raw/evidence/gc-moe/740d1f9d2b/docs/sm90/h100_gc_moe.md": {
+   "fetched": "2026-12-10T22:41:14Z",
+   "sha256": "f6a12ecdfce7ca816ba83712d8eebb157daa50ccc036edd0cc0d39b944df063f",
+   "url": "https://github.com/alibaba/gc-moe/blob/740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c/docs/sm90/h100_gc_moe.md"
+  },
+  "data/raw/evidence/kernelschema_gpu_records.tar.gz": {
+   "fetched": "2026-12-10T22:41:14Z",
+   "note": "subset: files matching gpu_uuid / GPU-<uuid> / pci_bus_id / agate-l20d / host / display_name",
+   "sha256": "36bff57e558dcd69bcfdb95ba80399b6fda249537628bb103f43f9256cc3f1df",
+   "url": "https://github.com/bcacdwk/KernelSchema/tree/2d5e8bd0da39182f040e0a8c9e2b66c9e33eb0e9"
+  },
+  "data/raw/evidence/nvidia_cuda_gpus.html": {
+   "fetched": "2026-12-10T22:41:16Z",
+   "sha256": "71e91af4dcd5381d4e0dce3a2f1e06ea282e61dabf2c230d923cf4965f05045c",
+   "url": "https://developer.nvidia.com/cuda/gpus"
+  },
+  "data/raw/evidence/nvidia_supportedchips_580.105.08.html": {
+   "fetched": "2026-12-10T22:41:15Z",
+   "sha256": "aca34a668492c6b2e1cb0a1144cfa4ce2f7cd056671e4490d6bd5d703f62dfb7",
+   "url": "https://download.nvidia.com/XFree86/Linux-x86_64/580.105.08/README/supportedchips.html"
+  },
+  "data/raw/evidence/rtp-llm/bddcc05f8e/docs/glm53_decode_optimization_20261104.md": {
+   "fetched": "2026-12-10T22:41:14Z",
+   "sha256": "5e8bcbaf59b33ad46ec01c4601932cf8344db88d610c2e8aa3f73cdb7f90b60a",
+   "url": "https://github.com/alibaba/rtp-llm/blob/bddcc05f8ec1601bb228e75509af15704889a781/docs/glm53_decode_optimization_20261104.md"
+  },
+  "data/raw/evidence/rtp-llm/cbccbf6103/rtp_llm/flexlb/tools/whale_mock/README.md": {
+   "fetched": "2026-12-10T22:41:14Z",
+   "sha256": "a1887179613251cf1cdd85470c3a41f266e12dc9dfc6a136d966088036bf7d60",
+   "url": "https://github.com/alibaba/rtp-llm/blob/cbccbf610304080c048a6e5e3519499148f79e88/rtp_llm/flexlb/tools/whale_mock/README.md"
+  },
+  "data/raw/evidence/rtp-llm/e140b0a3d0/example/k3/main_migration/HANDOFF_BF16_20260925.md": {
+   "fetched": "2026-12-10T22:41:14Z",
+   "sha256": "6ab0c2e5d3a3e4e71bf044952b142bfdd835c7bef17ae6f9965fc5485c26b483",
+   "url": "https://github.com/alibaba/rtp-llm/blob/e140b0a3d04371099b30195509b83c8721ff4af1/example/k3/main_migration/HANDOFF_BF16_20260925.md"
+  },
+  "data/raw/evidence/rtp-llm/fda7e789dc/docs/remote_jit_cache_warmup_comparison.md": {
+   "fetched": "2026-12-10T22:41:14Z",
+   "sha256": "136b7f0e838cda85b4a094cdbac8bb7308b4b3e1a3d92f18cdad221858b611b9",
+   "url": "https://github.com/alibaba/rtp-llm/blob/fda7e789dc76a32ecab2c4169e6dd6e1c62bee49/docs/remote_jit_cache_warmup_comparison.md"
+  },
+  "data/raw/lw_comments.json": {
+   "fetched": "2026-12-10T22:34:15Z",
+   "sha256": "ee05bcc835138479293898ad8a5c19c32c5ab6016203a15f4693350b52940352",
+   "url": "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv?commentId=ojc9uCboG7f956Hg4",
+   "via": "https://www.lesswrong.com/graphql"
+  },
+  "data/raw/lw_post.json": {
+   "fetched": "2026-12-10T22:34:10Z",
+   "sha256": "5acfe1793294e37c5ef638a9684fd0a5fd7f5667587430d6d1568559551e1d84",
+   "url": "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv",
+   "via": "https://www.lesswrong.com/graphql"
+  }
+ },
+ "repos": {
+  "KernelSchema": {
+   "commits": [
+    "2d5e8bd0da39182f040e0a8c9e2b66c9e33eb0e9"
+   ],
+   "fetched": "2026-12-10T22:41:14Z",
+   "url": "https://github.com/bcacdwk/KernelSchema"
+  },
+  "atrex-kernel-agent": {
+   "commits": [
+    "ac16c190e5fd56e505c15c8ac1c59688263e9a4a"
+   ],
+   "fetched": "2026-12-10T22:41:14Z",
+   "url": "https://github.com/alibaba/atrex-kernel-agent"
+  },
+  "gc-moe": {
+   "commits": [
+    "740d1f9d2b0090d23a188e3d841e0b75e6cb0c9c"
+   ],
+   "fetched": "2026-12-10T22:41:14Z",
+   "url": "https://github.com/alibaba/gc-moe"
+  },
+  "rtp-llm": {
+   "commits": [
+    "e140b0a3d04371099b30195509b83c8721ff4af1",
+    "bddcc05f8ec1601bb228e75509af15704889a781",
+    "cbccbf610304080c048a6e5e3519499148f79e88",
+    "fda7e789dc76a32ecab2c4169e6dd6e1c62bee49"
+   ],
+   "fetched": "2026-12-10T22:41:14Z",
+   "url": "https://github.com/alibaba/rtp-llm"
+  }
+ }
+}
