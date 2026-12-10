@@ -42,9 +42,8 @@ def fig_estimates(m):
     v = c["dependence_variants"]
     rows = [
         ("Chao2, each run independent (central)", c["chao2"], BLUE),
+        ("Chao2, 16 simultaneous captures as one", v["burst"], "#6aabf1"),
         ("Chao2, 10-21 runs as one batch", v["v1021"], "#6aabf1"),
-        ("Chao2, 10-29 Nsight batch as one", v["nsight"], "#6aabf1"),
-        ("Chao2, both batches as one each", v["both"], "#6aabf1"),
         ("Uniform pool, simulated design", c["uniform"], "#6aabf1"),
         ("Uneven use, CV 1.0 (upper side)", c["gamma_cv1.0"], GRAY),
         ("Two pipelines, Chapman (upper side)", c["chapman"], GRAY),
@@ -72,7 +71,7 @@ def fig_estimates(m):
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     title(ax, "How many B300s does the platform draw from?",
-          f"Capture-recapture over {c['draws']} GPU assignments in {c['occasions']} public benchmark runs")
+          f"Capture-recapture over {c['draws']} run–board pairs in {c['occasions']} public benchmark runs")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "pool_estimates.png"), dpi=170)
     plt.close(fig)
@@ -99,21 +98,21 @@ def fig_discovery(m):
     x = np.arange(C.shape[1])
     fig, ax = plt.subplots(figsize=(9, 4.2))
     ax.plot(x, x, color=GRAY, lw=1.2, ls=(0, (4, 3)))
-    ax.text(56, 62, "every assignment a new GPU", ha="right", va="bottom", fontsize=9, color=INK2)
+    ax.text(56, 62, "every pair a new board", ha="right", va="bottom", fontsize=9, color=INK2)
     ax.fill_between(x, np.percentile(C, 5, axis=0), np.percentile(C, 95, axis=0), color="#cce3fd", lw=0)
     ax.plot(x, C.mean(axis=0), color=BLUE, lw=2)
     ax.plot(x[-1], C[0, -1], "o", color=BLUE, ms=8, mec=SURFACE, mew=2)
-    ax.annotate(f"{int(C[0, -1])} distinct after {x[-1]} assignments", (x[-1], C[0, -1]),
+    ax.annotate(f"{int(C[0, -1])} distinct after {x[-1]} run–board pairs", (x[-1], C[0, -1]),
                 xytext=(-330, 14), textcoords="offset points", ha="right",
                 arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8), fontsize=9.5, color=INK)
-    ax.set_xlabel("GPU assignments read (benchmarks in random order; band = 5–95% of 500 orderings)")
+    ax.set_xlabel("Run–board pairs read (runs in random order; band = 5–95% of 500 orderings)")
     ax.set_ylabel("Distinct GPU UUIDs")
     ax.grid(color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     ax.set_xlim(0, x[-1] + 3)
     ax.set_ylim(0, x[-1] + 3)
     title(ax, "The census is nowhere near saturating",
-          f"A small pool would bend this curve flat; {int(C[0, -1])} of {x[-1]} assignments landed on a GPU not seen before")
+          f"A small pool would bend this curve flat; {int(C[0, -1])} of {x[-1]} run–board pairs were a board not seen before")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "discovery_curve.png"), dpi=170)
     plt.close(fig)

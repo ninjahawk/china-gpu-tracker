@@ -21,15 +21,17 @@
 ## Headline
 
 > **At least 90 physically distinct NVIDIA B300 GPUs** appear by board UUID in one public snapshot
-> of Alibaba's internal kernel wiki, all reporting under the disguised name "L20D". 48 of them are
-> attributed by host name to mainland clusters (40 in Ulanqab, Inner Mongolia; 8 in an `sh` cluster).
-> Because they sit in 8-GPU servers, at least **12 servers / 96 B300s** must be installed.
+> of Alibaba's internal kernel wiki, all reporting under the disguised name "L20D". Because they sit
+> in 8-GPU servers, at least **12 servers / 96 B300s** must be installed behind this one platform.
+> 48 of the 90 carry a host name in a named mainland cluster: **40 in Ulanqab**, Inner Mongolia
+> (≥ 48 installed), and 8 in a cluster named `sh`, most likely Shanghai (≥ 56 installed with them).
 >
 > How often the same board comes back across benchmark runs says the pool those runs draw from
-> holds **about 310 B300s (95% interval 200–534)**. Depending on how much the runs' draws depend on
-> each other, the point estimate moves between 249 and 402 (widest interval 176–746).
+> holds **about 310 B300s (95% interval 200–534)**. Other ways of handling dependence between runs
+> give 249 to 311. The main risk points upward: if some boards are used far more often than others,
+> the pool is nearer 460.
 
-These are floors on what one company's one benchmarking platform touched over a few weeks, not an
+These are floors on what one company's one benchmarking platform touched in October 2026, not an
 estimate of China's national stock. Read *What this cannot see* before quoting them.
 
 ---
@@ -64,7 +66,7 @@ carry one identical signature: compute capability 10.3, 148 SMs, 287,428,771,840
 PCI ID `0x26BA10DE` (the L20's) with extended ID `0x3182`, which NVIDIA's own driver 580.105.08
 chip list names *NVIDIA B300 SXM6 AC*. Memory clock × bus width gives 7,672 GB/s.
 
-**2. 90 distinct boards, and the census is not saturating.** 111 GPU assignments across 49
+**2. 90 distinct boards, and the census is not saturating.** 111 run–board pairs across 49
 benchmark runs (44 in the 2026-10-30 wiki, 5 validation runs from 2026-10-21) landed on 90 different
 UUIDs; 74 boards were seen in one run, 11 in two, 5 in three. If the pool were small, the curve below
 would bend flat as boards repeat. It barely bends. The platform
@@ -76,7 +78,9 @@ also hands out many boards at once: on 29 October at 03:34 UTC, 16 profiling job
 **3. The boards sit in real 8-GPU servers in named sites.** The 38 boards with a PCI address use
 exactly eight bus IDs, the layout of an 8-GPU HGX baseboard, and eight different boards share bus
 `0x68`, so they are in at least eight different servers. Host names put 40 boards in two Ulanqab
-clusters (`asi-wlcb-lj-01`, `asi-wlcb-ai-infra-lj-01`) and 8 in `asi-sh-ai-infra-lj-01`.
+clusters (`asi-wlcb-lj-01`, `asi-wlcb-ai-infra-lj-01`) and 8 in `asi-sh-ai-infra-lj-01`. The 42
+boards without a host name are not placed, but the pools are linked: all 5 boards seen both with
+and without a host name are in Ulanqab clusters.
 
 ![Floor breakdown](figures/floor_breakdown.png)
 
@@ -133,16 +137,16 @@ Treating each of the 49 runs as a capture occasion, the number of boards seen in
   N̂ = S + ((m−1)/m) · Q₁(Q₁−1) / (2(Q₂+1)) = 90 + (48/49) · 74·73 / 24 ≈ 310,
 
 with Chao's log-normal 95% interval 200–534. With independent runs, Chao2 errs low when some boards
-are drawn more often than others. The runs are not fully independent, though. The 20 Nsight
-profiles of 29 October were launched as one batch (16 started within 15 seconds), and a batch cannot
-put two jobs on one board at once, which removes repeats and pushes the estimate up. Boards are also
-handed out again within minutes of release, which adds repeats and pushes it down. The sensitivity
-table recomputes Chao2 with each batch merged into one occasion (293 to 402) and with a direct
-simulation of the run design in which every run draws its 1–4 boards uniformly from N (249,
-95% interval 176–365). Two further scenarios sit on the upper side and are reported separately:
-uneven use across boards (462 at CV 1.0) and a two-source Chapman estimate that treats the two
-benchmark pipelines as independent samples (526). The pipelines partly draw from different
-sub-pools, which inflates the second.
+are drawn more often than others. The runs are not fully independent, though. On 29 October 16
+Nsight profiles ran on 16 boards at the same moment; jobs that run at once cannot share a board, which
+removes repeats and pushes the estimate up. Boards are also handed out again within minutes of
+release, which adds repeats and pushes it down. Merging the 16 simultaneous captures into one
+draw-without-replacement occasion, or the five 10-21 validation runs into one, moves Chao2 to between
+293 and 311. A direct simulation of the run design, in which every run draws its 1–4 boards
+uniformly from N, gives 249 (95% interval 172–386). Two further scenarios sit on the upper side and
+are reported separately: uneven use across boards (462 at CV 1.0) and a two-source Chapman estimate
+that treats the two benchmark pipelines as independent samples (526). The pipelines partly draw from
+different sub-pools, which inflates the second.
 
 ## Sensitivity
 
@@ -152,15 +156,14 @@ Every number above rests on a stated assumption. Changing one at a time:
 |---|---:|---:|
 | Baseline | 96 | 310 |
 | Servers not fully populated, or not 8-GPU | 90 | 310 |
-| Only site-attested boards count as "in China" | 48 | – |
-| `sh` is not a mainland site | 40 | – |
+| Only site-attested boards count as "in China" | 48 seen / 56 installed | – |
+| `sh` is not a mainland site | 40 seen / 48 installed | – |
 | Drop the 4 UUIDs with no device name / SM count | 88 | 307 |
-| Overlapping timed captures as one occasion | – | 366 |
-| Whole 10-29 Nsight batch (both arms) as one occasion | – | 402 |
+| 16 simultaneously running Nsight captures as one occasion | – | 311 |
 | 10-21 validation runs as one occasion | – | 293 |
-| Both batches as one occasion each | – | 369 |
+| Both of the above | – | 293 |
 | Uniform pool, simulated run design | – | 249 |
-| Uneven use across boards, CV 0.5 (upper side) | – | 299 |
+| Uneven use across boards, CV 0.5 | – | 299 |
 | Uneven use across boards, CV 1.0 (upper side) | – | 462 |
 | Two pipelines as independent samples, Chapman (upper side) | – | 526 |
 

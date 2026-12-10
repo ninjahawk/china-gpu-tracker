@@ -176,7 +176,9 @@ def main():
     #    ncu device attributes, packed so the analysis can run without the 700 MB clone.
     ks = os.path.join(REPOS, "KernelSchema")
     tar = os.path.join(EVID, "kernelschema_gpu_records.tar.gz")
-    if not os.path.exists(tar) or "--refresh" in sys.argv:
+    # rebuilt from the pinned clone on every run (byte-deterministic), so the analysis input
+    # always matches the commit; without a clone the committed archive is used as-is
+    if os.path.isdir(os.path.join(ks, ".git")):
         out = subprocess.run(
             ["grep", "-rIlE", "--exclude-dir=.git",
              r'gpu_uuid|GPU-[0-9a-f]{8}-|pci_bus_id|agate-l20d|"host":|device__attribute_display_name', "."],

@@ -32,7 +32,13 @@
   },
   "installed_floor": 96,
   "mainland_site_attested": 48,
-  "ulanqab_attested": 40
+  "mainland_installed_floor": 56,
+  "ulanqab_installed_floor": 48,
+  "ulanqab_attested": 40,
+  "linking_boards": 5,
+  "linking_board_sites": {
+   "wlcb": 5
+  }
  },
  "capture": {
   "occasions": 49,
@@ -53,8 +59,8 @@
   },
   "uniform": {
    "point": 249.3670237540754,
-   "lo95": 176.0,
-   "hi95": 365.0,
+   "lo95": 172.13513513513513,
+   "hi95": 385.7560975609756,
    "curve": [
     {
      "N": 90,
@@ -340,8 +346,8 @@
   },
   "gamma_cv0.5": {
    "point": 298.73636363636365,
-   "lo95": 224.0,
-   "hi95": 495.0,
+   "lo95": 212.2037037037037,
+   "hi95": 499.22727272727275,
    "curve": [
     {
      "N": 90,
@@ -627,8 +633,8 @@
   },
   "gamma_cv1.0": {
    "point": 461.69672131147524,
-   "lo95": 323.0,
-   "hi95": 758.0,
+   "lo95": 308.07142857142856,
+   "hi95": 779.5416666666666,
    "curve": [
     {
      "N": 90,
@@ -921,29 +927,17 @@
    "hi95": 1176.1729436667792
   },
   "dependence_variants": {
-   "timed": {
-    "label": "Overlapping timed captures as one occasion",
-    "occasions": 30,
+   "burst": {
+    "label": "16 simultaneously running Nsight captures as one occasion",
+    "occasions": 50,
     "freq": {
-     "1": 76,
-     "2": 9,
+     "1": 74,
+     "2": 11,
      "3": 5
     },
-    "point": 365.5,
-    "lo95": 223.3271581305955,
-    "hi95": 659.2782405641228
-   },
-   "nsight": {
-    "label": "Whole 10-29 Nsight batch (both arms) as one occasion",
-    "occasions": 25,
-    "freq": {
-     "1": 77,
-     "2": 8,
-     "3": 5
-    },
-    "point": 402.1066666666667,
-    "lo95": 238.44367612305882,
-    "hi95": 746.2123353575876
+    "point": 310.5816666666667,
+    "lo95": 199.62327558494133,
+    "hi95": 533.8498248644582
    },
    "v1021": {
     "label": "10-21 validation runs as one occasion",
@@ -958,16 +952,16 @@
     "hi95": 493.8165263748456
    },
    "both": {
-    "label": "Both batches as one occasion each",
-    "occasions": 21,
+    "label": "Both of the above",
+    "occasions": 46,
     "freq": {
-     "1": 77,
-     "2": 9,
+     "1": 74,
+     "2": 12,
      "3": 4
     },
-    "point": 368.66666666666663,
-    "lo95": 225.09143552467148,
-    "hi95": 664.833710290458
+    "point": 293.25250836120404,
+    "lo95": 192.2529462369379,
+    "hi95": 494.01361208111484
    }
   }
  },
@@ -977,15 +971,16 @@
   "peak_simultaneous": 16,
   "started_within_15s": 16,
   "first_start_unix": 1793244865.974656,
-  "last_finish_unix": 1793245480.0507755
+  "last_finish_unix": 1793245480.0507755,
+  "running_at_peak": 16
  },
  "central": {
   "estimator": "Chao2 (bias-corrected)",
   "point": 310.48979591836735,
   "point_min": 249.3670237540754,
-  "point_max": 402.1066666666667,
-  "lo95": 176.0,
-  "hi95": 746.2123353575876
+  "point_max": 310.5816666666667,
+  "lo95": 172.13513513513513,
+  "hi95": 533.8498248644582
  },
  "sensitivity": [
   {
@@ -1002,13 +997,13 @@
   },
   {
    "assumption": "Only site-attested GPUs count as 'in China'",
-   "floor": 48,
+   "floor": "48 seen / 56 installed",
    "central": null,
    "note": "40 Ulanqab + 8 'sh' pods; the rest share the platform but name no site"
   },
   {
    "assumption": "'sh' is not a mainland site",
-   "floor": 40,
+   "floor": "40 seen / 48 installed",
    "central": null,
    "note": "Ulanqab only (site code na130 confirmed)"
   },
@@ -1019,16 +1014,10 @@
    "note": "86 UUIDs remain"
   },
   {
-   "assumption": "Overlapping timed captures as one occasion",
+   "assumption": "16 simultaneously running Nsight captures as one occasion",
    "floor": null,
-   "central": 365.5,
-   "note": "Chao2 95%: 223-659; 30 occasions"
-  },
-  {
-   "assumption": "Whole 10-29 Nsight batch (both arms) as one occasion",
-   "floor": null,
-   "central": 402.1066666666667,
-   "note": "Chao2 95%: 238-746; 25 occasions"
+   "central": 310.5816666666667,
+   "note": "Chao2 95%: 200-534; 50 occasions"
   },
   {
    "assumption": "10-21 validation runs as one occasion",
@@ -1037,28 +1026,28 @@
    "note": "Chao2 95%: 192-494; 45 occasions"
   },
   {
-   "assumption": "Both batches as one occasion each",
+   "assumption": "Both of the above",
    "floor": null,
-   "central": 368.66666666666663,
-   "note": "Chao2 95%: 225-665; 21 occasions"
+   "central": 293.25250836120404,
+   "note": "Chao2 95%: 192-494; 46 occasions"
   },
   {
    "assumption": "Uniform pool, simulated benchmark design",
    "floor": null,
    "central": 249.3670237540754,
-   "note": "95%: 176-365"
+   "note": "95%: 172-386"
   },
   {
-   "assumption": "Uneven use across boards, CV 0.5 (upper-side scenario)",
+   "assumption": "Uneven use across boards, CV 0.5",
    "floor": null,
    "central": 298.73636363636365,
-   "note": "95%: 224-495"
+   "note": "95%: 212-499"
   },
   {
    "assumption": "Uneven use across boards, CV 1.0 (upper-side scenario)",
    "floor": null,
    "central": 461.69672131147524,
-   "note": "95%: 323-758"
+   "note": "95%: 308-780"
   },
   {
    "assumption": "Two pipelines as independent samples, Chapman (upper-side scenario)",

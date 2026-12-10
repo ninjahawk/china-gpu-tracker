@@ -117,7 +117,8 @@ def sim_distinct(N, ks, reps, rng, cv=0.0):
 
 
 def pool_estimate(ks, S, rng, cv=0.0, reps=2000):
-    """Moment estimate (median simulated S == observed S) and 95% inversion interval."""
+    """Moment estimate (mean simulated S == observed S) and 95% test-inversion interval,
+    with both the point and the interval ends interpolated between grid values."""
     grid = sorted(set(np.unique(np.round(np.geomspace(max(S, 60), 6000, 70))).astype(int)))
     stats = []
     for N in grid:
@@ -128,8 +129,20 @@ def pool_estimate(ks, S, rng, cv=0.0, reps=2000):
     Ns = np.array([x[0] for x in stats])
     mean = np.array([x[4] for x in stats])
     point = float(np.interp(S, mean, Ns)) if mean.min() <= S <= mean.max() else float("nan")
-    lo = min((N for N, _, pge, _, _ in stats if pge >= 0.025), default=float("nan"))
-    hi = max((N for N, _, _, ple, _ in stats if ple >= 0.025), default=float("nan"))
+    pge = np.array([x[2] for x in stats])  # P(S_sim >= S_obs): rises with N
+    ple = np.array([x[3] for x in stats])  # P(S_sim <= S_obs): falls with N
+
+    def crossing(p, rising):
+        idx = np.nonzero(p >= 0.025)[0]
+        if not len(idx):
+            return float("nan")
+        i = idx[0] if rising else idx[-1]
+        j = i - 1 if rising else i + 1
+        if j < 0 or j >= len(p) or p[i] == p[j]:
+            return float(Ns[i])
+        return float(Ns[j] + (0.025 - p[j]) * (Ns[i] - Ns[j]) / (p[i] - p[j]))
+
+    lo, hi = crossing(pge, True), crossing(ple, False)
     return {"point": point, "lo95": lo, "hi95": hi,
             "curve": [{"N": int(N), "mean_S": m} for N, _, _, _, m in stats]}
 
@@ -174,8 +187,19 @@ def main():
                                 "per_cluster_sum": servers_cluster},
         "installed_floor": servers_floor * GPUS_PER_SERVER,
         "mainland_site_attested": site.get("wlcb", 0) + site.get("sh", 0),
+        "mainland_installed_floor": GPUS_PER_SERVER * sum(math.ceil(n / GPUS_PER_SERVER) for n in clusters.values()),
+        "ulanqab_installed_floor": GPUS_PER_SERVER * sum(math.ceil(n / GPUS_PER_SERVER) for c, n in clusters.items() if "-wlcb-" in c),
         "ulanqab_attested": site.get("wlcb", 0),
     }
+
+    # boards seen both with a host name and in a host-less record: which sites do they sit in?
+    kinds_by = defaultdict(set)
+    for o in obs:
+        if o["uuid"]:
+            kinds_by[o["uuid"]].add(o["kind"])
+    link = [g for g in gpus if g["hosts"] and kinds_by[g["uuid"]] - {"env_host"}]
+    out["floors"]["linking_boards"] = len(link)
+    out["floors"]["linking_board_sites"] = dict(Counter(g["sites"] for g in link))
 
     # ---------------- capture-recapture ----------------
     occ = occasions(obs)
@@ -228,14 +252,28 @@ def main():
             o2.setdefault(g or b, set()).update(s_)
         return o2
 
-    timed = {b for b, _ in iv}
+    # the timed captures running at the same instant (the peak-overlap moment): only these were
+    # necessarily drawn without replacement together; chained overlaps allow sequential reuse
+    t_peak = max((a for a, _, _ in iv.values()), key=lambda t: sum(1 for a, b, _ in iv.values() if a <= t < b))
+    burst = [k for k, (a, b, _) in iv.items() if a <= t_peak < b]
+    out["concurrency"]["running_at_peak"] = len(burst)
+
+    def regroup(take):
+        """take: list of (name, set of (benchmark, uuid) pairs) moved into one shared occasion."""
+        o2 = {b: set(s_) for b, s_ in occ.items()}
+        for name, pairs in take:
+            o2[name] = set()
+            for b, u in pairs:
+                if b in o2 and u in o2[b]:
+                    o2[b].discard(u)
+                    o2[name].add(u)
+        return {b: s_ for b, s_ in o2.items() if s_}
+
+    v1021 = [(b, u) for b, s_ in occ.items() if b.startswith("1021:") for u in s_]
     variants = {
-        "timed": ("Overlapping timed captures as one occasion", merged([("timed", lambda b: b in timed)])),
-        "nsight": ("Whole 10-29 Nsight batch (both arms) as one occasion",
-                   merged([("nsight", lambda b: b in dev_occ)])),
-        "v1021": ("10-21 validation runs as one occasion", merged([("v1021", lambda b: b.startswith("1021:"))])),
-        "both": ("Both batches as one occasion each",
-                 merged([("nsight", lambda b: b in dev_occ), ("v1021", lambda b: b.startswith("1021:"))])),
+        "burst": (f"{len(burst)} simultaneously running Nsight captures as one occasion", regroup([("burst", burst)])),
+        "v1021": ("10-21 validation runs as one occasion", regroup([("v1021", v1021)])),
+        "both": ("Both of the above", regroup([("burst", burst), ("v1021", v1021)])),
     }
     var_out = {}
     for key, (label, o2) in variants.items():
@@ -247,11 +285,11 @@ def main():
 
     # central = Chao2 on independent benchmark occasions; range = envelope of the 95% intervals
     # of Chao2 under every dependence assumption and of the uniform-pool simulation
-    pts = [ch[0]] + [v["point"] for v in var_out.values()]
+    pts = [ch[0], uni["point"]] + [v["point"] for v in var_out.values()]
     lo = min([ch[1], uni["lo95"]] + [v["lo95"] for v in var_out.values()])
     hi = max([ch[2], uni["hi95"]] + [v["hi95"] for v in var_out.values()])
     out["central"] = {"estimator": "Chao2 (bias-corrected)", "point": ch[0],
-                      "point_min": min(pts + [uni["point"]]), "point_max": max(pts + [uni["point"]]),
+                      "point_min": min(pts), "point_max": max(pts),
                       "lo95": lo, "hi95": hi}
 
     # ---------------- sensitivity ----------------
@@ -263,20 +301,20 @@ def main():
     row("Baseline", out["floors"]["installed_floor"], ch[0],
         f"{S_all} UUIDs, 8-GPU servers, Chao2 over {M} occasions")
     row("Servers not fully populated / not 8-GPU", S_all, ch[0], "installed floor falls back to the observed count")
-    row("Only site-attested GPUs count as 'in China'", out["floors"]["mainland_site_attested"], None,
+    row("Only site-attested GPUs count as 'in China'", f"{out['floors']['mainland_site_attested']} seen / {out['floors']['mainland_installed_floor']} installed", None,
         f"{out['floors']['ulanqab_attested']} Ulanqab + {site.get('sh', 0)} 'sh' pods; the rest share the platform but name no site")
-    row("'sh' is not a mainland site", out["floors"]["ulanqab_attested"], None, "Ulanqab only (site code na130 confirmed)")
+    row("'sh' is not a mainland site", f"{out['floors']['ulanqab_attested']} seen / {out['floors']['ulanqab_installed_floor']} installed", None, "Ulanqab only (site code na130 confirmed)")
     drop4 = {g["uuid"] for g in gpus if not g["names"] and not g["sm_counts"]}
     occ4 = occasions(obs, drop=drop4)
     S4, _, f4 = freq(occ4)
     row(f"Drop the {len(drop4)} UUIDs that carry no device name / SM count",
         max(math.ceil(S4 / GPUS_PER_SERVER), servers_bus) * GPUS_PER_SERVER,
         chao2(S4, f4, len(occ4))[0], f"{S4} UUIDs remain")
-    for key in ("timed", "nsight", "v1021", "both"):
+    for key in ("burst", "v1021", "both"):
         v = var_out[key]
         row(v["label"], None, v["point"], f"Chao2 95%: {v['lo95']:.0f}-{v['hi95']:.0f}; {v['occasions']} occasions")
     row("Uniform pool, simulated benchmark design", None, uni["point"], f"95%: {uni['lo95']:.0f}-{uni['hi95']:.0f}")
-    row("Uneven use across boards, CV 0.5 (upper-side scenario)", None, het05["point"], f"95%: {het05['lo95']:.0f}-{het05['hi95']:.0f}")
+    row("Uneven use across boards, CV 0.5", None, het05["point"], f"95%: {het05['lo95']:.0f}-{het05['hi95']:.0f}")
     row("Uneven use across boards, CV 1.0 (upper-side scenario)", None, het10["point"], f"95%: {het10['lo95']:.0f}-{het10['hi95']:.0f}")
     row("Two pipelines as independent samples, Chapman (upper-side scenario)", None, cp[0],
         f"n1={n1}, n2={n2}, overlap={mm}; pipelines partly use different pools, which inflates this")
