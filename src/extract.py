@@ -99,6 +99,7 @@ def main():
             if mb:
                 bus = mb.group(2).upper()
             fin = (parent or {}).get("finished_at", "") if isinstance(parent, dict) else ""
+            sta = (parent or {}).get("started_at", "") if isinstance(parent, dict) else ""
             host = d.get("host", "")
             obs.append({
                 "file": path, "snapshot": snapshot_of(path),
@@ -107,7 +108,7 @@ def main():
                 "pci_bus": bus, "sm_count": d.get("sm_count", ""),
                 "cpu_affinity": ";".join(map(str, d.get("cpu_affinity", []) or [])),
                 "driver": d.get("driver", ""), "job_id": d.get("job_id", ""),
-                "finished_at": fin, "total_memory": "", "cc": "",
+                "started_at": sta, "finished_at": fin, "total_memory": "", "cc": "",
                 "pci_device_id": "", "pci_ext_device_id": "", "pci_subsys_id": "",
             })
         walk_json(doc, cb)
@@ -130,7 +131,7 @@ def main():
             "name": a.get("device__attribute_display_name", "").strip(), "host": "",
             "pci_bus": "%02X" % int(a.get("device__attribute_pci_bus_id", "0") or 0),
             "sm_count": a.get("device__attribute_multiprocessor_count", ""),
-            "cpu_affinity": "", "driver": "", "job_id": "", "finished_at": "",
+            "cpu_affinity": "", "driver": "", "job_id": "", "started_at": "", "finished_at": "",
             "total_memory": a.get("device__attribute_total_memory", ""),
             "cc": a.get("device__attribute_compute_capability_major", "") + "." +
                   a.get("device__attribute_compute_capability_minor", ""),
@@ -147,8 +148,8 @@ def main():
             if u not in seen:
                 obs.append({"file": path, "snapshot": snapshot_of(path), "kind": "text_only",
                             "uuid": u, "name": "", "host": "", "pci_bus": "", "sm_count": "",
-                            "cpu_affinity": "", "driver": "", "job_id": "", "finished_at": "",
-                            "total_memory": "", "cc": "", "pci_device_id": "",
+                            "cpu_affinity": "", "driver": "", "job_id": "", "started_at": "",
+                            "finished_at": "", "total_memory": "", "cc": "", "pci_device_id": "",
                             "pci_ext_device_id": "", "pci_subsys_id": ""})
                 seen.add(u)
 
@@ -159,7 +160,7 @@ def main():
             host_text[h].add(path)
 
     cols = ["file", "snapshot", "kind", "uuid", "name", "host", "pci_bus", "sm_count",
-            "cpu_affinity", "driver", "job_id", "finished_at", "total_memory", "cc",
+            "cpu_affinity", "driver", "job_id", "started_at", "finished_at", "total_memory", "cc",
             "pci_device_id", "pci_ext_device_id", "pci_subsys_id"]
     obs.sort(key=lambda o: (o["uuid"], o["file"], o["kind"]))
     with open(os.path.join(OUT, "observations.csv"), "w", newline="") as f:

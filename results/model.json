@@ -917,7 +917,26 @@
    "point": 525.75,
    "lo95": 263.7410433938339,
    "hi95": 1176.1729436667792
+  },
+  "batch_as_one_occasion": {
+   "chao1": 306.0,
+   "chao1_lo95": 195.62879440786705,
+   "chao1_hi95": 528.512770729292,
+   "uniform": 269.43827751196176,
+   "freq": {
+    "1": 73,
+    "2": 11,
+    "3": 3
+   }
   }
+ },
+ "concurrency": {
+  "timed_captures": 20,
+  "distinct_boards": 19,
+  "peak_simultaneous": 16,
+  "started_within_15s": 16,
+  "first_start_unix": 1793244865.974656,
+  "last_finish_unix": 1793245480.0507755
  },
  "central": {
   "estimator": "Chao1 (bias-corrected)",
@@ -967,6 +986,12 @@
    "floor": null,
    "central": 227.25,
    "note": "42 UUIDs, freq {1: 39, 2: 3}"
+  },
+  {
+   "assumption": "Overlapping timed captures as one draw-without-replacement occasion",
+   "floor": null,
+   "central": 306.0,
+   "note": "Chao1 95%: 196-529; uniform-pool simulation 269"
   },
   {
    "assumption": "Uniform pool (every GPU equally likely)",

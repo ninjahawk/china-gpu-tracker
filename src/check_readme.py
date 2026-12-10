@@ -54,6 +54,7 @@ def main():
         (f"gives {r0(cap['uniform']['point'])} ({r0(cap['uniform']['lo95'])}–{r0(cap['uniform']['hi95'])})", "uniform"),
         (f"({r0(cap['gamma_cv0.5']['point'])} at CV 0.5, {r0(cap['gamma_cv1.0']['point'])} at CV 1.0)", "gamma"),
         (f"({cap['chapman']['n1']} and {cap['chapman']['n2']} boards, {cap['chapman']['m']} in common) gives {r0(cap['chapman']['point'])} ({r0(cap['chapman']['lo95'])}–{r0(cap['chapman']['hi95'])})", "chapman"),
+        (f"{m['concurrency']['started_within_15s']} profiling jobs started within\n15 seconds on {m['concurrency']['started_within_15s']} different B300s, and all {m['concurrency']['peak_simultaneous']} were running", "concurrency"),
     ]
     for name, r in sens.items():
         key = {"Baseline": "| Baseline |",
@@ -63,6 +64,7 @@ def main():
                "Drop the 4 UUIDs that carry no device name / SM count": "| Drop the 4 UUIDs with no device name / SM count |",
                "Host-record benchmarks only": "| Host-record benchmarks only |",
                "Device-record benchmarks only": "| Device-record benchmarks only |",
+               "Overlapping timed captures as one draw-without-replacement occasion": "| Overlapping timed captures as one draw (no repeats inside it) |",
                "Uniform pool (every GPU equally likely)": "| Uniform pool (all boards equally likely) |",
                "Unequal propensities, CV 0.5": "| Uneven use, CV 0.5 |",
                "Unequal propensities, CV 1.0": "| Uneven use, CV 1.0 |",

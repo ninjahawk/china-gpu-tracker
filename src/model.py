@@ -186,6 +186,39 @@ def main():
         "chapman": {"n1": n1, "n2": n2, "m": m, "point": cp[0], "lo95": cp[1], "hi95": cp[2]},
     }
 
+    # concurrency: Nsight captures carry start/finish times; the scheduler cannot give one
+    # board to two overlapping jobs, so the peak overlap is a floor on boards held at once
+    iv = {}
+    for o in obs:
+        if o["started_at"] and o["finished_at"] and benchmark_of(o["file"]):
+            iv[(benchmark_of(o["file"]), o["uuid"])] = (float(o["started_at"]), float(o["finished_at"]), o["uuid"])
+    ev = sorted([(a, 1) for a, _, _ in iv.values()] + [(b, -1) for _, b, _ in iv.values()], key=lambda x: (x[0], x[1]))
+    cur = peak = 0
+    for _, d in ev:
+        cur += d
+        peak = max(peak, cur)
+    starts = sorted(a for a, _, _ in iv.values())
+    first_burst = sum(1 for a in starts if a - starts[0] <= 15)
+    out["concurrency"] = {"timed_captures": len(iv), "distinct_boards": len({u for _, _, u in iv.values()}),
+                          "peak_simultaneous": peak, "started_within_15s": first_burst,
+                          "first_start_unix": starts[0], "last_finish_unix": max(b for _, b, _ in iv.values())}
+
+    # variant: the timed captures overlap, i.e. they were drawn together without replacement;
+    # treat them as one capture occasion instead of one per benchmark
+    timed = defaultdict(set)
+    for o in obs:
+        b = benchmark_of(o["file"])
+        if b and o["finished_at"]:
+            timed[b].add(o["uuid"])
+    occ_c = {b: s - timed.get(b, set()) for b, s in occ.items()}
+    occ_c = {b: s for b, s in occ_c.items() if s}
+    occ_c["timed-capture-batch"] = set().union(*timed.values())
+    S_c, _, f_c = freq(occ_c)
+    ch_c = chao1(S_c, f_c)
+    uni_c = pool_estimate([len(s) for s in occ_c.values()], S_c, rng)
+    out["capture"]["batch_as_one_occasion"] = {"chao1": ch_c[0], "chao1_lo95": ch_c[1], "chao1_hi95": ch_c[2],
+                                               "uniform": uni_c["point"], "freq": {str(k): v for k, v in sorted(f_c.items())}}
+
     # central estimate = Chao1; range = widest of the 95% intervals of the defensible estimators
     lo = min(ch[1], uni["lo95"])
     hi = max(ch[2], uni["hi95"])
@@ -212,6 +245,8 @@ def main():
     row("Host-record benchmarks only", None, chao1(S_h, f_h)[0], f"{S_h} UUIDs, freq {dict(f_h)}")
     S_d, _, f_d = freq(dev_occ)
     row("Device-record benchmarks only", None, chao1(S_d, f_d)[0], f"{S_d} UUIDs, freq {dict(f_d)}")
+    row("Overlapping timed captures as one draw-without-replacement occasion", None, ch_c[0],
+        f"Chao1 95%: {ch_c[1]:.0f}-{ch_c[2]:.0f}; uniform-pool simulation {uni_c['point']:.0f}")
     row("Uniform pool (every GPU equally likely)", None, uni["point"], f"95%: {uni['lo95']:.0f}-{uni['hi95']:.0f}")
     row("Unequal propensities, CV 0.5", None, het05["point"], f"95%: {het05['lo95']:.0f}-{het05['hi95']:.0f}")
     row("Unequal propensities, CV 1.0", None, het10["point"], f"95%: {het10['lo95']:.0f}-{het10['hi95']:.0f}")
@@ -257,6 +292,7 @@ def main():
     print(f"  chao1 {ch[0]:.0f} ({ch[1]:.0f}-{ch[2]:.0f}); uniform {uni['point']:.0f} ({uni['lo95']}-{uni['hi95']}); "
           f"cv0.5 {het05['point']:.0f}; cv1.0 {het10['point']:.0f}; chapman {cp[0]:.0f} ({cp[1]:.0f}-{cp[2]:.0f})")
     print(f"central {out['central']}")
+    print(f"concurrency {out['concurrency']}; batch variant chao1 {ch_c[0]:.0f}, uniform {uni_c['point']:.0f}")
     if "github" in out:
         print("github:", out["github"])
 

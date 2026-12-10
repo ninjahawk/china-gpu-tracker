@@ -65,7 +65,9 @@ chip list names *NVIDIA B300 SXM6 AC*. Memory clock × bus width gives 7,672 GB/
 
 **2. 87 distinct boards, and the census is not saturating.** 105 GPU assignments across 44
 benchmarks landed on 87 different UUIDs; 72 boards were seen once, 12 twice, 3 three times. If the
-pool were small, the curve below would bend flat as boards repeat. It barely bends.
+pool were small, the curve below would bend flat as boards repeat. It barely bends. The platform
+also hands out many boards at once: on 29 October at 03:34 UTC, 16 profiling jobs started within
+15 seconds on 16 different B300s, and all 16 were running at the same moment.
 
 ![Discovery curve](figures/discovery_curve.png)
 
@@ -145,6 +147,7 @@ Every number above rests on a stated assumption. Changing one at a time:
 | Drop the 4 UUIDs with no device name / SM count | 88 | 278 |
 | Host-record benchmarks only | – | 154 |
 | Device-record benchmarks only | – | 227 |
+| Overlapping timed captures as one draw (no repeats inside it) | – | 306 |
 | Uniform pool (all boards equally likely) | – | 265 |
 | Uneven use, CV 0.5 | – | 325 |
 | Uneven use, CV 1.0 | – | 496 |
