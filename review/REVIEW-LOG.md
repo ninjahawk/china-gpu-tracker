@@ -21,3 +21,15 @@ reasoning, was asked to find errors ranked by impact.
 | 0.6 | README overclaims: "each UUID maps to exactly one PCI bus" (only 38 have one); "records from 2026-10-29" (data span 10-21 to 10-29); GB200 UUIDs from an issue that reports the true model name, not a disguised one; the H200 source count was wrong. | MINOR | Reworded; GB200 true-name UUIDs excluded from the class table; H200 sources now computed (6 posts, 3 repositories). | FIXED |
 | 0.7 | Floors: logic valid, but n = 90 gives ≥ 12 servers / 96. | – | Applied with 0.1. | FIXED |
 
+## Stage 2, round 0: internal hostile review of the model (fresh reviewer, after the stage-1 fixes)
+
+| # | Objection | Severity | Response | Status |
+|---|---|---|---|---|
+| 0b.1 | The "10-29 Nsight batch" variant merged every host-less benchmark (25), including five runs from 10-21 and 10-25; it deleted a genuine recapture (board `c05fb7cb`, runs 3.5 h apart). | MATERIAL | Variant removed. | FIXED |
+| 0b.2 | The "overlapping timed captures" variant merged a chain of overlaps, including a board released and re-issued 73 s later; only the 16 captures running at one instant were drawn without replacement together. Merging those 16 gives Chao2 = 311, the same as baseline, so the old upper end (402) was an artefact. The real upward risks are uneven use and sub-pools. | MATERIAL | Burst now defined as the captures running at the peak-overlap instant (16). Dependence range restated as 249–311; the headline names uneven use (≈ 460) as the main upward risk. | FIXED |
+| 0b.3 | "CV 0.5 (upper side)" is 299, below the central 310; `pool_estimate` docstring said median while the code matches means; interval ends snapped to a 7%-spaced grid. | MINOR | Label dropped; docstring fixed; interval ends now interpolated (176–365 → 172–386). | FIXED |
+| 0b.4 | "≥ 96 installed" follows the mainland sentence but includes 42 boards with no site; `sh` = Shanghai is an inference. | MINOR | Headline now separates platform-wide (96) from Ulanqab (40 seen / ≥ 48 installed) and Ulanqab + `sh` (48 / ≥ 56); "most likely Shanghai". Added: all 5 boards seen both with and without a host name are in Ulanqab clusters. | FIXED |
+| 0b.5 | "111 GPU assignments" counts distinct run–board pairs, not jobs; "20 Nsight profiles launched as one batch" overstated (16 simultaneous). | MINOR | Reworded to run–board pairs and 16 simultaneous profiles. | FIXED |
+| 0b.6 | `fetch.py` reused an existing evidence archive without checking it against the pinned clone. | MINOR | The archive is now rebuilt from the clone on every run (byte-deterministic, so it shows as unchanged when it matches). | FIXED |
+| 0b.7 | Checked and correct: 90 UUIDs, 12 / 96 floor, 48 site-attested, the concurrency sentence, byte-identical reruns, 51/51 README numbers. | – | – | – |
+
