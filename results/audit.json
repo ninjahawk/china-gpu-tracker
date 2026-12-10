@@ -37,11 +37,11 @@
     2
    ],
    [
-    "key:root_run_id",
+    "key:run_uuid",
     2
    ],
    [
-    "key:run_uuid",
+    "key:root_run_id",
     2
    ]
   ],
@@ -219,11 +219,11 @@
     3
    ],
    [
-    "benchmark env (torch/NVML)+scheduler env (host+uuid)",
+    "nvidia-smi+scheduler env (host+uuid)",
     2
    ],
    [
-    "nvidia-smi+scheduler env (host+uuid)",
+    "benchmark env (torch/NVML)+scheduler env (host+uuid)",
     2
    ],
    [

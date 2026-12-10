@@ -21,10 +21,11 @@
 ## Headline
 
 > **At least 90 physically distinct NVIDIA B300 GPUs** appear by board UUID in one public snapshot
-> of Alibaba's internal kernel wiki, all reporting under the disguised name "L20D". Because they sit
-> in 8-GPU servers, at least **12 servers / 96 B300s** must be installed behind this one platform.
-> 48 of the 90 carry a host name in a named mainland cluster: **40 in Ulanqab**, Inner Mongolia
-> (≥ 48 installed), and 8 in a cluster named `sh`, most likely Shanghai (≥ 56 installed with them).
+> of Alibaba's internal kernel wiki, all reporting under the disguised name "L20D" (66 with
+> B300-level hardware data in the records, 19 with the B300's own PCI ID). **40 of them sit in
+> clusters Alibaba's own site codes place in Ulanqab**, Inner Mongolia, and 8 more in a cluster
+> named `sh`, most likely Shanghai. 16 were held by jobs at the same moment. On Alibaba's own
+> 8-GPUs-per-server layout, the 90 imply at least 12 servers (96 B300s).
 >
 > How often the same board comes back across benchmark runs says the pool those runs draw from
 > holds **about 310 B300s (95% interval 200–534)**. Other ways of handling dependence between runs
@@ -73,7 +74,8 @@ benchmark runs (44 in the 2026-10-30 wiki, 5 validation runs from 2026-10-21) la
 UUIDs; 74 boards were seen in one run, 11 in two, 5 in three. If the pool were small, the curve below
 would bend flat as boards repeat. It barely bends. The platform
 also hands out many boards at once: on 29 October at 03:34 UTC, 16 profiling jobs started within
-15 seconds on 16 different B300s, and all 16 were running at the same moment. Each of those 16
+15 seconds on 16 different B300s, and all 16 profiler processes held their board at the same
+moment. Each of those 16
 reports the B300's own PCI ID directly.
 
 ![Discovery curve](figures/discovery_curve.png)
@@ -153,7 +155,10 @@ one host, so there is no sign of reused or synthetic IDs.
 **Installed floor.** HGX B300 servers hold 8 GPUs (the rtp-llm handoff says "每台8×B300", 8 × B300
 per machine). 90 boards need at least ⌈90/8⌉ = 12 servers; the 8 boards on bus `0x68` need at least 8;
 the three clusters need at least 4 + 2 + 1 = 7. The binding constraint is 12 servers, so at least 96
-B300s are installed.
+B300s are installed. This step is conditional: it assumes every server is a full 8-GPU B300 board,
+which is how HGX B300 systems ship and what Alibaba's notes and the eight observed PCI slots show,
+but which the records cannot prove server by server. The bus argument also assumes the eight boards
+on `0x68` were not swapped through one slot over time; the binding ⌈90/8⌉ step does not need it.
 
 **Pool estimate.** Each benchmark run asks the platform for GPUs and records the UUIDs it got.
 Treating each of the 49 runs as a capture occasion, the number of boards seen in exactly one run

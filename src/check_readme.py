@@ -28,6 +28,7 @@ def main():
     gh = m.get("github", {})
 
     v = cap["dependence_variants"]
+    au_h = json.load(open(os.path.join(ROOT, "results", "audit.json")))["hierarchy"]
     ce = m["central"]
     gh_h200 = gh.get("H200", {})
     ncu = sum(o["kind"] == "ncu_device" and o["file"].startswith("kernel_wiki/") for o in obs)
@@ -35,12 +36,13 @@ def main():
     q1, q2, M, S = cap["freq"]["1"], cap["freq"]["2"], cap["occasions"], cap["distinct"]
     expect = [
         (f"At least {fl['observed_uuids']} physically distinct", "observed UUIDs"),
-        (f"{fl['mainland_site_attested']} of the {fl['observed_uuids']} carry a host name", "site-attested"),
-        (f"{fl['servers_floor']} servers / {fl['installed_floor']} B300s", "installed floor"),
+        (f"at least {fl['servers_floor']} servers ({fl['installed_floor']} B300s)", "installed floor"),
         (f"about {r0(cap['chao2']['point'])} B300s (95% interval {r0(cap['chao2']['lo95'])}–{r0(cap['chao2']['hi95'])})", "headline pool"),
         (f"give {r0(ce['point_min'])} to {r0(ce['point_max'])}.", "headline range"),
         (f"the pool is nearer {round(cap['gamma_cv1.0']['point'], -1):.0f}.", "headline upside"),
-        (f"**{s['wlcb']} in Ulanqab**, Inner Mongolia\n> (≥ {fl['ulanqab_installed_floor']} installed), and {s['sh']} in a cluster named `sh`, most likely Shanghai (≥ {fl['mainland_installed_floor']} installed with them)", "headline sites"),
+        (f"**{s['wlcb']} of them sit in\n> clusters Alibaba's own site codes place in Ulanqab**, Inner Mongolia, and {s['sh']} more", "headline sites"),
+        (f"(66 with\n> B300-level hardware data in the records, 19 with the B300's own PCI ID)" if au_h.get("With 148 SMs / CC 10.3 or the B300 PCI id") == 66 and au_h.get("With the B300 extended PCI id itself") == 19 else "@@", "headline ladder"),
+        (f"{m['concurrency']['running_at_peak']} were held by jobs at the same moment", "headline concurrency"),
         (f"all {fl['linking_boards']} boards seen both with\nand without a host name are in Ulanqab clusters" if fl["linking_board_sites"] == {"wlcb": fl["linking_boards"]} else "@@", "linking"),
         (f"moves Chao2 to between\n{r0(min(x['point'] for x in v.values()))} and {r0(max(x['point'] for x in v.values()))}.", "variant range"),
         (f"{nmatch} of {len(rep)} checks match", "reproduction score"),
@@ -64,7 +66,7 @@ def main():
         (f"gives {r0(cap['uniform']['point'])} (95% interval {r0(cap['uniform']['lo95'])}–{r0(cap['uniform']['hi95'])})", "uniform"),
         (f"({r0(cap['gamma_cv1.0']['point'])} at CV 1.0)", "cv1.0"),
         (f"independent samples ({r0(cap['chapman']['point'])})", "chapman"),
-        (f"{m['concurrency']['started_within_15s']} profiling jobs started within\n15 seconds on {m['concurrency']['started_within_15s']} different B300s, and all {m['concurrency']['peak_simultaneous']} were running", "concurrency"),
+        (f"{m['concurrency']['started_within_15s']} profiling jobs started within\n15 seconds on {m['concurrency']['started_within_15s']} different B300s, and all {m['concurrency']['peak_simultaneous']} profiler processes held their board", "concurrency"),
         (f"On 29 October {m['concurrency']['running_at_peak']}\nNsight profiles ran on {m['concurrency']['running_at_peak']} boards at the same moment", "concurrency 2"),
         (f"the 87 UUIDs of the 2026-10-30 wiki" if u1030 == 87 else "@@", "u1030"),
         (f"**{fl['observed_uuids'] - u1030} more B300 UUIDs**" if fl['observed_uuids'] - u1030 == 3 else "@@", "extra"),
