@@ -61,10 +61,12 @@ does that, end to end:
 
 ## What the data shows
 
-**1. Every "L20D" is the same B300 part.** All 201 Nsight Compute device records in the wiki
+**1. Every "L20D" with full device data is the same B300 part.** All 201 Nsight Compute device records in the wiki
 carry one identical signature: compute capability 10.3, 148 SMs, 287,428,771,840 bytes of memory,
 PCI ID `0x26BA10DE` (the L20's) with extended ID `0x3182`, which NVIDIA's own driver 580.105.08
-chip list names *NVIDIA B300 SXM6 AC*. Memory clock × bus width gives 7,672 GB/s.
+chip list names *NVIDIA B300 SXM6 AC*; the same table lists `0x26BA` with subsystem `0x1957` as the
+L20, so both IDs are read in NVIDIA's own namespace. Memory clock × bus width gives a theoretical
+7,672 GB/s (used for nothing below).
 
 **2. 90 distinct boards, and the census is not saturating.** 111 run–board pairs across 49
 benchmark runs (44 in the 2026-10-30 wiki, 5 validation runs from 2026-10-21) landed on 90 different
@@ -101,6 +103,27 @@ counted; 4 GB200 UUIDs in a public issue that report the true name are left out.
 are text claims in the same repositories and may overlap the UUID counts; they are never added to
 them.
 
+### How strict do you want to be?
+
+The 90 is the broadest of a ladder of counts. Each rung adds a requirement; every rung is
+generated from the per-board evidence ledger ([`data/derived/ledger.csv`](data/derived/ledger.csv)).
+
+| Inclusion rule | Distinct B300 boards |
+|---|---:|
+| All UUIDs extracted (pipelines A and B agree) | 90 |
+| In the 2026-10-30 wiki only (the post's scope) | 87 |
+| With a device name, SM count or PCI id | 86 |
+| With 148 SMs / CC 10.3 or the B300 PCI id | 66 |
+| With the B300 extended PCI id itself | 19 |
+| With a host name in a named cluster | 48 |
+| Host in an Ulanqab (`wlcb`) cluster | 40 |
+| Host in the `sh` cluster | 8 |
+| Ulanqab host and 148 SMs / B300 PCI id | 40 |
+| Running at the same instant (29 Oct, 03:34 UTC) | 16 |
+
+Every board with a Ulanqab host name also carries direct hardware evidence (148 SMs), so the
+Ulanqab figure does not lean on the folder-level label.
+
 ## Method
 
 ```
@@ -118,7 +141,8 @@ extract.py      JSON environment records + Nsight CSV device attributes
 reproduce.py    19 checks of the post's claims → results/reproduction.md
 census_github.py  GitHub issue search for each disguised name → github_uuids.csv
 model.py        floors, server packing, capture-recapture, sensitivity → results/model.json
-figures.py      → figures/*.png          check_readme.py → every README number vs model.json
+audit.py        second extraction, MIG/vGPU search, link and provenance checks → ledger.csv
+figures.py      → figures/*.png          check_readme.py → every README number vs the outputs
 ```
 
 **Identity.** A UUID (`GPU-xxxxxxxx-…`) is NVIDIA's per-board identifier. Two records with the same
@@ -147,6 +171,29 @@ uniformly from N, gives 249 (95% interval 172–386). Two further scenarios sit 
 are reported separately: uneven use across boards (462 at CV 1.0) and a two-source Chapman estimate
 that treats the two benchmark pipelines as independent samples (526). The pipelines partly draw from
 different sub-pools, which inflates the second.
+
+## Validation
+
+`src/audit.py` runs the checks a skeptical reader would ask for (results in
+[`results/audit.json`](results/audit.json)):
+
+- **Independent second extraction.** A separate scan of every UUID-shaped string in all 4,967
+  tracked files of the snapshot (3,882 distinct strings), classified only by the text around each
+  one, finds exactly the same 90 GPU UUIDs. The UUIDs it rejects are agent session, run and attempt
+  IDs.
+- **No sign of virtual or partitioned GPUs.** No MIG device IDs, MIG mode fields, GPU-instance IDs,
+  vGPU or hypervisor fields anywhere in the snapshot; every board that reports an SM count reports
+  all 148.
+- **Stable identifiers.** 23 boards are read by two or more different tools (nvidia-smi, NVML/PyTorch,
+  the scheduler, Nsight Compute) under the same UUID, and 2 boards reappear eight days apart. No UUID
+  has two PCI addresses, two host names or any other conflicting attribute. Renaming that is stable
+  per board would not change the count; renaming per run or per tool would have broken these matches.
+- **Links verified.** All 200 Nsight records attached to a UUID report the same PCI bus as that
+  UUID's own environment record.
+- **No copy-and-substitute.** The 201 Nsight measurement payloads are all different.
+- **Provenance.** The snapshot repository is not a fork and had 154 commits on 2026-12-10. Its import manifest
+  records a byte-for-byte import (`file_content_changed: false`) of the wiki under the user-supplied
+  hardware label "L20D (B300)".
 
 ## Sensitivity
 
@@ -213,7 +260,7 @@ clones. No API keys.
 ```bash
 git clone <this repo> && cd china-gpu-tracker
 pip install -r requirements.txt
-make            # fetch → extract → reproduce → census → model → figures → check
+make            # fetch → extract → reproduce → census → model → audit → figures → check
 ```
 
 `make` re-clones the repositories at their pinned commits (or verifies existing clones), then
@@ -229,7 +276,10 @@ an operator publishes, not only with how much it owns. The pool estimate assumes
 scheduler draws boards without regard to what earlier benchmarks used; a scheduler that pins jobs
 to a few servers would make 310 an underestimate, while one that deliberately rotates through boards
 would make it an overestimate. All site attributions come from host names chosen by the operator.
-Nothing here says how the hardware reached China or whether any law was broken.
+The records show that the platform used these boards, not who owns them. The snapshot is a
+third-party copy: it is internally consistent and agrees with Alibaba's own repositories, but its
+authenticity cannot be proven from the outside. Nothing here says how the hardware reached China or
+whether any law was broken.
 
 ## Acknowledgements
 

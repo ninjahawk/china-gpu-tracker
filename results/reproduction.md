@@ -18,4 +18,4 @@
 | 16 | L20C = CC 10.0 / 148 SM part (B200 class) | 验收配置：L20C 8 卡，CUDA Runtime CC 10.0 / 148 SM，D 端 TP1/DP8/EP8， | **MATCH** |
 | 17 | L20A = GB200 | 2026-11-09；GC MoE 0.5.0；DeepGEMM MegaMoE 2.8.2+local；32 × NVIDIA GB200（设备报告名 L20A，compute capability 10.0），CUDA Graph。FP8 激活、FP4 routed 权重。 | **MATCH** |
 | 18 | L20Z = H100 | \| 硬件 \| 8 × NVIDIA L20Z（H100），每卡 132 SM、81559 MiB；GPU 间 NV18 互连 \| | **MATCH** |
-| 19 | Sep-28 PyTorch trace in rtp-llm shows L20D with CC 10.3, 287.4 GB, 148 SMs | trace path is not present in any rtp-llm commit we could locate (the k3 handoff tree was removed); the same properties are read directly from 211 ncu device records above | **NOT FOUND** |
+| 19 | Sep-28 PyTorch trace in rtp-llm shows L20D with CC 10.3, 287.4 GB, 148 SMs | trace path is not present in any rtp-llm commit we could locate (the k3 handoff tree was removed); the same properties are read directly from the 201 Nsight device records above | **NOT FOUND** |

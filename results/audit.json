@@ -1,0 +1,267 @@
+{
+ "pipeline_b": {
+  "files_scanned": 4967,
+  "uuid_strings": 3882,
+  "gpu_candidates_B": 90,
+  "A": 90,
+  "A_and_B": 90,
+  "A_only": [],
+  "B_only": [],
+  "B_only_where": {},
+  "generic_uuid_key_only": 11,
+  "generic_in_A": 0,
+  "on_gpu_lines_not_in_A": 111,
+  "on_gpu_lines_not_in_A_contexts": [
+   [
+    "bare",
+    110
+   ],
+   [
+    "key:attempt_id",
+    76
+   ],
+   [
+    "key:run_id",
+    22
+   ],
+   [
+    "key:predecessor",
+    4
+   ],
+   [
+    "key:origin_run_id",
+    3
+   ],
+   [
+    "key:original_run_id",
+    2
+   ],
+   [
+    "key:root_run_id",
+    2
+   ],
+   [
+    "key:run_uuid",
+    2
+   ]
+  ],
+  "non_gpu_contexts_top": [
+   [
+    "bare",
+    3544
+   ],
+   [
+    "key:session_id",
+    805
+   ],
+   [
+    "key:attempt_id",
+    492
+   ],
+   [
+    "key:last_attempt_id",
+    125
+   ],
+   [
+    "key:message_id",
+    82
+   ],
+   [
+    "key:id",
+    69
+   ],
+   [
+    "key:requested_session_id",
+    61
+   ],
+   [
+    "key:launch_id",
+    55
+   ],
+   [
+    "key:run_id",
+    42
+   ],
+   [
+    "key:worker",
+    42
+   ],
+   [
+    "key:reviewer",
+    40
+   ],
+   [
+    "key:verified_attempt",
+    27
+   ]
+  ]
+ },
+ "tokens": {
+  "MIG-GPU-": {
+   "files": 0,
+   "examples": []
+  },
+  "mig.mode": {
+   "files": 0,
+   "examples": []
+  },
+  "gpu_instance_id": {
+   "files": 0,
+   "examples": []
+  },
+  "compute_instance_id": {
+   "files": 0,
+   "examples": []
+  },
+  "GPU Instance": {
+   "files": 0,
+   "examples": []
+  },
+  "vGPU": {
+   "files": 0,
+   "examples": []
+  },
+  "Virtualization Mode": {
+   "files": 0,
+   "examples": []
+  },
+  "Host VGPU": {
+   "files": 0,
+   "examples": []
+  },
+  "hypervisor": {
+   "files": 0,
+   "examples": []
+  },
+  "passthrough": {
+   "files": 4,
+   "examples": [
+    "schema_discussion/main_integration_20261122/execution_map.json",
+    "schema_discussion/main_integration_20261122/round2_d/collection.log",
+    "schema_discussion/main_integration_20261122/round2_d/finish_reports.py"
+   ]
+  },
+  "topology.kubernetes.io": {
+   "files": 0,
+   "examples": []
+  },
+  "nodeName": {
+   "files": 0,
+   "examples": []
+  },
+  "desensitiz": {
+   "files": 2,
+   "examples": [
+    "kernel_wiki/aka-four-problems-20261019/fa4_prefill/aka_solution/CAMPAIGN_V43.json",
+    "kernel_wiki/aka-four-problems-20261019/validation-20261021/bundles/fa4_prefill/aka_solution/CAMPAIGN_V43.json"
+   ]
+  },
+  "DESENSITIZ": {
+   "files": 0,
+   "examples": []
+  },
+  "脱敏": {
+   "files": 15,
+   "examples": [
+    "schema_discussion/standalone_modules_20261122/ISSUE_06.md",
+    "schema_discussion/workflow_architecture_20261120/05_work_packages.md",
+    "schema_discussion/workflow_architecture_20261120/implementation/b06_k6_standalone_integration.md"
+   ]
+  }
+ },
+ "predicate": {
+  "session_objects_with_uuid": 0,
+  "their_uuids_that_are_gpu_candidates_in_B": 0,
+  "objects_with_both_keys": 87,
+  "both_keys_conflicts": 0,
+  "uuids_only_from_uuid_ref_records": 4
+ },
+ "conflicts": {
+  "uuids_with_conflicting_attributes": 0,
+  "examples": {}
+ },
+ "pci": {
+  "clock_lock_domain_device_function": {
+   "00000000:00:0": 87
+  },
+  "nsight_domain_device": {
+   "0:0": 2028
+  }
+ },
+ "csv_link": {
+  "linked_nsight_rows": 200,
+  "bus_agrees": 200,
+  "bus_disagrees": 0,
+  "no_env_bus": 0
+ },
+ "persistence": {
+  "uuids_seen_by_2plus_tools": 23,
+  "uuids_in_2plus_snapshots": 2,
+  "tool_combinations": [
+   [
+    "scheduler env (host+uuid)",
+    43
+   ],
+   [
+    "Nsight Compute+benchmark env (torch/NVML)",
+    18
+   ],
+   [
+    "benchmark env (torch/NVML)",
+    17
+   ],
+   [
+    "acceptance receipt",
+    4
+   ],
+   [
+    "nvidia-smi",
+    3
+   ],
+   [
+    "nvidia-smi+scheduler env (host+uuid)",
+    2
+   ],
+   [
+    "benchmark env (torch/NVML)+scheduler env (host+uuid)",
+    2
+   ],
+   [
+    "Nsight Compute+benchmark env (torch/NVML)+scheduler env (host+uuid)",
+    1
+   ]
+  ]
+ },
+ "copies": {
+  "nsight_csv_payloads": 201,
+  "payloads_shared_by_different_folders": 0
+ },
+ "ledger": {
+  "evidence_class_counts": {
+   "A": 19,
+   "B": 47,
+   "C": 20,
+   "D": 4
+  },
+  "evidence_x_site": {
+   "A/none": 18,
+   "A/wlcb": 1,
+   "B/sh": 8,
+   "B/wlcb": 39,
+   "C/none": 20,
+   "D/none": 4
+  }
+ },
+ "hierarchy": {
+  "All UUIDs extracted (pipelines A and B agree)": 90,
+  "In the 2026-10-30 wiki only (the post's scope)": 87,
+  "With a device name, SM count or PCI id": 86,
+  "With 148 SMs / CC 10.3 or the B300 PCI id": 66,
+  "With the B300 extended PCI id itself": 19,
+  "With a host name in a named cluster": 48,
+  "Host in an Ulanqab (`wlcb`) cluster": 40,
+  "Host in the `sh` cluster": 8,
+  "Ulanqab host and 148 SMs / B300 PCI id": 40,
+  "Running at the same instant (29 Oct, 03:34 UTC)": 16
+ }
+}

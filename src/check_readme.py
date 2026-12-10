@@ -94,6 +94,19 @@ def main():
         ce = "–" if r["central"] is None else r0(r["central"])
         expect.append((f"{key} {fl_} | {ce} |", f"sensitivity: {name}"))
 
+    au = json.load(open(os.path.join(ROOT, "results", "audit.json")))
+    for line in open(os.path.join(ROOT, "results", "inclusion_hierarchy.md")).read().splitlines():
+        expect.append((line, "inclusion hierarchy row"))
+    pb = au["pipeline_b"]
+    expect += [
+        (f"all {pb['files_scanned']:,}\n  tracked files of the snapshot ({pb['uuid_strings']:,} distinct strings)", "pipeline B scope"),
+        (f"finds exactly the same {pb['A_and_B']} GPU UUIDs" if not pb["A_only"] and not pb["B_only"] else "@@", "pipeline B agreement"),
+        (f"{au['persistence']['uuids_seen_by_2plus_tools']} boards are read by two or more different tools", "persistence tools"),
+        (f"and {au['persistence']['uuids_in_2plus_snapshots']} boards reappear eight days apart", "persistence dates"),
+        (f"All {au['csv_link']['bus_agrees']} Nsight records attached to a UUID" if au["csv_link"]["bus_disagrees"] == 0 else "@@", "csv link"),
+        (f"The {au['copies']['nsight_csv_payloads']} Nsight measurement payloads are all different" if au["copies"]["payloads_shared_by_different_folders"] == 0 else "@@", "copies"),
+        ("No UUID\n  has two PCI addresses" if au["conflicts"]["uuids_with_conflicting_attributes"] == 0 else "@@", "conflicts"),
+    ]
     bad = [(frag, what) for frag, what in expect if frag not in readme]
     print(f"README check: {len(expect) - len(bad)}/{len(expect)} numbers match the script output")
     for frag, what in bad:

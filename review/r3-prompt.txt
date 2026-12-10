@@ -1,0 +1,84 @@
+STEP 2: THE MODEL. Same project as my previous message (GPU UUIDs of NVIDIA B300s, disguised as "NVIDIA L20D", in a public snapshot of Alibaba's internal kernel-benchmark wiki). Please act again as a hostile referee. Everything you need is below.
+
+GOAL: from this data alone, a defensible LOWER BOUND on how many such GPUs exist (by class, and in China), plus a central estimate with an uncertainty range, with every assumption explicit.
+
+DATA AFTER STEP 1: 90 distinct B300 UUIDs. Sites from pod host names: {'wlcb': 40, 'unattributed': 42, 'sh': 8} ('wlcb' = Ulanqab via Alibaba site code na130; 'sh' read as Shanghai; 'unattributed' = boards in records without a host name). Clusters: {'asi-wlcb-lj-01': 15, 'asi-sh-ai-infra-lj-01': 8, 'asi-wlcb-ai-infra-lj-01': 25}. PCI buses for 38 boards: {'1B': 2, '32': 5, '68': 8, '75': 6, '9B': 4, 'BB': 5, 'DB': 3, 'EB': 5} (8 distinct buses). 5 boards appear both with and without a host name; their sites: {'wlcb': 5}.
+
+A. FLOORS
+- Observed: 90 boards.
+- Installed: Alibaba's own handoff note says the machines are "8×B300 per machine". So servers >= max(ceil(90/8)=12, max boards on one PCI bus=8, sum over clusters of ceil(n/8)=7) = 12 -> >= 96 installed B300s (assuming fully populated 8-GPU servers).
+- Site-attested: 48 seen (>= 56 installed) in wlcb+sh; Ulanqab only: 40 seen (>= 48 installed).
+- Concurrency: on 2026-10-29 03:34 UTC, 16 Nsight profiling jobs were running at the same instant on 16 different boards.
+- Other classes (from public GitHub issue bodies where nvidia-smi output names a disguised model and UUIDs): H200-class (H20D/H20Z/L20X) 13 UUIDs in 6 posts; no site. Text-only counts in Alibaba docs (not UUIDs, never added): GB200 32, B200 8, H100 8, B300 16.
+
+B. POOL ESTIMATE (capture-recapture)
+Capture occasions = benchmark runs: 49 runs (44 benchmark folders of the 2026-10-30 wiki, each 2-4 scheduler jobs; 5 validation runs of 2026-10-21). Incidence data: 111 run-board pairs, 90 distinct boards, frequencies (boards seen in exactly k runs) {'1': 74, '2': 11, '3': 5}.
+- Central: bias-corrected Chao2 = 310, log-normal 95% CI 200-534.
+- Uniform-pool simulation of the actual run design (each run draws its k_i distinct boards uniformly from N; moment estimate where mean simulated S = 90; CI by test inversion): 249 (172-386).
+- Unequal draw propensities (gamma, CV 0.5 / 1.0): 299 / 462.
+- Dependence variants (boards drawn simultaneously cannot repeat): 16 simultaneous captures merged into one occasion -> 311; the five 10-21 runs merged -> 293.
+- Chapman two-source (host-record pipeline n1=48 vs host-less pipeline n2=42, overlap 3): 526 (264-1176); I label it upper-side because the pipelines partly use different sub-pools.
+Headline I intend to publish: "At least 90 distinct B300s (>= 96 installed) behind this one platform; 40 seen in Ulanqab (>= 48 installed), 48 with sh (>= 56). Pool about 310 (95% 200-534); other dependence treatments 249-311; main risk upward (~460 if use is very uneven)." Plus: what the method cannot see (everything outside this platform, cluster size, other companies, classes without leaks).
+
+SENSITIVITY TABLE (as generated):
+| Assumption changed | Hard floor | Central (pool) | Note |
+|---|---:|---:|---|
+| Baseline | 96 | 310 | 90 UUIDs, 8-GPU servers, Chao2 over 49 occasions |
+| Servers not fully populated / not 8-GPU | 90 | 310 | installed floor falls back to the observed count |
+| Only site-attested GPUs count as 'in China' | 48 seen / 56 installed |  | 40 Ulanqab + 8 'sh' pods; the rest share the platform but name no site |
+| 'sh' is not a mainland site | 40 seen / 48 installed |  | Ulanqab only (site code na130 confirmed) |
+| Drop the 4 UUIDs that carry no device name / SM count | 88 | 307 | 86 UUIDs remain |
+| 16 simultaneously running Nsight captures as one occasion |  | 311 | Chao2 95%: 200-534; 50 occasions |
+| 10-21 validation runs as one occasion |  | 293 | Chao2 95%: 192-494; 45 occasions |
+| Both of the above |  | 293 | Chao2 95%: 192-494; 46 occasions |
+| Uniform pool, simulated benchmark design |  | 249 | 95%: 172-386 |
+| Uneven use across boards, CV 0.5 |  | 299 | 95%: 212-499 |
+| Uneven use across boards, CV 1.0 (upper-side scenario) |  | 462 | 95%: 308-780 |
+| Two pipelines as independent samples, Chapman (upper-side scenario) |  | 526 | n1=48, n2=42, overlap=3; pipelines partly use different pools, which inflates this |
+
+CODE (estimators):
+def chao2(S, f, m):
+    """Bias-corrected Chao2 for incidence data over m occasions (Chao 1987; EstimateS form).
+    f[k] = number of boards seen on exactly k occasions."""
+    q1, q2 = f.get(1, 0), f.get(2, 0)
+    a = (m - 1) / m
+    est = S + a * q1 * (q1 - 1) / (2 * (q2 + 1))
+    var = (a * q1 * (q1 - 1) / (2 * (q2 + 1)) + a ** 2 * q1 * (2 * q1 - 1) ** 2 / (4 * (q2 + 1) ** 2)
+           + a ** 2 * q1 ** 2 * q2 * (q1 - 1) ** 2 / (4 * (q2 + 1) ** 4))
+    T = est - S
+    if T <= 0:
+        return est, S, S
+    C = math.exp(1.96 * math.sqrt(math.log(1 + var / T ** 2)))
+    return est, S + T / C, S + T * C  # Chao (1987) log-normal interval
+
+
+
+def sim_distinct(N, ks, reps, rng, cv=0.0):
+    """Distinct GPUs seen when each benchmark draws ks[i] different GPUs from a pool of N."""
+    seen = np.zeros((reps, N), dtype=bool)
+    if cv > 0:
+        w = rng.gamma(1 / cv ** 2, cv ** 2, size=(reps, N))
+        cdf = np.cumsum(w, axis=1)
+        cdf /= cdf[:, -1:]
+    rows = np.arange(reps)
+    for k in ks:
+        need = np.ones(reps, dtype=bool)
+        idx = np.zeros((reps, k), dtype=np.int64)
+        while need.any():
+            r = rows[need]
+            if cv > 0:
+                u = rng.random((len(r), k))
+                draw = np.stack([np.searchsorted(cdf[i], u[j]) for j, i in enumerate(r)])
+            else:
+                draw = rng.integers(0, N, size=(len(r), k))
+            idx[r] = np.minimum(draw, N - 1)
+            s = np.sort(idx[r], axis=1)
+            dup = (np.diff(s, axis=1) == 0).any(axis=1) if k > 1 else np.zeros(len(r), bool)
+            need[r] = dup
+        seen[rows[:, None], idx] = True
+    return seen.sum(axis=1)
+
+
+
+WHAT I WANT: Attack the model. (1) Is the lower bound truly a lower bound (on what exactly)? Is any floor overclaimed, e.g., the 8-GPU-server step or the "in China" attribution? (2) Is Chao2 the right central estimator for this sampling process; is the interval honest; what bias directions am I misstating? Propose a better estimator if you have one, with the formula. (3) Is the headline misleading in any way about what it measures? (4) What would make the bound wrong that I have not listed?
+Number each objection, label MATERIAL or MINOR, and say what computation resolves it. If you compute anything, show the code and the output; I will rerun it myself.

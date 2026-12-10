@@ -128,7 +128,7 @@
  {
   "id": "trace-file",
   "claim": "Sep-28 PyTorch trace in rtp-llm shows L20D with CC 10.3, 287.4 GB, 148 SMs",
-  "ours": "trace path is not present in any rtp-llm commit we could locate (the k3 handoff tree was removed); the same properties are read directly from 211 ncu device records above",
+  "ours": "trace path is not present in any rtp-llm commit we could locate (the k3 handoff tree was removed); the same properties are read directly from the 201 Nsight device records above",
   "status": "NOT FOUND",
   "source": "rtp-llm"
  }

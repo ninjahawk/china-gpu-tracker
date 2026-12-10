@@ -152,7 +152,7 @@ def main():
     add("l20z-h100", "L20Z = H100", m.group(0).strip() if m else "not found", bool(m), "gc-moe docs/sm90/h100_gc_moe.md")
     add("trace-file", "Sep-28 PyTorch trace in rtp-llm shows L20D with CC 10.3, 287.4 GB, 148 SMs",
         "trace path is not present in any rtp-llm commit we could locate (the k3 handoff tree was removed); "
-        "the same properties are read directly from 211 ncu device records above",
+        f"the same properties are read directly from the {len(ncu)} Nsight device records above",
         "NOT FOUND", "rtp-llm")
 
     json.dump(checks, open(os.path.join(RES, "reproduction.json"), "w"), indent=1, ensure_ascii=False)
