@@ -73,7 +73,8 @@ benchmark runs (44 in the 2026-10-30 wiki, 5 validation runs from 2026-10-21) la
 UUIDs; 74 boards were seen in one run, 11 in two, 5 in three. If the pool were small, the curve below
 would bend flat as boards repeat. It barely bends. The platform
 also hands out many boards at once: on 29 October at 03:34 UTC, 16 profiling jobs started within
-15 seconds on 16 different B300s, and all 16 were running at the same moment.
+15 seconds on 16 different B300s, and all 16 were running at the same moment. Each of those 16
+reports the B300's own PCI ID directly.
 
 ![Discovery curve](figures/discovery_curve.png)
 

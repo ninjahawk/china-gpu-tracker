@@ -33,3 +33,37 @@ reasoning, was asked to find errors ranked by impact.
 | 0b.6 | `fetch.py` reused an existing evidence archive without checking it against the pinned clone. | MINOR | The archive is now rebuilt from the clone on every run (byte-deterministic, so it shows as unchanged when it matches). | FIXED |
 | 0b.7 | Checked and correct: 90 UUIDs, 12 / 96 floor, 48 site-attested, the concurrency sentence, byte-identical reruns, 51/51 README numbers. | – | – | – |
 
+## Stage 1, round 1: external reviewer on the reproduction (`in-cgt-r1.txt` → `out-cgt-r1.md`)
+
+37 numbered objections, 28 marked MATERIAL. Verdict: hardware identification strong, the UUID
+count "plausible, not established" as a physical count, `sh` = Shanghai unverified. Priorities
+named by the reviewer: 9, 10, 18, 24, 29, 33, 34. All responses were sent back in round 2 with the
+audit numbers (`in-cgt-r2.txt`).
+
+| # | Objection (short) | Response | Status |
+|---|---|---|---|
+| 1, 5, 34, 35 | Separate direct hardware ID from name-only and folder-only; per-UUID ledger; hierarchy of inclusion rules | `audit.py` writes `ledger.csv` (classes: 19 direct PCI id, 47 SM/CC, 20 name only, 4 folder only) and `inclusion_hierarchy.md` (90 → 87 → 86 → 66 → 19; 48 / 40 / 8 by site; 16 simultaneous). README shows the ladder. | FIXED |
+| 2 | Extended PCI ID may not be in NVIDIA's table namespace | Same record's base ID + subsystem (0x26BA / 0x1957) equals NVIDIA's L20 row exactly; 0x3182 equals the B300 SXM6 AC key; corroborated by CC, SMs, memory, L2 and Alibaba's text. No public B300 reference capture exists to compare. | ADDRESSED, residual stated |
+| 3 | CC 10.3 not unique | Used as corroboration only. | ACCEPTED |
+| 4 | Bandwidth is theoretical | Labelled theoretical; used for nothing. | ACCEPTED |
+| 6, 7, 8 | UUID ≠ physical device; MIG; vGPU | Zero MIG device IDs, MIG-mode, GPU-instance, vGPU, hypervisor fields in all 4,967 files ("MIG-0x" hits are migration work-package labels); every SM-reporting board shows all 148 SMs and full memory. | FIXED (evidence) |
+| 9 | UUIDs might be desensitized too | 23 boards read by ≥ 2 tools under one UUID, 2 boards 8 days apart, 0 attribute conflicts; a stable per-board relabeling cannot change a distinct count; only per-run/per-tool regeneration would, and it would have broken these matches. Only names (and base PCI ID) are documented as desensitized. | REBUTTED with evidence |
+| 10 | Prove a common overlap instant | Event sweep: 16 captures active together 03:34:40–03:35:35 UTC on 29 Oct, 16 distinct UUIDs, all with the B300 PCI id read directly. | FIXED |
+| 11 | PCI buses don't count machines | Never used to count machines; only "8 UUIDs at one bus ⇒ ≥ 8 machines"; binding floor is ⌈90/8⌉. | REBUTTED |
+| 12, 16 | Pods ≠ nodes; cluster names ≠ facilities | Neither is used for counting or extrapolation. | REBUTTED |
+| 13 | `wlcb` = Ulanqab is indirect | Chain is Alibaba's own (dashboard `asi_wlcb_ai_infra_lj_01` → deployment `…na130…` → region table na130 = Ulanqab); README says "by Alibaba's own site code". | ADDRESSED |
+| 14, 15 | `sh` unverified; hostless 42 not located | "Most likely Shanghai", counts given with and without it; the 42 are never assigned a site. | ACCEPTED |
+| 17 | Access ≠ ownership | Limitations now say the records show use, not ownership. | ACCEPTED |
+| 18, 19, 20 | Predicate too permissive / session_id exclusion / `or` hides conflicts | 0 session objects carry a UUID; 87 objects with both keys, 0 conflicts; 4 UUIDs only via receipts (class D). Pipeline B, which ignores the predicate, gives the same set. | FIXED (audited) |
+| 21, 33 | Keyword pre-filter may miss UUIDs; need an independent pipeline | Pipeline B over every tracked file: 3,882 UUID strings → the same 90. 111 non-GPU UUIDs on GPU-mentioning lines are run/attempt IDs (15 sampled by hand). | FIXED |
+| 22, 23 | Free-text and smi regex fragility | No UUID comes from unrestricted free text alone; the 3 smi-only boards come from live `nvidia-smi` query rows; pipeline B agrees. | FIXED (audited) |
+| 24 | CSV ↔ UUID link is directory-only | 200/200 linked Nsight rows report the same PCI bus as the UUID's own record. | FIXED |
+| 25 | 201 vs 211 inconsistency | Stale string in check 19 (counted a byte-identical copy); now generated from the same table. | FIXED |
+| 26 | Keep full PCI tuples | All addresses are domain 0, device 0, function 0 (87 + 2,028 rows); recorded in `audit.json`. | FIXED |
+| 27 | Order invariance / conflicting attributes | Attributes aggregated as sets; 0 conflicts. | FIXED |
+| 28, 30, 31 | Authenticity, modified copies, synthetic data | 201 Nsight payloads pairwise distinct; live varying smi readings; internal consistency + Alibaba-owned repos agree. Not provable from outside; stated in Limitations. | ADDRESSED, residual stated |
+| 29 | Snapshot provenance | Not a fork, 154 commits, full hash recorded; `IMPORT.json` records a byte-for-byte import labelled "L20D (B300)". | FIXED |
+| 32 | Missing trace is a failure, not a substitution | Kept as NOT FOUND; README says so. | ACCEPTED |
+| 36 | Don't add the documented 16 | Never added. | ALREADY SO |
+| 37 | Non-random sampling (step 2) | Carried into the model review. | → STAGE 2 |
+
