@@ -101,3 +101,28 @@ the installed-capacity claims. I would not request another comprehensive extract
 
 Stage 1 closed: no material objection open on the reproduction.
 
+## Stage 2, round 4: reviewer on the model (`in-cgt-r4.txt` → `out-cgt-r4.md`)
+
+Decision: "Step 1: closed. Step 2: major revisions required." 26 objections; the reviewer withdrew
+#1 itself after checking the arithmetic, and verified the Chao2 arithmetic (#4, its own code and
+output reproduced ours: 310.49, 199.58–533.67).
+
+| # | Objection | Response | Status |
+|---|---|---|---|
+| 2 | Chapman inputs contradict the 5 linking boards | They are different sets (n₂ = host-less 10-30 benchmarks only; 2 of the 5 linking boards come from 10-21 runs); explained. Chapman removed from all ranges and the figure. | FIXED |
+| 3 | A merge cannot increase the occasion count | The 16 simultaneous boards are one arm of 16 benchmarks, so merging them adds one occasion while each benchmark keeps its other arm; every variant now publishes occasions, pairs and spectrum. | EXPLAINED + FIXED |
+| 5, 6, 7 | "Hard floor" mislabels 96; drop bus/cluster terms; 40 not 48 | Table columns now "Boards observed" / "Pool estimate"; 96 only as a conditional in Method, out of the headline and class table; bus and cluster terms removed; sites as 40 / 8 / 42. | FIXED |
+| 8 | H200 UUIDs need their own evidence audit | The posts carry no memory/CC/SM data; row labelled "disguised name only"; no UUID crosses classes. | FIXED |
+| 9, 10 | Chao2 is not a privileged central estimate; define the estimand | Estimand defined (closed pool these runs could draw from); exact uniform MLE is the reference, Chao2 beside it; "roughly 250–310" justified by the recovery table. | FIXED, wording put back to reviewer |
+| 11, 18, 19 | Occasions may be dependent; temporal and cluster structure | Pairwise overlap diagnostic: excess recapture within host-record runs (15 vs 6.8), deficit across pipelines (3 vs 10.8); per-pipeline fits (117 and 309; 426 if disjoint). Timestamps exist only for one batch, so no lag analysis. | FIXED (diagnostic) |
+| 12 | Chapman is not an upper bound | Removed from ranges. | FIXED |
+| 13 | Use the exact uniform likelihood | Implemented: MLE 249, exact 95% 176–387 (simulation gave 249, 172–386). | FIXED |
+| 14 | Check the frequency spectrum | Expected 71.7 / 15.8 / 2.5 vs observed 74 / 11 / 5; bootstrap p = 0.14. | FIXED |
+| 15 | Rejection sampler ≠ sequential PPS | Switched to sequential PPS without replacement (exponential keys). | FIXED |
+| 16, 17 | CV 1 is not an upper limit; N and heterogeneity not jointly identified | CV 1.5 and 2 added (756, 1,108); the data barely discriminate; mixture demo (10,250 true → median Chao2 257). README: "the records set no upper limit". | FIXED |
+| 20 | Host missingness not at random; no site extrapolation | No site-level pool estimate anywhere. | ALREADY SO |
+| 21 | Intervals are model-conditional | Labelled so; envelope interval removed. | FIXED |
+| 22 | Estimator recovery experiment | 5 mechanisms × 4 true sizes × 1,000 reps; table in README. Only rotation makes the estimators read high. | FIXED |
+| 23 | Monte Carlo precision | Seeded; uniform results now exact. | FIXED |
+| 24, 25, 26 | Closure over time; archive selection; reused artefacts | Cumulative-inventory wording; archive selection added to Limitations; occasions are original run folders with their own job IDs, all payloads distinct. | ADDRESSED |
+

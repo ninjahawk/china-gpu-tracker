@@ -1,0 +1,59 @@
+Thank you. I implemented your P0 and P1 list. All numbers are from the new code (seeded; exact where possible).
+
+P0
+#2 Chapman inputs: n2 = 42 was the distinct boards in the host-less benchmark folders of the 2026-10-30 wiki only; the "5 boards seen with and without a host" also counts 2 boards that are seen in the 10-21 nvidia-smi runs, which are not in either Chapman sample. Sets: host-record benchmarks 48, host-less 1030 benchmarks 42, intersection 3, union 87 (+3 boards only in 10-21 runs = 90). Per your #12, Chapman is removed from every range and from the figure; it survives only in model.json as an illustration.
+#3 Occasion counts: a benchmark occasion holds 2-4 boards from separate arms. The 16 simultaneous boards are ONE arm of 16 different benchmarks; merging them moves one board out of each of those benchmarks into one new occasion while each benchmark keeps its other arm, so the count goes 49 -> 50 (no benchmark becomes empty). The 10-21 merge combines 5 whole runs into 1: 49 -> 45. Every variant now publishes occasions, distinct boards, run-board pairs and the Q spectrum (table below).
+#5/#6/#7 Terminology: the table now has "Boards observed" and "Pool estimate" columns, no "hard floor"; 96 appears only in the Method as "conditional: if every server holding one of the 90 is a fully populated eight-GPU server, >= ceil(90/8) = 12 servers, 96 B300s; cumulative 21-29 Oct inventory, not boards present at one instant; kept out of the headline". The bus and cluster terms are gone. Sites are three rows: 40 Ulanqab-labelled, 8 'sh' (unverified), 42 no site; no site-level pool estimate.
+#8 H200 class: the 6 posts carry no memory size, compute capability or SM data next to the UUIDs; the row is now labelled "disguised name only, no hardware data in the posts". No UUID appears under two classes (H200 set and B300 set are disjoint: overlap 0).
+#9/#10 Estimand now stated as "the size of a closed pool from which these runs could have drawn their boards; not a cluster, site or fleet".
+
+P1
+#13 Exact uniform model implemented as you specified (hypergeometric DP over occasions with the observed k_i: 9 runs of 1 board, 21 of 2, 16 of 3, 3 of 4): MLE N = 249, moment estimate 250.0, exact two-sided 95% test-inversion interval 176-387. This is now the reference model.
+#14 Spectrum at N = 249: expected Q1/Q2/Q3+ = 71.7 / 15.8 / 2.5; observed 74 / 11 / 5. Parametric bootstrap (4,000 reps, Pearson distance on (Q1,Q2,Q3+)): p = 0.135. Not rejected; the surplus of triples leans toward unequal draw rates.
+#18/#19 Pairwise overlap, observed vs k_i k_j / N at N = 249: within host-less benchmarks 3 vs 3.9; within host-record benchmarks 15 vs 6.8; across the two 3 vs 10.8; 10-21 runs vs host-record 4 vs 1.4. So the pipelines draw from partly separate sub-pools and the host-record pipeline recaptures more. Fitted separately (exact uniform): host-record + 10-21 runs 117 (80-198), host-less 309 (116-1486); as fully disjoint pools the sum is 426 (they share 3 boards, so not fully disjoint). Timestamps exist only for the 20 Nsight arms, so a lag-binned overlap analysis is not possible beyond that batch.
+#22 Recovery experiment with the actual k_i, 1,000 reps per cell (true N 150/250/400/800; table shows 250 and 800). Uniform-MLE interval coverage uses the exact tables.
+| Allocation mechanism (simulated, true N known) | True N | Chao2: median error | Chao2: 95% coverage | Uniform MLE: median error | Uniform: 95% coverage |
+|---|---:|---:|---:|---:|---:|
+| uniform | 250 | -4% | 95% | +0% | 97% |
+| uniform | 800 | -16% | 92% | +3% | 96% |
+| uneven use (gamma CV 1) | 250 | -38% | 40% | -45% | 9% |
+| uneven use (gamma CV 1) | 800 | -48% | 38% | -47% | 41% |
+| sticky reuse (30% of draws repeat a recent board) | 250 | -51% | 15% | -59% | 0% |
+| sticky reuse (30% of draws repeat a recent board) | 800 | -79% | 0% | -83% | 0% |
+| anti-reuse (avoids last 20 boards used) | 250 | +24% | 86% | +46% | 74% |
+| anti-reuse (avoids last 20 boards used) | 800 | +16% | 90% | +47% | 91% |
+| two pipelines on 70%-disjoint sub-pools | 250 | -11% | 92% | -10% | 95% |
+| two pipelines on 70%-disjoint sub-pools | 800 | -16% | 88% | -10% | 93% |
+
+Reading: uniform draws -> both fine; uneven use, sticky reuse and separate sub-pools -> both read LOW; only a scheduler that rotates away from recently used boards reads HIGH (+16-30% Chao2, +36-47% uniform MLE).
+#15/#16/#17 Heterogeneity is now sampled with sequential PPS without replacement (exponential keys, your code). N matching the observed distinct count: CV 0.5 -> 310, CV 1 -> 495, CV 1.5 -> 756, CV 2 -> 1108; share of simulations whose repeat count is within +-3 of observed: 0.56, 0.75, 0.77, 0.81, 0.77 for CV 0..2: the data barely discriminate (your ridge). Mixture: 250 easy boards + 10,000 drawn 1,000x less often (true 10,250) -> mean distinct 91, median Chao2 257. README now says the data set no upper limit.
+#21 Every interval is labelled conditional on its model; no envelope interval is published.
+#23 Seed fixed (20261210); uniform results are exact; MC counts stated.
+#25/#26 Archive selection: added to Limitations (if repeated or failed runs were dropped before import, the singleton share and the estimate are inflated). The import manifest lists 44 operators, 1,266 files, byte-for-byte; no run-number sequence exists to test retention. Occasions are defined by the original benchmark/validation run folder, each with its own scheduler job ids; no folder reuses another's measurement (all 201 Nsight payloads distinct).
+
+NEW HEADLINE (pool part): "How often the same board comes back across benchmark runs says the pool those runs draw from holds roughly 250-310 B300s: 249 (95% interval 176-387) for a closed pool drawn uniformly, 310 by the Chao2 estimator. Simulations with a known pool show that almost every realistic way the scheduler departs from uniform draws makes these numbers too low, not too high, and the records set no upper limit on the pool." The observational part is the Step-1 wording you approved, without the 96.
+
+On #9 (Chao2 not a central estimate): I agree it is not privileged; I now present the uniform MLE as the reference and Chao2 beside it, and give "roughly 250-310" as the central range, justified by the recovery table: at the plausible sizes both are near-unbiased under uniform draws, and the only mechanism that inflates them (rotation) would put the truth near 250 (310/1.24, or 249/1.46 = 170, inside the uniform interval). If you reject calling 250-310 a central range, say what you would call it and why.
+
+SENSITIVITY TABLE (generated):
+| Assumption changed | Boards observed | Pool estimate | Note |
+|---|---:|---:|---|
+| Reference: exact uniform closed pool, all 90 boards | 90 | 249 | 95%: 176-387; 49 runs, 111 run-board pairs |
+| Chao2 over the same runs | 90 | 310 | 95%: 200-534; Q1=74, Q2=11, Q3=5 |
+| Ulanqab-labelled clusters only | 40 | – | observed boards; no pool estimate by site |
+| 'sh' cluster only (location unverified) | 8 | – | observed boards |
+| No site in the records | 42 | – | not assigned to any site |
+| Drop the 4 UUIDs known only from benchmark context | 86 | 239 | exact uniform 95%: 167-375; Chao2 307 |
+| Host-record benchmarks + 10-21 runs only | 51 | 117 | exact uniform 95%: 80-198; Chao2 182; 24 occasions |
+| Host-less benchmarks only | 42 | 309 | exact uniform 95%: 116-1486; Chao2 220; 25 occasions |
+| The two pipelines as disjoint pools (sum of the two rows above) | – | 426 | upper-side reading of the cross-pipeline overlap deficit; 3 boards are in both, so not fully disjoint |
+| 16 simultaneous Nsight arms as one occasion | – | 311 | Chao2 95%: 200-534; 50 occasions, 111 run-board pairs, Q1=74, Q2=11, Q3=5 |
+| 10-21 validation runs as one occasion | – | 293 | Chao2 95%: 192-494; 45 occasions, 110 run-board pairs, Q1=74, Q2=12, Q3=4 |
+| Both of the above | – | 293 | Chao2 95%: 192-494; 46 occasions, 110 run-board pairs, Q1=74, Q2=12, Q3=4 |
+| Uneven use across boards, CV 0.5 | – | 310 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
+| Uneven use across boards, CV 1 | – | 495 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
+| Uneven use across boards, CV 1.5 | – | 756 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
+| Uneven use across boards, CV 2 | – | 1,108 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
+| Mixture: 250 boards + 10,000 drawn 1,000x less often (true N = 10,250) | – | 257 | median Chao2 on simulated data; mean distinct 91 |
+
+QUESTION: which MATERIAL objections on the model remain open? Be specific; if none, say so.
