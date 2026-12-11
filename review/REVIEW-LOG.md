@@ -67,7 +67,12 @@ audit numbers (`in-cgt-r2.txt`).
 | 36 | Don't add the documented 16 | Never added. | ALREADY SO |
 | 37 | Non-random sampling (step 2) | Carried into the model review. | → STAGE 2 |
 
-## Stage 1, round 2: reviewer on the audit results (`in-cgt-r2.txt` → `out-cgt-r2.md`)
+## Stage 1, round 2 (misrouted): reviewer on the audit results (`misrouted-in-cgt-r2.txt` → `misrouted-out-cgt-r2.md`)
+
+Relay incident: this message and the next one were delivered into an unrelated reviewer thread
+(a shared "last chat" file between two relay pools), so the reviewer answered without the round-1
+context. Its objections were specific and self-contained, so they were acted on below, but the
+round does not count; the same message was re-sent into the correct thread as round 2b.
 
 Verdict: "The central finding is now defensible, subject to the evidence ladder and provenance
 limitations." Most material objections resolved; three remained.

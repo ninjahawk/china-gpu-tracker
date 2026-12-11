@@ -1,0 +1,11 @@
+Stage 1 closure. Changes made for your three remaining points:
+
+1. 90 UUIDs vs 90 B300s: the headline now reads "At least 90 physically distinct NVIDIA B300 GPUs ... all reporting under the disguised name L20D (66 with B300-level hardware data in the records, 19 with the B300's own PCI ID)", and the full ladder (90 / 87 / 86 / 66 / 19; 48 / 40 / 8 by site; 16 simultaneous) is a table in the README. I keep "B300" for all 90 rather than "inferred population" because every one of the 201 Nsight device records for L20D (19 boards) carries the identical B300 signature, Alibaba's own code and import manifest state L20D = B300, and no L20D record anywhere shows a different SKU; the ladder makes the evidence level of each tier explicit. If you think this is still an overclaim, say what wording you would accept.
+
+2. Installed capacity: removed from the headline as a fact. It now says "On Alibaba's own 8-GPUs-per-server layout, the 90 imply at least 12 servers (96 B300s)", and the Method section states the condition (full 8-GPU boards; HGX B300 ships as 8-GPU baseboards; Alibaba's note "每台8×B300"; 8 distinct PCI slots observed) and that the records cannot prove it server by server. The Ulanqab "installed" figure is no longer in the headline; it stays only in the sensitivity table, marked as assuming full servers AND that the two wlcb clusters do not share servers. On your arithmetic: ceil(40/8)=5 would apply if the two Ulanqab clusters (25 and 15 boards) could share servers; with disjoint clusters it is ceil(25/8)+ceil(15/8)=4+2=6 servers=48. Since you raised (#16) that cluster names may be aliases, I now state that assumption instead of asserting 48.
+
+3. Temporal limit of the PCI-bus argument: accepted and written into the README (the bus argument assumes the eight boards on 0x68 were not swapped through one slot over time; the binding ceil(90/8) step does not need it). Concurrency is now worded "16 profiler processes held their board at the same moment", not "running kernels".
+
+Residual limitations you listed (authenticity, pseudonymization, no reference B300 capture, sh unverified, use not ownership) are all in the README's Limitations / Validation sections.
+
+Question: is any MATERIAL objection on the reproduction still open? Answer briefly; my next message will be the model (step 2).
