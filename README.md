@@ -2,7 +2,7 @@
 
 # china-gpu-tracker
 
-*Counting export-controlled NVIDIA GPUs in China one leaked board ID at a time:<br>a reproducible lower bound from public GitHub data.*
+*I counted export-controlled NVIDIA GPUs in China using board IDs in public GitHub data.<br>This repository contains the analysis and the code to reproduce the lower bound.*
 
 ![Pool estimates](figures/pool_estimates.png)
 
@@ -35,9 +35,9 @@
 > **about 380** (bootstrap 95% interval from 223, with no upper limit). The real allocation
 > mechanism is unknown, and the records set no finite upper bound on the pool.
 
-The 90 is a floor on what one company's one benchmarking platform touched in October 2026; the
-pool estimates describe what that platform drew from. Neither is an estimate of China's national
-stock. Read *What this cannot see* before quoting them.
+The 90 is a minimum count of boards used by one benchmarking platform at one company in October 2026.
+The pool estimates describe the boards available to that platform. Neither tells us China's national
+stock. The scope and limits are explained in *What this cannot see*.
 
 ---
 
@@ -51,32 +51,32 @@ copy of Alibaba's internal kernel wiki carries the benchmark environment of ever
 each GPU's **UUID**, its PCI bus, and the pod it ran in, whose name encodes the site (`wlcb` =
 Wulanchabu/Ulanqab, Alibaba site code `na130`).
 
-A comment under the post suggested the obvious next step: a GPU UUID is burned into the board, so
-**counting distinct UUIDs is a hard lower bound** on how many of these GPUs exist. This repository
-does that, end to end:
+A comment under the post suggested counting UUIDs. A GPU UUID is burned into the board, so
+**counting distinct UUIDs is a hard lower bound** on how many of these GPUs exist. I built this
+repository to do that and check what else the records can tell us:
 
-1. **Reproduce** every factual claim in the post from the primary sources, fetched fresh, with our
+1. **Reproduce** every factual claim in the post from freshly fetched primary sources with my
    own parser (18 of 19 checks match; the one gap is explained below).
 2. **Count** distinct UUIDs, by GPU class and by site.
 3. **Translate** the count into installed hardware, conditionally, using server geometry (8 GPUs per server).
 4. **Estimate** the size of the pool the benchmarks draw from with capture-recapture statistics,
-   and stress-test that estimate against every assumption it rests on.
+   and test how the estimate changes when its assumptions fail.
 5. **Extend** the same UUID method to public GitHub issues under the other disguised names the
    post lists (H200, GB200, ...).
 
 ## What the data shows
 
 **1. Every "L20D" with full device data is the same B300 part.**
-All 201 Nsight Compute device records in the wiki carry one identical signature: compute capability 10.3, 148 SMs, 287,428,771,840 bytes of memory,
+All 201 Nsight Compute device records in the wiki report the same hardware: compute capability 10.3, 148 SMs, 287,428,771,840 bytes of memory,
 PCI ID `0x26BA10DE` (the L20's) with extended ID `0x3182`, which NVIDIA's own driver 580.105.08
 chip list names *NVIDIA B300 SXM6 AC*; the same table lists `0x26BA` with subsystem `0x1957` as the
-L20, so both IDs are read in NVIDIA's own namespace. Memory clock × bus width gives a theoretical
-7,672 GB/s (used for nothing below).
+L20, so I checked both IDs against NVIDIA's own definitions. Memory clock × bus width gives a theoretical
+7,672 GB/s (I do not use this in the analysis below).
 
 **2. 90 distinct boards, and the census is not saturating.** 111 run–board pairs across 49
 benchmark runs (44 in the 2026-10-30 wiki, 5 validation runs from 2026-10-21) landed on 90 different
 UUIDs; 74 boards were seen in one run, 11 in two, 5 in three. If the pool were small, the curve below
-would bend flat as boards repeat. It barely bends. The platform also hands out many boards at
+would flatten as the same boards reappear. It barely does. The platform also allocates many boards at
 once: on 29 October at 03:34 UTC, 16 profiling jobs started within
 15 seconds on 16 different B300s, and all 16 profiler processes held their board at the same
 moment. Each of those 16
@@ -89,7 +89,7 @@ exactly eight bus IDs, the layout of an 8-GPU HGX baseboard, and eight different
 `0x68`, so unless boards were swapped through one slot over time they are in at least eight
 different servers. Host names put 40 boards in two Ulanqab
 clusters (`asi-wlcb-lj-01`, `asi-wlcb-ai-infra-lj-01`) and 8 in `asi-sh-ai-infra-lj-01`. The 42
-boards without a host name are not placed, but the pools are linked: all 5 boards seen both with
+boards without a host name cannot be located. There is some overlap: all 5 boards seen both with
 and without a host name are in Ulanqab clusters.
 
 ![Floor breakdown](figures/floor_breakdown.png)
@@ -104,17 +104,17 @@ and without a host name are in Ulanqab clusters.
 | **B200** (`L20C`) | 0 | – | – | 8 (rtp-llm decode doc) |
 | **H100** (`L20Z`) | 0 | – | – | 8 (gc-moe benchmark doc) |
 
-Only the B300 row is located. The other disguised names are China-market labels, but the same
+I could assign locations only in the B300 row. The other disguised names are China-market labels, but the same
 naming scheme is also used on Alibaba hardware abroad (the post notes GB300 pools in Johor), so a
 disguised name alone does not prove a location. Only boards that report a disguised name are
-counted; 4 GB200 UUIDs in a public issue that report the true name are left out. Documented counts
-are text claims in the same repositories and may overlap the UUID counts; they are never added to
-them.
+counted; I left out 4 GB200 UUIDs in a public issue because they report the true name. Documented counts
+are claims written in the same repositories. They may overlap the UUID counts, so I do not add
+them together.
 
 ### How strict do you want to be?
 
-The 90 is the broadest of a ladder of counts. Each rung adds a requirement; every rung is
-generated from the per-board evidence ledger ([`data/derived/ledger.csv`](data/derived/ledger.csv)).
+The 90 includes all extracted boards. The table below shows the counts under different evidence
+requirements, calculated from the per-board evidence ledger ([`data/derived/ledger.csv`](data/derived/ledger.csv)).
 
 | Inclusion rule | Distinct B300 boards |
 |---|---:|
@@ -129,8 +129,8 @@ generated from the per-board evidence ledger ([`data/derived/ledger.csv`](data/d
 | Ulanqab host and 148 SMs / B300 PCI id | 40 |
 | Held by sessions running at the same instant (29 Oct, 03:34 UTC) | 16 |
 
-Every board with a Ulanqab host name also carries direct hardware evidence (148 SMs), so the
-Ulanqab figure does not lean on the folder-level label.
+Every board with a Ulanqab host name also has direct hardware evidence (148 SMs). The
+Ulanqab count therefore does not depend on the folder label.
 
 ## Method
 
@@ -153,24 +153,24 @@ audit.py        second extraction, MIG/vGPU search, link and provenance checks �
 figures.py      → figures/*.png          check_readme.py → every README number vs the outputs
 ```
 
-**Identity.** A UUID (`GPU-xxxxxxxx-…`) is NVIDIA's per-board identifier, and the count assumes the
-records carry these ordinary, persistent UUIDs (the Validation section tests this). Two records with
-the same UUID are one board; two UUIDs are two boards. No UUID maps to more than one PCI bus or more than
-one host, so there is no sign of reused or synthetic IDs.
+**Identity.** A UUID (`GPU-xxxxxxxx-…`) is NVIDIA's identifier for a board. I assume the
+records use these ordinary, persistent UUIDs and test that assumption in the Validation section.
+I count records with the same UUID as one board, and two UUIDs as two boards. No UUID maps to more than
+one PCI bus or one host, so I found no evidence of reused or synthetic IDs.
 
 **Installed hardware (conditional).** HGX B300 servers are built as fully populated 8-GPU systems,
 and Alibaba's own handoff note says "每台8×B300" (8 × B300 per machine). If the 90 boards belong to a
 stable, coexisting inventory of fully populated eight-GPU servers, with no boards swapped in or out
 while the runs took place, they need at least ⌈90/8⌉ = 12 servers, i.e. 96 installed B300s. The
-records cannot show either condition server by server, so this figure stays out of the headline.
+records cannot establish those conditions for each server, so I kept this figure out of the headline.
 
-**Pool estimate.** Each benchmark run asks the platform for GPUs and records the UUIDs it got, so
-the 49 runs are capture occasions and the boards they report are an incidence matrix (111
-run–board pairs, 90 distinct boards; 74 seen in one run, 11 in two, 5 in three). The estimand is
-narrow on purpose: the size of a closed pool from which these runs could have drawn their boards.
-It is not the size of a cluster, a site or a company's fleet.
+**Pool estimate.** Each benchmark run asks the platform for GPUs and records the UUIDs it gets, so
+the 49 runs are capture occasions and the boards they report form an incidence matrix (111
+run–board pairs, 90 distinct boards; 74 seen in one run, 11 in two, 5 in three). I am estimating
+the size of a closed pool from which these runs could have drawn their boards. That does not tell
+us the size of a cluster, a site or a company's fleet.
 
-- *Reference model.* A closed pool of N boards; each run draws its k boards (1–4) uniformly and
+- *Reference model.* I assume a closed pool of N boards. Each run draws its k boards (1–4) uniformly and
   independently of other runs. The number of distinct boards then has an exact distribution (new
   boards per run are hypergeometric given those already seen), which gives the maximum-likelihood
   N = 249 and an exact 95% interval of 176–387.
@@ -179,19 +179,19 @@ It is not the size of a cluster, a site or a company's fleet.
   200–534), uses only the boards seen once and twice and does not assume every board is equally likely to be
   drawn.
 
-**Does the model hold?** Five checks, all in `results/model.json`. The bootstraps refit N on
+**Does the model hold?** I ran five checks, recorded in `results/model.json`. Each bootstrap refits N on
 every simulated data set:
 
 1. *Frequency spectrum.* At N = 249 the uniform model expects 71.7 / 15.8 / 2.5 boards seen once /
    twice / three or more times; the data show 74 / 11 / 5. With N refitted each time, a parametric
-   bootstrap puts the observed distance at p = 0.04: the surplus of boards seen three times is
-   borderline for uniform draws.
+   bootstrap puts the observed distance at p = 0.04. The excess of boards seen three times is
+   borderline evidence against uniform draws.
 2. *Who shares boards with whom.* Pairs of runs share 26 board sightings in all. Within the
    host-less benchmarks they share as many as uniform draws predict (3 vs 3.8). Within the
    host-record benchmarks they share more (15 vs 6.8); across the two kinds of benchmark, less
    (3 vs 10.9). Over all six pairings of the three run groups the uniform model is rejected
    (p = 0.002).
-3. *Which models survive.* Uneven use across boards fits the frequency spectrum better as it grows
+3. *Which models survive.* Increasing the unevenness of board use improves the fit to the frequency spectrum
    (p = 0.09 at CV 1, 0.14 at CV 2) but cannot produce the pipeline pattern (p < 0.01 for every
    CV tried). A model of two partly shared pools, one per pipeline plus a shared part, sized from
    the data (118 boards reachable by the host-record runs, 309 by the host-less runs, about 51 by
@@ -200,8 +200,8 @@ every simulated data set:
    pipeline shows no repeats at all.
 4. *Batches.* Treating the 16 simultaneous profiling arms, or the five 10-21 validation runs, as
    single draws without replacement moves Chao2 to 293–311.
-5. *Recovery with a known answer.* Simulating the exact run design from pools of known size under
-   five allocation mechanisms shows which way each estimator errs:
+5. *Recovery with a known answer.* I simulated the exact run design using pools of known size under
+   five allocation mechanisms to check the direction and size of each estimator's errors:
 
 | Allocation mechanism (simulated, true N known) | True N | Chao2: median error | Chao2: 95% coverage | Uniform MLE: median error | Uniform: 95% coverage |
 |---|---:|---:|---:|---:|---:|
@@ -217,28 +217,28 @@ every simulated data set:
 | two pipelines on 70%-disjoint sub-pools | 800 | -16% | 88% | -10% | 93% |
 
    In these simulations, unequal accessibility, persistent assignment and partly separate pools
-   made both estimators read low; a scheduler that avoids recently used boards made them read high,
-   by about a quarter for Chao2 and half for the uniform model. Which mechanism the real scheduler
-   uses is not known.
+   made both estimators underestimate the pool. A scheduler that avoids recently used boards made
+   them overestimate it, by about a quarter for Chao2 and half for the uniform model. I don't know
+   which mechanism the real scheduler uses.
 
 **No upper limit.** If some boards are drawn far more often than others (gamma-distributed draw
 rates), the same number of distinct boards is matched by 310 boards at CV 0.5, 495 at CV 1, 756 at
-CV 1.5 and 1,108 at CV 2, and the frequency spectrum, if anything, fits the larger pools better.
+CV 1.5 and 1,108 at CV 2. The larger pools also fit the frequency spectrum somewhat better.
 A pool of 250 easily drawn boards plus 10,000 that are drawn a thousand times less often (10,250 in total) produces almost the same records:
 91 distinct boards on average and a median Chao2 of 257. Boards that the benchmark service never
 schedules are invisible to any estimator built on its records.
 
 ## Validation
 
-`src/audit.py` runs the checks a skeptical reader would ask for (results in
+I used `src/audit.py` to check the extraction and look for evidence that the UUID count could be misleading (results in
 [`results/audit.json`](results/audit.json)):
 
 - **Independent second extraction.** A separate scan of every UUID-shaped string in all 4,967
   tracked files of the snapshot (3,882 distinct strings), classified only by the text around each
   one, finds exactly the same 90 GPU UUIDs. The UUIDs it rejects are agent session, run and attempt
   IDs.
-- **No sign of virtual or partitioned GPUs.** No MIG device IDs, MIG mode fields, GPU-instance IDs,
-  vGPU or hypervisor fields anywhere in the snapshot; every board that reports an SM count reports
+- **No sign of virtual or partitioned GPUs.** I found no MIG device IDs, MIG mode fields, GPU-instance IDs,
+  vGPU or hypervisor fields in the snapshot. Every board that reports an SM count reports
   all 148.
 - **Stable identifiers.** 23 boards are read by two or more different tools (nvidia-smi, NVML/PyTorch,
   the scheduler, Nsight Compute) under the same UUID, and 2 boards reappear eight days apart. No UUID
@@ -253,7 +253,7 @@ schedules are invisible to any estimator built on its records.
 
 ## Sensitivity
 
-Every number above rests on a stated assumption. Changing one at a time:
+The table below shows how the results change when I vary the assumptions one at a time:
 
 | Assumption changed | Boards observed | Pool estimate | Note |
 |---|---:|---:|---|
@@ -275,13 +275,13 @@ Every number above rests on a stated assumption. Changing one at a time:
 | Uneven use across boards, CV 2 | – | 1,108 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
 | Mixture: 250 boards + 10,000 drawn 1,000x less often (true N = 10,250) | – | 257 | median Chao2 on simulated data; mean distinct 91 |
 
-Generated by `src/model.py` as [`results/sensitivity.md`](results/sensitivity.md).
+I generate this table with `src/model.py` as [`results/sensitivity.md`](results/sensitivity.md).
 
 **What would make the floor wrong.** The 90 is wrong only if UUIDs are not unique per board
-(virtualization layers can synthesize them; the Validation section finds no sign of it), if the
+(virtualization layers can synthesize them, though I found no sign of that in the Validation checks), if the
 snapshot was fabricated or mixes data from elsewhere (it is a third-party copy;
 its records are internally consistent and match the Alibaba-owned repositories), or if L20D is not a
-B300 (ruled out by the extended PCI ID and compute capability). The location claim is weaker:
+B300 (the extended PCI ID and compute capability rule this out). I am less certain about location:
 `wlcb` = Ulanqab rests on Alibaba's own site table and dashboards; `sh` = Shanghai is an inference
 from the naming pattern.
 
@@ -293,18 +293,18 @@ from the naming pattern.
   and every other company are invisible unless they leak UUIDs too.
 - **The rest of each cluster.** The pool estimate is the set of boards the benchmark scheduler can
   hand out, not the size of the Ulanqab cluster or of any site.
-- **When boards arrived, or whether they stay.** UUIDs show boards existed and ran code at a time;
-  not how they were imported, or whether they are still there.
+- **When boards arrived, or whether they stay.** UUIDs show that boards existed and ran code at a particular
+  time. They do not tell me how the boards were imported or whether they are still there.
 - **Classes without leaks.** H200, GB200, B200 and H100 counts are what public posts happened to
   reveal. Zero UUIDs is not zero GPUs.
 
 ## Reproduction of the original post
 
-[`results/reproduction.md`](results/reproduction.md) lists each claim beside what our run finds.
+[`results/reproduction.md`](results/reproduction.md) lists each claim beside the result of my reproduction.
 18 of 19 match exactly, including the specific UUID → PCI bus `EB` → Ulanqab host walk-through, the
-"20 profile captures" and the 87 UUIDs of the 2026-10-30 wiki. Two points need a note:
+"20 profile captures" and the 87 UUIDs of the 2026-10-30 wiki. There are two details to explain:
 
-- *The September 28 PyTorch trace* is no longer in any rtp-llm commit we could fetch (the handoff
+- *The September 28 PyTorch trace* is no longer in any rtp-llm commit I could fetch (the handoff
   tree was deleted). The same device properties come from the 201 Nsight records instead.
 - The same snapshot holds **3 more B300 UUIDs** that the post's count does not include. They appear
   only inside `nvidia-smi` output saved by five validation runs of 2026-10-21 (in a second wiki
@@ -312,34 +312,33 @@ from the naming pattern.
 
 ## Adversarial review
 
-Both stages went to an external hostile referee that saw the full method, numbers and code
-excerpts but not the repository, plus two internal reviewers with read access to the code and raw
-data. Every objection got a fix, a computation or an evidenced rebuttal; the complete log, with
-each objection's status, is in [`review/REVIEW-LOG.md`](review/REVIEW-LOG.md). What changed because
-of it:
+I submitted both stages to an external referee asked to look for flaws. The referee saw the full method,
+numbers and code excerpts but not the repository. Two internal reviewers also had read access to the code
+and raw data. I responded to each objection with a fix, a calculation or a rebuttal backed by evidence.
+The full log records each objection and its status in [`review/REVIEW-LOG.md`](review/REVIEW-LOG.md). The review led to these changes:
 
 - **The count went up.** An internal review found that the free-text pass could never match, which
   hid 3 boards seen only in `nvidia-smi` output: 87 → 90.
 - **The count was stress-tested.** A second, independent extraction over every file, a per-board
   evidence ladder (90 → 86 → 66 → 19), and searches for MIG, vGPU and identifier rewriting were
-  added at the referee's request.
+  added after the referee requested them.
 - **Installed-capacity claims were demoted.** "≥ 96 installed" and the site-level installed figures
-  left the headline; 96 survives only as a stated conditional.
-- **The pool model was rebuilt.** Chao1 became Chao2; the simulated uniform model became an exact
-  likelihood; a recovery experiment with known answers, refitted bootstraps of the frequency
-  spectrum and of who shares boards with whom were added. Those bootstraps reject uniform
-  allocation, which is why the headline now reports a three-pool model that fits and says plainly
-  that the records set no upper bound. A two-source estimate that looked like an upper bound was
-  dropped.
+  were removed from the headline; I now give 96 only with its assumptions stated.
+- **The pool model was rebuilt.** I replaced Chao1 with Chao2 and the simulated uniform model with an exact
+  likelihood. I added a recovery experiment with known answers and refitted bootstraps for both the
+  frequency spectrum and the pattern of shared boards. Those bootstraps reject uniform
+  allocation, so the headline now reports a three-pool model that fits and states
+  that the records set no upper bound. I also dropped a two-source estimate that could be mistaken
+  for an upper bound.
 
-The referee closed the reproduction stage and conditionally accepted the model stage; a final
-confirmation round is prepared but was not sent within this run (the reviewer channel's daily
-limit).
+The referee closed the reproduction stage and conditionally accepted the model stage. I prepared a final
+confirmation round but could not send it during this run because I reached the reviewer channel's daily
+limit.
 
 ## Reproduce
 
 Requirements: Python 3.10+, `git`, `numpy`, `matplotlib`, about 1 GB of disk for the pinned
-clones. No API keys.
+clones. You do not need API keys.
 
 ```bash
 git clone <this repo> && cd china-gpu-tracker
@@ -351,20 +350,19 @@ make            # fetch → extract → reproduce → census → model → audit
 regenerates `data/derived/`, `results/` and `figures/`, and finishes with `check_readme.py`, which
 fails if any number in this README differs from the script output. The GitHub issue census uses the
 stored search responses in `data/raw/github_search/`; `make refresh` re-queries the API (about 15
-minutes at the unauthenticated rate limit). All randomness is seeded.
+minutes at the unauthenticated rate limit). I use fixed seeds for all random sampling.
 
 ## Limitations
 
-A lower bound from leaks measures carelessness as much as hardware: the count rises with how much
-an operator publishes, not only with how much it owns. The pool estimate describes the pool the
-benchmark runs could draw from, under a closed-pool model; the wiki only keeps runs that were
-imported into it, and if repeated or failed runs were dropped before import, the share of boards
-seen once is inflated and so is the estimate. The intervals are conditional on each model and do
-not include the uncertainty about which model is right. All site attributions come from host names
-chosen by the operator. The records show that the platform used these boards, not who owns them. The snapshot is a
-third-party copy: it is internally consistent and agrees with Alibaba's own repositories, but its
-authenticity cannot be proven from the outside. Nothing here says how the hardware reached China or
-whether any law was broken.
+This count depends on what an operator publishes as well as how much hardware it has. The pool
+estimate assumes a closed pool of boards available to the benchmark runs. I can only use runs
+that were imported into the wiki. If repeated or failed runs were dropped before import, that would
+inflate the share of boards seen once and push the estimate up. The intervals assume each model
+is correct; they do not account for uncertainty about which model to use. I assign sites from host
+names chosen by the operator. The records establish that the platform used the boards, but do not identify
+their owners. The snapshot is a third-party copy. Its records are internally consistent and agree with
+Alibaba's own repositories, but I cannot independently prove its authenticity. This analysis does not
+establish how the hardware reached China or whether any law was broken.
 
 ## Acknowledgements
 
@@ -372,6 +370,6 @@ The L20D identification, the host-name decoding and the kernel-wiki source are f
 *agg*, *[Are Alibaba's B300s in China?](https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china)*
 (LessWrong, 2026). The UUID lower-bound idea is from the comment under it. Source data belongs to
 its owners (Alibaba's open-source repositories, the KernelSchema repository, NVIDIA, Alibaba Cloud);
-this repository stores only the excerpts needed to re-run the analysis.
+I have stored only the excerpts needed to re-run the analysis in this repository.
 
 Code licensed under MIT.
