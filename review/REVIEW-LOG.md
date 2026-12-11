@@ -143,3 +143,12 @@ the rest wording.
 | 8 | Overlaps should reconcile to Σ Q_r·C(r,2) = 26 | All six categories published; they sum to 26. | FIXED |
 | 9 | Spectrum bootstrap should refit N | Refits now; p = 0.04 (was 0.14 with fixed N); described as a test of this statistic only. | FIXED |
 
+## Stage 2, round 6: confirmation round (prepared, NOT sent)
+
+`r6-prompt.txt` reports the two requested diagnostics and the wording changes and asks whether
+Step 2 is closed. The relay refused it at 2026-12-11 03:36 UTC with its quota guard (6 prompts in
+24 h for this reviewer pool; next slot 2026-12-11 18:46 ET). Per the project's rule a guard-blocked
+step is reported, not routed around, so this round is pending. Status after round 5: Step 1 closed
+by the reviewer; Step 2 "conditionally accepted, pending limited revisions", and every revision it
+listed has been made (see round 5 table).
+

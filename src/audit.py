@@ -305,7 +305,7 @@ def main():
         ("Host in an Ulanqab (`wlcb`) cluster", sum(1 for r in rows if r["site_label"] == "wlcb")),
         ("Host in the `sh` cluster", sum(1 for r in rows if r["site_label"] == "sh")),
         ("Ulanqab host and 148 SMs / B300 PCI id", sum(1 for r in rows if r["site_label"] == "wlcb" and r["evidence_class"][0] in "AB")),
-        ("Running at the same instant (29 Oct, 03:34 UTC)", mj["concurrency"]["running_at_peak"]),
+        ("Held by sessions running at the same instant (29 Oct, 03:34 UTC)", mj["concurrency"]["running_at_peak"]),
     ]
     with open(os.path.join(RES, "inclusion_hierarchy.md"), "w") as fh:
         fh.write("| Inclusion rule | Distinct B300 boards |\n|---|---:|\n")

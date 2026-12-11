@@ -110,6 +110,11 @@ def main():
         (f"Each of those {au['concurrency_evidence']['boards']}\nreports the B300's own PCI ID directly." if au["concurrency_evidence"]["boards"] == au["concurrency_evidence"]["with_direct_b300_pci_id"] else "@@", "concurrency evidence"),
         ("No UUID\n  has two PCI addresses" if au["conflicts"]["uuids_with_conflicting_attributes"] == 0 else "@@", "conflicts"),
     ]
+    expect += [
+        (f": 87 → {fl['observed_uuids']}." if u1030 == 87 else "@@", "review count change"),
+        (f"evidence ladder ({au['hierarchy']['All UUIDs extracted (pipelines A and B agree)']} → {au['hierarchy']['With a device name, SM count or PCI id']} → {au['hierarchy']['With 148 SMs / CC 10.3 or the B300 PCI id']} → {au['hierarchy']['With the B300 extended PCI id itself']})", "review ladder"),
+        (f"{s['wlcb']} Ulanqab, {s['sh']} `sh`, {s['unattributed']} not named", "sites"),
+    ]
     bad = [(frag, what) for frag, what in expect if frag not in readme]
     print(f"README check: {len(expect) - len(bad)}/{len(expect)} numbers match the script output")
     for frag, what in bad:

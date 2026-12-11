@@ -9,4 +9,4 @@
 | Host in an Ulanqab (`wlcb`) cluster | 40 |
 | Host in the `sh` cluster | 8 |
 | Ulanqab host and 148 SMs / B300 PCI id | 40 |
-| Running at the same instant (29 Oct, 03:34 UTC) | 16 |
+| Held by sessions running at the same instant (29 Oct, 03:34 UTC) | 16 |
