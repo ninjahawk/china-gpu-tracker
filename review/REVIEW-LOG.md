@@ -84,3 +84,20 @@ limitations." Most material objections resolved; three remained.
 | R2.3 | Same-bus argument has a temporal limit (sequential swaps through one slot) | Accepted and written into Method; the binding ⌈90/8⌉ step does not depend on it. | FIXED |
 | R2.4 | "16 running" should be "16 allocated / held" | Reworded. | FIXED |
 
+## Stage 1, round 2b: the round-2 message re-sent into the correct thread (`in-cgt-r2b.txt` → `out-cgt-r2b.md`)
+
+Decision: "Accept Step 1 with minor revisions to the observational claims and major revisions to
+the installed-capacity claims. I would not request another comprehensive extraction audit."
+
+| # | Objection | Response | Status |
+|---|---|---|---|
+| 2b.1 | "≥ 96 installed" is conditional on full 8-GPU servers and a stable inventory | Stated only as a conditional ("If every server is a full 8-GPU board, the 90 imply at least 12 servers (96 B300s)"), with the conditions and the temporal caveat (90 boards seen over 21–29 Oct, not at one instant) in Method. | FIXED |
+| 2b.2 | "≥ 48 installed in Ulanqab" is wrong under the model (⌈40/8⌉·8 = 40) | It relied on the two `wlcb` clusters not sharing servers, an assumption the reviewer had already questioned. All site-level installed figures removed; sites are reported as observed boards only. | FIXED |
+| 2b.3 | Same-bus argument fails under sequential replacement | Accepted (already written into Method in the misrouted round); the bus step is not the binding one. | FIXED |
+| 2b.4 | 4 context-only UUIDs should not be described as confirmed B300s | Headline now gives the split: 66 hardware-level, 20 by name, 4 by benchmark context only. | FIXED |
+| 2b.5 | UUID-stability rebuttal not exhaustive (namespace-level pseudonyms) | Accepted as a stated assumption ("ordinary, persistent UUIDs"); reviewer marks it non-blocking. | ACCEPTED |
+| 2b.6 | Allocation ≠ kernel execution | Headline: "held by concurrently running profiling sessions". | FIXED |
+| 2b.7, 2b.8 | Ulanqab attribution and source authenticity | Reviewer accepts both with the stated limitations, which are in the README. | CLOSED |
+
+Stage 1 closed: no material objection open on the reproduction.
+

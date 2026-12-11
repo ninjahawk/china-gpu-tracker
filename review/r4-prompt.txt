@@ -1,3 +1,5 @@
+Stage 1 changes, per your last answer: the 96 is now published only as a conditional ("If every server is a full 8-GPU board, the 90 imply at least 12 servers (96 B300s)"), with the stable-inventory and temporal caveats in the method; all site-level installed figures (48/56) are removed; the headline gives the 66/20/4 evidence split; concurrency reads "held by concurrently running profiling sessions"; ordinary persistent UUID semantics is stated as an assumption. I take Step 1 as closed unless you object.
+
 STEP 2: THE MODEL. Same project as my previous messages (GPU UUIDs of NVIDIA B300s, disguised as "NVIDIA L20D", in a public snapshot of Alibaba's internal kernel-benchmark wiki). Please act again as a hostile referee. Everything you need is below.
 
 GOAL: from this data alone, a defensible LOWER BOUND on how many such GPUs exist (by class, and in China), plus a central estimate with an uncertainty range, with every assumption explicit.
@@ -6,8 +8,8 @@ DATA AFTER STEP 1: 90 distinct B300 UUIDs. Sites from pod host names: {'wlcb': 4
 
 A. FLOORS
 - Observed: 90 boards.
-- Installed: Alibaba's own handoff note says the machines are "8×B300 per machine". So servers >= max(ceil(90/8)=12, max boards on one PCI bus=8, sum over clusters of ceil(n/8)=7) = 12 -> >= 96 installed B300s (assuming fully populated 8-GPU servers).
-- Site-attested: 48 seen (>= 56 installed) in wlcb+sh; Ulanqab only: 40 seen (>= 48 installed).
+- Installed: Alibaba's own handoff note says the machines are "8×B300 per machine". Conditional on full, stable 8-GPU servers (now stated as such, not as a fact): servers >= max(ceil(90/8)=12, max boards on one PCI bus=8, sum over clusters of ceil(n/8)=7) = 12 -> >= 96 installed B300s (assuming fully populated 8-GPU servers).
+- Site-attested (observed boards only, no installed figure per your stage-1 review): 48 in wlcb+sh; Ulanqab only: 40.
 - Concurrency: on 2026-10-29 03:34 UTC, 16 Nsight profiling jobs were running at the same instant on 16 different boards.
 - Other classes (from public GitHub issue bodies where nvidia-smi output names a disguised model and UUIDs): H200-class (H20D/H20Z/L20X) 13 UUIDs in 6 posts; no site. Text-only counts in Alibaba docs (not UUIDs, never added): GB200 32, B200 8, H100 8, B300 16.
 
@@ -18,15 +20,15 @@ Capture occasions = benchmark runs: 49 runs (44 benchmark folders of the 2026-10
 - Unequal draw propensities (gamma, CV 0.5 / 1.0): 299 / 462.
 - Dependence variants (boards drawn simultaneously cannot repeat): 16 simultaneous captures merged into one occasion -> 311; the five 10-21 runs merged -> 293.
 - Chapman two-source (host-record pipeline n1=48 vs host-less pipeline n2=42, overlap 3): 526 (264-1176); I label it upper-side because the pipelines partly use different sub-pools.
-Headline as now written (after your stage-1 review): "At least 90 physically distinct B300s (66 with B300-level hardware data, 19 with the B300 PCI id); 40 in clusters Alibaba's site codes place in Ulanqab, 8 in 'sh' (most likely Shanghai); 16 held by jobs at one moment; on the 8-GPUs-per-server layout, >= 12 servers (96 B300s). Pool the benchmark runs draw from: about 310 (95% 200-534); other dependence treatments 249-311; main risk upward (~460 if use is very uneven). These are floors on what one platform touched in October 2026, not an estimate of China's national stock." Plus a section on what the method cannot see (everything outside this platform, cluster size, other companies, classes without leaks).
+Headline as now written (after your stage-1 review): "At least 90 physically distinct B300s by board UUID (66 with B300-level hardware data, 20 by the L20D name, 4 by benchmark context only); 40 in clusters Alibaba's site codes place in Ulanqab, 8 in 'sh' (most likely Shanghai); 16 held by concurrently running profiling sessions; IF every server is a full 8-GPU board, >= 12 servers (96 B300s). Pool the benchmark runs draw from: about 310 (95% 200-534); other dependence treatments 249-311; main risk upward (~460 if use is very uneven). These are floors on what one platform touched in October 2026, not an estimate of China's national stock." Plus a section on what the method cannot see (everything outside this platform, cluster size, other companies, classes without leaks).
 
 SENSITIVITY TABLE (as generated):
 | Assumption changed | Hard floor | Central (pool) | Note |
 |---|---:|---:|---|
 | Baseline | 96 | 310 | 90 UUIDs, 8-GPU servers, Chao2 over 49 occasions |
 | Servers not fully populated / not 8-GPU | 90 | 310 | installed floor falls back to the observed count |
-| Only site-attested GPUs count as 'in China' | 48 seen / 56 installed |  | 40 Ulanqab + 8 'sh' pods; installed figure assumes full 8-GPU servers and disjoint clusters |
-| 'sh' is not a mainland site | 40 seen / 48 installed |  | Ulanqab only (site code na130); installed figure assumes full 8-GPU servers and that the two wlcb clusters do not share servers |
+| Only site-attested GPUs count as 'in China' | 48 |  | 40 Ulanqab + 8 'sh' pods; observed boards only |
+| 'sh' is not a mainland site | 40 |  | Ulanqab only (site code na130); observed boards only |
 | Drop the 4 UUIDs that carry no device name / SM count | 88 | 307 | 86 UUIDs remain |
 | 16 simultaneously running Nsight captures as one occasion |  | 311 | Chao2 95%: 200-534; 50 occasions |
 | 10-21 validation runs as one occasion |  | 293 | Chao2 95%: 192-494; 45 occasions |
