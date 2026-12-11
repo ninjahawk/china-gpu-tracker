@@ -126,3 +126,20 @@ output reproduced ours: 310.49, 199.58–533.67).
 | 23 | Monte Carlo precision | Seeded; uniform results now exact. | FIXED |
 | 24, 25, 26 | Closure over time; archive selection; reused artefacts | Cumulative-inventory wording; archive selection added to Limitations; occasions are original run folders with their own job IDs, all payloads distinct. | ADDRESSED |
 
+## Stage 2, round 5 (`in-cgt-r5.txt` → `out-cgt-r5.md`)
+
+Decision: "Step 2: conditionally accepted, pending limited revisions." Two analyses requested,
+the rest wording.
+
+| # | Objection | Response | Status |
+|---|---|---|---|
+| 1 | "Almost every realistic departure makes these too low" counts simulated mechanisms, not their likelihood | Replaced by the reviewer's own wording ("in these simulations ... the real mechanism is unknown"). | FIXED |
+| 2 | 250–310 is a range of two reference estimates, not a central population range | Headline says "reference estimates of roughly 250–310". | FIXED |
+| 3 | Bootstrap the pipeline-specific overlap pattern with N refitted | Done (4,000 reps, 6 categories, total 26 reconciles): uniform model rejected, p = 0.002. | FIXED; changes the conclusion |
+| 4 | The 426 disjoint sum is not a fitted model; suggested a three-pool model | Implemented: N_union = 376, bootstrap 95% from 223 with no upper limit; the only tested model the overlap pattern does not reject (p = 0.10; spectrum p = 0.07). 426 deleted. | FIXED; new headline figure |
+| 5 | Score heterogeneity scenarios on spectrum and overlaps, not just S | Done: overlap p < 0.01 at every CV; spectrum fit improves with CV. | FIXED |
+| 6 | Reversing simulated biases to infer the truth is invalid | Argument deleted. | FIXED |
+| 7 | The conditional 96 needs a stable-inventory condition | Condition written into the sentence itself. | FIXED |
+| 8 | Overlaps should reconcile to Σ Q_r·C(r,2) = 26 | All six categories published; they sum to 26. | FIXED |
+| 9 | Spectrum bootstrap should refit N | Refits now; p = 0.04 (was 0.14 with fixed N); described as a test of this statistic only. | FIXED |
+
