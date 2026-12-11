@@ -997,15 +997,15 @@
   },
   {
    "assumption": "Only site-attested GPUs count as 'in China'",
-   "floor": "48 seen / 56 installed",
+   "floor": 48,
    "central": null,
-   "note": "40 Ulanqab + 8 'sh' pods; installed figure assumes full 8-GPU servers and disjoint clusters"
+   "note": "40 Ulanqab + 8 'sh' pods; observed boards only"
   },
   {
    "assumption": "'sh' is not a mainland site",
-   "floor": "40 seen / 48 installed",
+   "floor": 40,
    "central": null,
-   "note": "Ulanqab only (site code na130); installed figure assumes full 8-GPU servers and that the two wlcb clusters do not share servers"
+   "note": "Ulanqab only (site code na130); observed boards only"
   },
   {
    "assumption": "Drop the 4 UUIDs that carry no device name / SM count",

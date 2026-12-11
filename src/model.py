@@ -301,9 +301,9 @@ def main():
     row("Baseline", out["floors"]["installed_floor"], ch[0],
         f"{S_all} UUIDs, 8-GPU servers, Chao2 over {M} occasions")
     row("Servers not fully populated / not 8-GPU", S_all, ch[0], "installed floor falls back to the observed count")
-    row("Only site-attested GPUs count as 'in China'", f"{out['floors']['mainland_site_attested']} seen / {out['floors']['mainland_installed_floor']} installed", None,
-        f"{out['floors']['ulanqab_attested']} Ulanqab + {site.get('sh', 0)} 'sh' pods; installed figure assumes full 8-GPU servers and disjoint clusters")
-    row("'sh' is not a mainland site", f"{out['floors']['ulanqab_attested']} seen / {out['floors']['ulanqab_installed_floor']} installed", None, "Ulanqab only (site code na130); installed figure assumes full 8-GPU servers and that the two wlcb clusters do not share servers")
+    row("Only site-attested GPUs count as 'in China'", out["floors"]["mainland_site_attested"], None,
+        f"{out['floors']['ulanqab_attested']} Ulanqab + {site.get('sh', 0)} 'sh' pods; observed boards only")
+    row("'sh' is not a mainland site", out["floors"]["ulanqab_attested"], None, "Ulanqab only (site code na130); observed boards only")
     drop4 = {g["uuid"] for g in gpus if not g["names"] and not g["sm_counts"]}
     occ4 = occasions(obs, drop=drop4)
     S4, _, f4 = freq(occ4)

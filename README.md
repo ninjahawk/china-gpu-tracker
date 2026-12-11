@@ -21,11 +21,12 @@
 ## Headline
 
 > **At least 90 physically distinct NVIDIA B300 GPUs** appear by board UUID in one public snapshot
-> of Alibaba's internal kernel wiki, all reporting under the disguised name "L20D" (66 with
-> B300-level hardware data in the records, 19 with the B300's own PCI ID). **40 of them sit in
-> clusters Alibaba's own site codes place in Ulanqab**, Inner Mongolia, and 8 more in a cluster
-> named `sh`, most likely Shanghai. 16 were held by jobs at the same moment. On Alibaba's own
-> 8-GPUs-per-server layout, the 90 imply at least 12 servers (96 B300s).
+> of Alibaba's internal kernel wiki, all reporting under the disguised name "L20D": 66 with
+> B300-level hardware data in the records, 20 more by the L20D name, 4 by benchmark context only.
+> **40 of them sit in clusters Alibaba's own site codes place in Ulanqab**, Inner Mongolia, and 8
+> more in a cluster named `sh`, most likely Shanghai. 16 were held by concurrently running
+> profiling sessions. If every server is a full 8-GPU board, the 90 imply at least 12 servers
+> (96 B300s).
 >
 > How often the same board comes back across benchmark runs says the pool those runs draw from
 > holds **about 310 B300s (95% interval 200–534)**. Other ways of handling dependence between runs
@@ -148,7 +149,8 @@ audit.py        second extraction, MIG/vGPU search, link and provenance checks �
 figures.py      → figures/*.png          check_readme.py → every README number vs the outputs
 ```
 
-**Identity.** A UUID (`GPU-xxxxxxxx-…`) is NVIDIA's per-board identifier. Two records with the same
+**Identity.** A UUID (`GPU-xxxxxxxx-…`) is NVIDIA's per-board identifier, and the count assumes the
+records carry these ordinary, persistent UUIDs (the Validation section tests this). Two records with the same
 UUID are one board; two UUIDs are two boards. No UUID maps to more than one PCI bus or more than
 one host, so there is no sign of reused or synthetic IDs.
 
@@ -158,7 +160,9 @@ the three clusters need at least 4 + 2 + 1 = 7. The binding constraint is 12 ser
 B300s are installed. This step is conditional: it assumes every server is a full 8-GPU B300 board,
 which is how HGX B300 systems ship and what Alibaba's notes and the eight observed PCI slots show,
 but which the records cannot prove server by server. The bus argument also assumes the eight boards
-on `0x68` were not swapped through one slot over time; the binding ⌈90/8⌉ step does not need it.
+on `0x68` were not swapped through one slot over time; the binding ⌈90/8⌉ step does not need it. Both
+steps also treat the 90 boards, seen between 21 and 29 October, as one inventory rather than boards
+present at a single instant.
 
 **Pool estimate.** Each benchmark run asks the platform for GPUs and records the UUIDs it got.
 Treating each of the 49 runs as a capture occasion, the number of boards seen in exactly one run
@@ -209,8 +213,8 @@ Every number above rests on a stated assumption. Changing one at a time:
 |---|---:|---:|
 | Baseline | 96 | 310 |
 | Servers not fully populated, or not 8-GPU | 90 | 310 |
-| Only site-attested boards count as "in China" | 48 seen / 56 installed | – |
-| `sh` is not a mainland site | 40 seen / 48 installed | – |
+| Only site-attested boards count as "in China" | 48 | – |
+| `sh` is not a mainland site | 40 | – |
 | Drop the 4 UUIDs with no device name / SM count | 88 | 307 |
 | 16 simultaneously running Nsight captures as one occasion | – | 311 |
 | 10-21 validation runs as one occasion | – | 293 |

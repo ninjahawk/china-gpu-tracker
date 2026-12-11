@@ -36,13 +36,13 @@ def main():
     q1, q2, M, S = cap["freq"]["1"], cap["freq"]["2"], cap["occasions"], cap["distinct"]
     expect = [
         (f"At least {fl['observed_uuids']} physically distinct", "observed UUIDs"),
-        (f"at least {fl['servers_floor']} servers ({fl['installed_floor']} B300s)", "installed floor"),
+        (f"at least {fl['servers_floor']} servers\n> ({fl['installed_floor']} B300s)", "installed floor"),
         (f"about {r0(cap['chao2']['point'])} B300s (95% interval {r0(cap['chao2']['lo95'])}–{r0(cap['chao2']['hi95'])})", "headline pool"),
         (f"give {r0(ce['point_min'])} to {r0(ce['point_max'])}.", "headline range"),
         (f"the pool is nearer {round(cap['gamma_cv1.0']['point'], -1):.0f}.", "headline upside"),
-        (f"**{s['wlcb']} of them sit in\n> clusters Alibaba's own site codes place in Ulanqab**, Inner Mongolia, and {s['sh']} more", "headline sites"),
-        (f"(66 with\n> B300-level hardware data in the records, 19 with the B300's own PCI ID)" if au_h.get("With 148 SMs / CC 10.3 or the B300 PCI id") == 66 and au_h.get("With the B300 extended PCI id itself") == 19 else "@@", "headline ladder"),
-        (f"{m['concurrency']['running_at_peak']} were held by jobs at the same moment", "headline concurrency"),
+        (f"**{s['wlcb']} of them sit in clusters Alibaba's own site codes place in Ulanqab**, Inner Mongolia, and {s['sh']}\n> more", "headline sites"),
+        (f"66 with\n> B300-level hardware data in the records, 20 more by the L20D name, 4 by benchmark context only." if (au_h.get("With 148 SMs / CC 10.3 or the B300 PCI id"), au_h.get("With a device name, SM count or PCI id"), fl["observed_uuids"]) == (66, 86, 90) else "@@", "headline ladder"),
+        (f"{m['concurrency']['running_at_peak']} were held by concurrently running\n> profiling sessions", "headline concurrency"),
         (f"all {fl['linking_boards']} boards seen both with\nand without a host name are in Ulanqab clusters" if fl["linking_board_sites"] == {"wlcb": fl["linking_boards"]} else "@@", "linking"),
         (f"moves Chao2 to between\n{r0(min(x['point'] for x in v.values()))} and {r0(max(x['point'] for x in v.values()))}.", "variant range"),
         (f"{nmatch} of {len(rep)} checks match", "reproduction score"),
