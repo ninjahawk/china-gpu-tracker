@@ -328,10 +328,38 @@ def main():
                         "uniform_hi95": up["hi95"], "chao2": cpc[0]}
         row(label, Sp, up["mle"], f"exact uniform 95%: {up['lo95']}-{up['hi95']}; Chao2 {cpc[0]:.0f}; {len(sub)} occasions")
     both_sum = sum(v["uniform_mle"] for v in pipes.values())
-    row("The two pipelines as disjoint pools (sum of the two rows above)", None, both_sum,
-        "upper-side reading of the cross-pipeline overlap deficit; 3 boards are in both, so not fully disjoint")
     out["capture"]["pipelines"] = pipes
     out["capture"]["pipelines_sum"] = both_sum
+
+    # joint diagnostics (composite-null bootstrap; N refitted on every simulated data set)
+    glab = ["host-record" if b in host_occ else "10-21 runs" if b.startswith("1021:") else "host-less" for b in names]
+    ids = {u: i for i, u in enumerate(sorted(set().union(*occ.values())))}
+    sets_i = [{ids[u] for u in occ[b]} for b in names]
+    joint = {"uniform": popmodel.joint_bootstrap(ks, glab, sets_i, rng, reps=4000)}
+    for h in het:
+        if h["cv"] > 0:
+            cvh, Nh = h["cv"], h["N"]
+            samp = (lambda r, cvh=cvh, Nh=Nh: popmodel.weighted_draws(r.gamma(1 / cvh ** 2, cvh ** 2, Nh), ks, r))
+            joint[f"gamma_cv{cvh:g}"] = popmodel.joint_bootstrap(ks, glab, sets_i, rng, reps=2000, sampler=samp)
+    ia = [i for i, g in enumerate(glab) if g != "host-less"]
+    ib = [i for i, g in enumerate(glab) if g == "host-less"]
+    SA = len(set().union(*[sets_i[i] for i in ia]))
+    SB = len(set().union(*[sets_i[i] for i in ib]))
+    SAB = len(set().union(*[sets_i[i] for i in ia]) & set().union(*[sets_i[i] for i in ib]))
+    pf = popmodel.overlapping_pools([ks[i] for i in ia], SA, [ks[i] for i in ib], SB, SAB)
+    pb = popmodel.pools_bootstrap(ks, glab, "host-less", pf, rng, reps=2000)
+    sz = pb["sizes"]
+    joint["three_pools"] = popmodel.joint_bootstrap(
+        ks, glab, sets_i, rng, reps=2000,
+        sampler=popmodel.pools_sampler(ks, glab, sz["A_only"], sz["B_only"], sz["shared"], "host-less"))
+    out["capture"]["joint_diagnostics"] = joint
+    out["capture"]["three_pools"] = {**pf, "S_A": SA, "S_B": SB, "S_AB": SAB, "bootstrap": pb}
+    tp = out["capture"]["three_pools"]
+    row("Two partly shared pools (pipeline A only / B only / both)", None, tp["N_union"],
+        (f"bootstrap 95%: {tp['bootstrap']['lo95']:.0f}-{tp['bootstrap']['hi95']:.0f}; " if tp["bootstrap"]["hi95"] else
+         f"bootstrap 95%: {tp['bootstrap']['lo95']:.0f} to no upper limit ({tp['bootstrap']['share_unbounded']:.0%} of simulations unbounded); ")
+        + f"A {tp['N_A']:.0f}, B {tp['N_B']:.0f}, shared {tp['N_shared']:.0f}; "
+        f"the only tested model the overlap pattern does not reject")
     for key in ("burst", "v1021", "both"):
         v = var_out[key]
         row(v["label"], None, v["point"],

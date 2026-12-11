@@ -42,11 +42,12 @@ def fig_estimates(m):
     u = c["uniform_exact"]
     het = {h["cv"]: h["N"] for h in c["heterogeneity"]}
     rows = [
-        ("Exact uniform pool (reference)", u["mle"], u["lo95"], u["hi95"], BLUE),
+        ("Uniform pool (reference)", u["mle"], u["lo95"], u["hi95"], BLUE),
         ("Chao2, runs as occasions", c["chao2"]["point"], c["chao2"]["lo95"], c["chao2"]["hi95"], BLUE),
         ("Chao2, batches as single draws", c["dependence_variants"]["both"]["point"],
          c["dependence_variants"]["both"]["lo95"], c["dependence_variants"]["both"]["hi95"], "#6aabf1"),
-        ("Two pipelines as separate pools", c["pipelines_sum"], None, None, GRAY),
+        ("Two partly shared pools (fits best)", c["three_pools"]["N_union"], c["three_pools"]["bootstrap"]["lo95"],
+         c["three_pools"]["bootstrap"]["hi95"], "#1b64be"),
         ("Uneven use across boards, CV 1", het[1.0], None, None, GRAY),
         ("Uneven use across boards, CV 2", het[2.0], None, None, GRAY),
     ]
@@ -57,7 +58,12 @@ def fig_estimates(m):
     ax.axvline(floor, color=BLUE, lw=1.5, ls=(0, (4, 3)), zorder=1)
     ax.text(floor + 10, 0.5, f"{floor} boards seen\nby UUID (floor)", ha="left", va="center", fontsize=9.5, color=INK)
     for yi, (lab, pt, lo, hi, col) in zip(y, rows):
-        if lo is not None:
+        if lo is not None and hi is None:  # interval open to the right
+            ax.plot([lo, 1440], [yi, yi], color=col, lw=2, solid_capstyle="round", zorder=2)
+            ax.annotate("", xy=(1448, yi), xytext=(1400, yi), arrowprops=dict(arrowstyle="->", color=col, lw=2))
+            ax.plot(pt, yi, "o", ms=9, color=col, mec=SURFACE, mew=2, zorder=3)
+            ax.text(pt, yi + 0.3, f"{pt:.0f}  ({lo:.0f} to no upper limit)", ha="center", va="bottom", fontsize=9.5, color=INK)
+        elif lo is not None:
             ax.plot([lo, hi], [yi, yi], color=col, lw=2, solid_capstyle="round", zorder=2)
             ax.plot(pt, yi, "o", ms=9, color=col, mec=SURFACE, mew=2, zorder=3)
             ax.text(hi + 18, yi, f"{pt:.0f}  ({lo:.0f}–{hi:.0f})", va="center", fontsize=9.5, color=INK)

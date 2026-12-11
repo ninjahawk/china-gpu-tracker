@@ -263,3 +263,135 @@ def mixture_demo(ks, N_core, extra, p_ratio, rng, reps=500):
     c = np.array([chao2(s[0], s[1], s[2], len(ks))[0] for s in sims])
     return {"N_core": N_core, "extra": extra, "relative_rate": p_ratio, "true_N": N_core + extra,
             "mean_S": float(S.mean()), "median_chao2": float(np.median(c))}
+
+
+# ---------------------------------------------------------------- joint diagnostics
+def moment_N(ks, S, n_max=200000):
+    """N with E[S | N] = S under the uniform model (bisection)."""
+    lo, hi = float(max(S, max(ks))), float(n_max)
+    if expected_distinct(lo, ks) >= S:
+        return lo
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        if expected_distinct(mid, ks) < S:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def overlap_counts(sets, glabels, cats):
+    """Observed pairwise overlaps summed per (unordered) group-pair category."""
+    out = dict.fromkeys(cats, 0)
+    n = len(sets)
+    for i in range(n):
+        for j in range(i + 1, n):
+            r = len(sets[i] & sets[j])
+            if r:
+                out[cat_of(glabels[i], glabels[j])] += r
+    return out
+
+
+def cat_of(a, b):
+    return "within " + a if a == b else "across " + " / ".join(sorted((a, b)))
+
+
+def expected_overlaps(ks, glabels, cats, N):
+    out = dict.fromkeys(cats, 0.0)
+    n = len(ks)
+    for i in range(n):
+        for j in range(i + 1, n):
+            out[cat_of(glabels[i], glabels[j])] += ks[i] * ks[j] / N
+    return out
+
+
+def joint_bootstrap(ks, glabels, obs_sets, rng, reps=4000, sampler=None, fit=True):
+    """Composite-null parametric bootstrap. Each simulated data set is refitted (moment N under
+    the uniform model), and two discrepancies are recomputed against the refitted expectation:
+      T_overlap  = sum_g (R_g - E_g)^2 / E_g over every group-pair category
+      T_spectrum = Pearson distance of (Q1, Q2, Q3+) from the uniform spectrum at the refitted N.
+    sampler(rng) -> list of index arrays (default: uniform at the observed fit)."""
+    groups = sorted(set(glabels))
+    cats = sorted({cat_of(a, b) for a in groups for b in groups})
+
+    def stats(sets):
+        S = len(set().union(*sets))
+        Nf = moment_N(ks, S)
+        E = expected_overlaps(ks, glabels, cats, Nf)
+        R = overlap_counts(sets, glabels, cats)
+        t_ov = sum((R[c] - E[c]) ** 2 / E[c] for c in cats if E[c] > 0)
+        sp = spectrum(Nf, ks)
+        e = np.array([sp[1], sp[2], sp[3:].sum()])
+        cnt = np.bincount(np.unique(np.concatenate([np.fromiter(s, int) for s in sets]), return_counts=True)[1], minlength=4)
+        q = np.array([cnt[1], cnt[2], cnt[3:].sum()], float)
+        t_sp = float((((q - e) ** 2) / np.maximum(e, 1e-9)).sum())
+        return t_ov, t_sp, R, q
+
+    obs = stats([set(s) for s in obs_sets])
+    N0 = moment_N(ks, len(set().union(*obs_sets)))
+    if sampler is None:
+        sampler = lambda r: uniform_draws(int(round(N0)), ks, r)
+    sims = []
+    for _ in range(reps):
+        sets = [set(d.tolist()) for d in sampler(rng)]
+        sims.append(stats(sets))
+    t_ov = np.array([s[0] for s in sims])
+    t_sp = np.array([s[1] for s in sims])
+    R_mean = {c: float(np.mean([s[2][c] for s in sims])) for c in cats}
+    q_mean = np.mean([s[3] for s in sims], axis=0).tolist()
+    return {"T_overlap_obs": obs[0], "p_overlap": float((t_ov >= obs[0]).mean()),
+            "T_spectrum_obs": obs[1], "p_spectrum": float((t_sp >= obs[1]).mean()),
+            "observed_overlaps": obs[2], "sim_mean_overlaps": R_mean,
+            "observed_q": obs[3].tolist(), "sim_mean_q": q_mean,
+            "total_observed_overlap": int(sum(obs[2].values()))}
+
+
+def overlapping_pools(ks_A, S_A, ks_B, S_B, S_AB):
+    """Three latent pools (only A, only B, shared). Uniform draws within each pipeline's pool.
+    N_A, N_B by the exact moment equation; N_shared = S_AB / (p_A p_B)."""
+    NA, NB = moment_N(ks_A, S_A), moment_N(ks_B, S_B)
+    pA = 1 - np.prod([1 - k / NA for k in ks_A])
+    pB = 1 - np.prod([1 - k / NB for k in ks_B])
+    Ns = S_AB / (pA * pB)
+    return {"N_A": NA, "N_B": NB, "p_A": float(pA), "p_B": float(pB), "N_shared": float(Ns),
+            "N_union": float(NA + NB - min(Ns, NA, NB))}
+
+
+def pools_sampler(ks, glabels, n_a_only, n_b_only, n_shared, b_label):
+    """Uniform draws within each pipeline's pool; pipeline A (every label but b_label) sees
+    A-only + shared boards, pipeline B sees B-only + shared boards."""
+    poolA = np.arange(0, n_a_only + n_shared)
+    poolB = np.arange(n_a_only, n_a_only + n_shared + n_b_only)
+
+    def sample(r):
+        return [r.choice(poolB if g == b_label else poolA, k, replace=False) for k, g in zip(ks, glabels)]
+    return sample
+
+
+def pools_bootstrap(ks, glabels, b_label, fit, rng, reps=2000):
+    """Percentile interval for N_union by refitting the three-pool model on data simulated
+    from the fitted model."""
+    n_sh = int(round(min(fit["N_shared"], fit["N_A"], fit["N_B"])))
+    n_a = max(int(round(fit["N_A"])) - n_sh, 0)
+    n_b = max(int(round(fit["N_B"])) - n_sh, 0)
+    samp = pools_sampler(ks, glabels, n_a, n_b, n_sh, b_label)
+    ia = [i for i, g in enumerate(glabels) if g != b_label]
+    ib = [i for i, g in enumerate(glabels) if g == b_label]
+    ksA, ksB = [ks[i] for i in ia], [ks[i] for i in ib]
+    est = []
+    for _ in range(reps):
+        d = samp(rng)
+        A = set().union(*[set(d[i].tolist()) for i in ia])
+        B = set().union(*[set(d[i].tolist()) for i in ib])
+        if not (A & B):
+            est.append(np.inf)  # zero observed overlap: shared pool estimated at 0 -> union = N_A + N_B
+            est[-1] = moment_N(ksA, len(A)) + moment_N(ksB, len(B))
+            continue
+        est.append(overlapping_pools(ksA, len(A), ksB, len(B), len(A & B))["N_union"])
+    est = np.array(est)
+    unbounded = est >= 0.99 * 200000  # a pipeline with no repeats has no finite moment N
+    hi = float(np.percentile(est, 97.5))
+    return {"sizes": {"A_only": n_a, "B_only": n_b, "shared": n_sh},
+            "median": float(np.median(est)), "lo95": float(np.percentile(est, 2.5)),
+            "hi95": None if hi >= 0.99 * 200000 else hi,
+            "share_unbounded": float(unbounded.mean())}

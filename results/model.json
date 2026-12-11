@@ -4438,7 +4438,229 @@
     "chao2": 219.83999999999997
    }
   },
-  "pipelines_sum": 426
+  "pipelines_sum": 426,
+  "joint_diagnostics": {
+   "uniform": {
+    "T_overlap_obs": 37.20008312138854,
+    "p_overlap": 0.0015,
+    "T_spectrum_obs": 3.996370987320357,
+    "p_spectrum": 0.04075,
+    "observed_overlaps": {
+     "across 10-21 runs / host-less": 0,
+     "across 10-21 runs / host-record": 4,
+     "across host-less / host-record": 3,
+     "within 10-21 runs": 1,
+     "within host-less": 3,
+     "within host-record": 15
+    },
+    "sim_mean_overlaps": {
+     "across 10-21 runs / host-less": 1.086,
+     "across 10-21 runs / host-record": 1.42125,
+     "across host-less / host-record": 10.8915,
+     "within 10-21 runs": 0.0515,
+     "within host-less": 3.81975,
+     "within host-record": 6.798
+    },
+    "observed_q": [
+     74.0,
+     11.0,
+     5.0
+    ],
+    "sim_mean_q": [
+     71.777,
+     15.7255,
+     2.49875
+    ],
+    "total_observed_overlap": 26
+   },
+   "gamma_cv0.5": {
+    "T_overlap_obs": 37.20008312138854,
+    "p_overlap": 0.002,
+    "T_spectrum_obs": 3.996370987320357,
+    "p_spectrum": 0.0485,
+    "observed_overlaps": {
+     "across 10-21 runs / host-less": 0,
+     "across 10-21 runs / host-record": 4,
+     "across host-less / host-record": 3,
+     "within 10-21 runs": 1,
+     "within host-less": 3,
+     "within host-record": 15
+    },
+    "sim_mean_overlaps": {
+     "across 10-21 runs / host-less": 1.1035,
+     "across 10-21 runs / host-record": 1.4245,
+     "across host-less / host-record": 10.877,
+     "within 10-21 runs": 0.059,
+     "within host-less": 3.98,
+     "within host-record": 6.731
+    },
+    "observed_q": [
+     74.0,
+     11.0,
+     5.0
+    ],
+    "sim_mean_q": [
+     72.913,
+     14.788,
+     2.7005
+    ],
+    "total_observed_overlap": 26
+   },
+   "gamma_cv1": {
+    "T_overlap_obs": 37.20008312138854,
+    "p_overlap": 0.0025,
+    "T_spectrum_obs": 3.996370987320357,
+    "p_spectrum": 0.0935,
+    "observed_overlaps": {
+     "across 10-21 runs / host-less": 0,
+     "across 10-21 runs / host-record": 4,
+     "across host-less / host-record": 3,
+     "within 10-21 runs": 1,
+     "within host-less": 3,
+     "within host-record": 15
+    },
+    "sim_mean_overlaps": {
+     "across 10-21 runs / host-less": 1.091,
+     "across 10-21 runs / host-record": 1.4555,
+     "across host-less / host-record": 10.8475,
+     "within 10-21 runs": 0.0545,
+     "within host-less": 3.882,
+     "within host-record": 6.8875
+    },
+    "observed_q": [
+     74.0,
+     11.0,
+     5.0
+    ],
+    "sim_mean_q": [
+     74.637,
+     13.5025,
+     2.916
+    ],
+    "total_observed_overlap": 26
+   },
+   "gamma_cv1.5": {
+    "T_overlap_obs": 37.20008312138854,
+    "p_overlap": 0.0075,
+    "T_spectrum_obs": 3.996370987320357,
+    "p_spectrum": 0.1385,
+    "observed_overlaps": {
+     "across 10-21 runs / host-less": 0,
+     "across 10-21 runs / host-record": 4,
+     "across host-less / host-record": 3,
+     "within 10-21 runs": 1,
+     "within host-less": 3,
+     "within host-record": 15
+    },
+    "sim_mean_overlaps": {
+     "across 10-21 runs / host-less": 1.166,
+     "across 10-21 runs / host-record": 1.5235,
+     "across host-less / host-record": 11.593,
+     "within 10-21 runs": 0.055,
+     "within host-less": 4.1,
+     "within host-record": 7.3235
+    },
+    "observed_q": [
+     74.0,
+     11.0,
+     5.0
+    ],
+    "sim_mean_q": [
+     74.027,
+     13.183,
+     3.247
+    ],
+    "total_observed_overlap": 26
+   },
+   "gamma_cv2": {
+    "T_overlap_obs": 37.20008312138854,
+    "p_overlap": 0.005,
+    "T_spectrum_obs": 3.996370987320357,
+    "p_spectrum": 0.143,
+    "observed_overlaps": {
+     "across 10-21 runs / host-less": 0,
+     "across 10-21 runs / host-record": 4,
+     "across host-less / host-record": 3,
+     "within 10-21 runs": 1,
+     "within host-less": 3,
+     "within host-record": 15
+    },
+    "sim_mean_overlaps": {
+     "across 10-21 runs / host-less": 1.1895,
+     "across 10-21 runs / host-record": 1.5725,
+     "across host-less / host-record": 12.0715,
+     "within 10-21 runs": 0.0605,
+     "within host-less": 4.3915,
+     "within host-record": 7.72
+    },
+    "observed_q": [
+     74.0,
+     11.0,
+     5.0
+    ],
+    "sim_mean_q": [
+     73.1965,
+     13.105,
+     3.5245
+    ],
+    "total_observed_overlap": 26
+   },
+   "three_pools": {
+    "T_overlap_obs": 37.20008312138854,
+    "p_overlap": 0.103,
+    "T_spectrum_obs": 3.996370987320357,
+    "p_spectrum": 0.0665,
+    "observed_overlaps": {
+     "across 10-21 runs / host-less": 0,
+     "across 10-21 runs / host-record": 4,
+     "across host-less / host-record": 3,
+     "within 10-21 runs": 1,
+     "within host-less": 3,
+     "within host-record": 15
+    },
+    "sim_mean_overlaps": {
+     "across 10-21 runs / host-less": 0.3495,
+     "across 10-21 runs / host-record": 3.079,
+     "across host-less / host-record": 3.7485,
+     "within 10-21 runs": 0.1315,
+     "within host-less": 3.13,
+     "within host-record": 14.482
+    },
+    "observed_q": [
+     74.0,
+     11.0,
+     5.0
+    ],
+    "sim_mean_q": [
+     72.5105,
+     14.5815,
+     2.949
+    ],
+    "total_observed_overlap": 26
+   }
+  },
+  "three_pools": {
+   "N_A": 117.59754866365489,
+   "N_B": 309.41875750388704,
+   "p_A": 0.43368250936817554,
+   "p_B": 0.1357383771391829,
+   "N_shared": 50.962027161079824,
+   "N_union": 376.0542790064621,
+   "S_A": 51,
+   "S_B": 42,
+   "S_AB": 3,
+   "bootstrap": {
+    "sizes": {
+     "A_only": 67,
+     "B_only": 258,
+     "shared": 51
+    },
+    "median": 390.48611417953396,
+    "lo95": 223.47772594870207,
+    "hi95": null,
+    "share_unbounded": 0.0405
+   }
+  }
  },
  "concurrency": {
   "timed_captures": 20,
@@ -4510,10 +4732,10 @@
    "note": "exact uniform 95%: 116-1486; Chao2 220; 25 occasions"
   },
   {
-   "assumption": "The two pipelines as disjoint pools (sum of the two rows above)",
+   "assumption": "Two partly shared pools (pipeline A only / B only / both)",
    "floor": null,
-   "central": 426,
-   "note": "upper-side reading of the cross-pipeline overlap deficit; 3 boards are in both, so not fully disjoint"
+   "central": 376.0542790064621,
+   "note": "bootstrap 95%: 223 to no upper limit (4% of simulations unbounded); A 118, B 309, shared 51; the only tested model the overlap pattern does not reject"
   },
   {
    "assumption": "16 simultaneous Nsight arms as one occasion",

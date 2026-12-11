@@ -27,14 +27,16 @@
 > more in a cluster named `sh`, most likely Shanghai. 16 were held by concurrently running
 > profiling sessions.
 >
-> How often the same board comes back across benchmark runs says the pool those runs draw from
-> holds **roughly 250–310 B300s**: 249 (95% interval 176–387) for a closed pool drawn uniformly,
-> 310 by the Chao2 estimator. Simulations with a known pool show that almost every realistic way
-> the scheduler departs from uniform draws makes these numbers too low, not too high, and the
-> records set no upper limit on the pool.
+> How often the same board comes back across benchmark runs gives **reference estimates of
+> roughly 250–310 B300s** for the pool those runs draw from: 249 (model-conditional 95% interval
+> 176–387) for a closed pool drawn uniformly, 310 by the Chao2 estimator. The records reject
+> uniform allocation, though: the two benchmark pipelines share far fewer boards than uniform draws
+> predict. The only simple model tested that fits that pattern, two partly shared pools, gives
+> **about 380** (bootstrap 95% interval from 223, with no upper limit). The real allocation
+> mechanism is unknown, and the records set no finite upper bound on the pool.
 
 The 90 is a floor on what one company's one benchmarking platform touched in October 2026; the
-250–310 describes the pool that platform drew from. Neither is an estimate of China's national
+pool estimates describe what that platform drew from. Neither is an estimate of China's national
 stock. Read *What this cannot see* before quoting them.
 
 ---
@@ -156,12 +158,10 @@ UUID are one board; two UUIDs are two boards. No UUID maps to more than one PCI 
 one host, so there is no sign of reused or synthetic IDs.
 
 **Installed hardware (conditional).** HGX B300 servers are built as fully populated 8-GPU systems,
-and Alibaba's own handoff note says "每台8×B300" (8 × B300 per machine). If every server holding one
-of the 90 boards is such a fully populated eight-GPU server, the 90 need at least ⌈90/8⌉ = 12
-servers, i.e. 96 installed B300s. This is a conditional figure, not an observation: the records
-cannot show server by server that all eight slots are filled, and the 90 were seen between 21 and
-29 October, so they are a cumulative inventory rather than boards present at one instant. It is
-kept out of the headline.
+and Alibaba's own handoff note says "每台8×B300" (8 × B300 per machine). If the 90 boards belong to a
+stable, coexisting inventory of fully populated eight-GPU servers, with no boards swapped in or out
+between 21 and 29 October, they need at least ⌈90/8⌉ = 12 servers, i.e. 96 installed B300s. The
+records cannot show either condition server by server, so this figure stays out of the headline.
 
 **Pool estimate.** Each benchmark run asks the platform for GPUs and records the UUIDs it got, so
 the 49 runs are capture occasions and the boards they report are an incidence matrix (111
@@ -177,19 +177,28 @@ It is not the size of a cluster, a site or a company's fleet.
   N̂ = S + ((m−1)/m) · Q₁(Q₁−1) / (2(Q₂+1)) = 90 + (48/49) · 74·73 / 24 ≈ 310 (nominal 95% interval
   200–534), uses only the boards seen once and twice and needs no uniformity assumption.
 
-**Does the model hold?** Four checks, all in `results/model.json`:
+**Does the model hold?** Five checks, all in `results/model.json`. The bootstraps refit N on
+every simulated data set:
 
-1. *Fit.* At N = 249 the uniform model expects 71.7 / 15.8 / 2.5 boards seen once / twice / three
-   or more times; the data show 74 / 11 / 5. A parametric bootstrap gives p = 0.14: not rejected,
-   but the surplus of boards seen three times leans toward some boards being drawn more often.
-2. *Structure.* Pairs of runs share boards as often as uniform draws predict within the host-less
-   benchmarks (3 shared vs 3.9 expected). Within the host-record benchmarks they share more (15 vs
-   6.8), and across the two kinds of benchmark less (3 vs 10.8): the two pipelines draw partly from
-   different sub-pools. Fitted separately they give 117 and 309; read as fully separate pools,
-   426.
-3. *Batches.* Treating the 16 simultaneous profiling arms, or the five 10-21 validation runs, as
+1. *Frequency spectrum.* At N = 249 the uniform model expects 71.7 / 15.8 / 2.5 boards seen once /
+   twice / three or more times; the data show 74 / 11 / 5. With N refitted each time, a parametric
+   bootstrap puts the observed distance at p = 0.04: the surplus of boards seen three times is
+   borderline for uniform draws.
+2. *Who shares boards with whom.* Pairs of runs share 26 board sightings in all. Within the
+   host-less benchmarks they share as many as uniform draws predict (3 vs 3.8). Within the
+   host-record benchmarks they share more (15 vs 6.8); across the two kinds of benchmark, less
+   (3 vs 10.9). Over all six pairings of the three run groups the uniform model is rejected
+   (p = 0.002).
+3. *Which models survive.* Uneven use across boards fits the frequency spectrum better as it grows
+   (p = 0.09 at CV 1, 0.14 at CV 2) but cannot produce the pipeline pattern (p < 0.01 for every
+   CV tried). A model of two partly shared pools, one per pipeline plus a shared part, sized from
+   the data (118 boards reachable by the host-record runs, 309 by the host-less runs, about 51 by
+   both), passes both checks (p = 0.10 for the pattern, 0.07 for the spectrum). Its union is 376,
+   with a bootstrap 95% interval from 223 and no upper limit: in 4% of simulations one
+   pipeline shows no repeats at all.
+4. *Batches.* Treating the 16 simultaneous profiling arms, or the five 10-21 validation runs, as
    single draws without replacement moves Chao2 to 293–311.
-4. *Recovery with a known answer.* Simulating the exact run design from pools of known size under
+5. *Recovery with a known answer.* Simulating the exact run design from pools of known size under
    five allocation mechanisms shows which way each estimator errs:
 
 | Allocation mechanism (simulated, true N known) | True N | Chao2: median error | Chao2: 95% coverage | Uniform MLE: median error | Uniform: 95% coverage |
@@ -205,14 +214,14 @@ It is not the size of a cluster, a site or a company's fleet.
 | two pipelines on 70%-disjoint sub-pools | 250 | -11% | 92% | -10% | 95% |
 | two pipelines on 70%-disjoint sub-pools | 800 | -16% | 88% | -10% | 93% |
 
-   Uneven use, sticky reuse and separate sub-pools all make both estimators read low; only a
-   scheduler that deliberately rotates through boards it has not used recently makes them read high,
-   by about a quarter for Chao2 and half for the uniform model. That is why the headline gives the
-   two estimates as a range and treats 176 as the low end.
+   In these simulations, unequal accessibility, persistent assignment and partly separate pools
+   made both estimators read low; a scheduler that avoids recently used boards made them read high,
+   by about a quarter for Chao2 and half for the uniform model. Which mechanism the real scheduler
+   uses is not known.
 
 **No upper limit.** If some boards are drawn far more often than others (gamma-distributed draw
-rates), the same data are matched by 310 boards at CV 0.5, 495 at CV 1, 756 at CV 1.5 and 1,108 at
-CV 2, and the data barely prefer one over another. A pool of 250 easily drawn boards plus 10,000
+rates), the same number of distinct boards is matched by 310 boards at CV 0.5, 495 at CV 1, 756 at
+CV 1.5 and 1,108 at CV 2, and the frequency spectrum, if anything, fits the larger pools better. A pool of 250 easily drawn boards plus 10,000
 that are drawn a thousand times less often (10,250 in total) produces almost the same records:
 91 distinct boards on average and a median Chao2 of 257. Boards that the benchmark service never
 schedules are invisible to any estimator built on its records.
@@ -254,7 +263,7 @@ Every number above rests on a stated assumption. Changing one at a time:
 | Drop the 4 UUIDs known only from benchmark context | 86 | 239 | exact uniform 95%: 167-375; Chao2 307 |
 | Host-record benchmarks + 10-21 runs only | 51 | 117 | exact uniform 95%: 80-198; Chao2 182; 24 occasions |
 | Host-less benchmarks only | 42 | 309 | exact uniform 95%: 116-1486; Chao2 220; 25 occasions |
-| The two pipelines as disjoint pools (sum of the two rows above) | – | 426 | upper-side reading of the cross-pipeline overlap deficit; 3 boards are in both, so not fully disjoint |
+| Two partly shared pools (pipeline A only / B only / both) | – | 376 | bootstrap 95%: 223 to no upper limit (4% of simulations unbounded); A 118, B 309, shared 51; the only tested model the overlap pattern does not reject |
 | 16 simultaneous Nsight arms as one occasion | – | 311 | Chao2 95%: 200-534; 50 occasions, 111 run-board pairs, Q1=74, Q2=11, Q3=5 |
 | 10-21 validation runs as one occasion | – | 293 | Chao2 95%: 192-494; 45 occasions, 110 run-board pairs, Q1=74, Q2=12, Q3=4 |
 | Both of the above | – | 293 | Chao2 95%: 192-494; 46 occasions, 110 run-board pairs, Q1=74, Q2=12, Q3=4 |
