@@ -25,16 +25,17 @@
 > B300-level hardware data in the records, 20 more by the L20D name, 4 by benchmark context only.
 > **40 of them sit in clusters Alibaba's own site codes place in Ulanqab**, Inner Mongolia, and 8
 > more in a cluster named `sh`, most likely Shanghai. 16 were held by concurrently running
-> profiling sessions. If every server is a full 8-GPU board, the 90 imply at least 12 servers
-> (96 B300s).
+> profiling sessions.
 >
 > How often the same board comes back across benchmark runs says the pool those runs draw from
-> holds **about 310 B300s (95% interval 200–534)**. Other ways of handling dependence between runs
-> give 249 to 311. The main risk points upward: if some boards are used far more often than others,
-> the pool is nearer 460.
+> holds **roughly 250–310 B300s**: 249 (95% interval 176–387) for a closed pool drawn uniformly,
+> 310 by the Chao2 estimator. Simulations with a known pool show that almost every realistic way
+> the scheduler departs from uniform draws makes these numbers too low, not too high, and the
+> records set no upper limit on the pool.
 
-These are floors on what one company's one benchmarking platform touched in October 2026, not an
-estimate of China's national stock. Read *What this cannot see* before quoting them.
+The 90 is a floor on what one company's one benchmarking platform touched in October 2026; the
+250–310 describes the pool that platform drew from. Neither is an estimate of China's national
+stock. Read *What this cannot see* before quoting them.
 
 ---
 
@@ -55,7 +56,7 @@ does that, end to end:
 1. **Reproduce** every factual claim in the post from the primary sources, fetched fresh, with our
    own parser (18 of 19 checks match; the one gap is explained below).
 2. **Count** distinct UUIDs, by GPU class and by site.
-3. **Bound** the installed hardware using server geometry (8 GPUs per server, 8 distinct PCI slots).
+3. **Translate** the count into installed hardware, conditionally, using server geometry (8 GPUs per server).
 4. **Estimate** the size of the pool the benchmarks draw from with capture-recapture statistics,
    and stress-test that estimate against every assumption it rests on.
 5. **Extend** the same UUID method to public GitHub issues under the other disguised names the
@@ -94,8 +95,8 @@ and without a host name are in Ulanqab clusters.
 
 | Class (disguised name) | Hard floor: distinct UUIDs | Where the UUIDs come from | Site attested | Documented in text (not UUID) |
 |---|---:|---|---|---|
-| **B300** (`L20D`) | **90** (≥ 96 installed) | Alibaba kernel-wiki snapshot | 40 Ulanqab, 8 `sh`, 42 not named | 16 (2 servers × 8, rtp-llm handoff) |
-| **H200** (`H20D`, `H20Z`, `L20X`) | **13** | 6 public issues / PRs in 3 repositories | no | – |
+| **B300** (`L20D`) | **90** | Alibaba kernel-wiki snapshot | 40 Ulanqab, 8 `sh`, 42 not named | 16 (2 servers × 8, rtp-llm handoff) |
+| **H200** (`H20D`, `H20Z`, `L20X`) | **13** | 6 public issues / PRs in 3 repositories; disguised name only, no hardware data in the posts | no | – |
 | **GB200** (`L20A`) | 0 | – | – | 32 (gc-moe benchmark doc) |
 | **B200** (`L20C`) | 0 | – | – | 8 (rtp-llm decode doc) |
 | **H100** (`L20Z`) | 0 | – | – | 8 (gc-moe benchmark doc) |
@@ -154,33 +155,67 @@ records carry these ordinary, persistent UUIDs (the Validation section tests thi
 UUID are one board; two UUIDs are two boards. No UUID maps to more than one PCI bus or more than
 one host, so there is no sign of reused or synthetic IDs.
 
-**Installed floor.** HGX B300 servers hold 8 GPUs (the rtp-llm handoff says "每台8×B300", 8 × B300
-per machine). 90 boards need at least ⌈90/8⌉ = 12 servers; the 8 boards on bus `0x68` need at least 8;
-the three clusters need at least 4 + 2 + 1 = 7. The binding constraint is 12 servers, so at least 96
-B300s are installed. This step is conditional: it assumes every server is a full 8-GPU B300 board,
-which is how HGX B300 systems ship and what Alibaba's notes and the eight observed PCI slots show,
-but which the records cannot prove server by server. The bus argument also assumes the eight boards
-on `0x68` were not swapped through one slot over time; the binding ⌈90/8⌉ step does not need it. Both
-steps also treat the 90 boards, seen between 21 and 29 October, as one inventory rather than boards
-present at a single instant.
+**Installed hardware (conditional).** HGX B300 servers are built as fully populated 8-GPU systems,
+and Alibaba's own handoff note says "每台8×B300" (8 × B300 per machine). If every server holding one
+of the 90 boards is such a fully populated eight-GPU server, the 90 need at least ⌈90/8⌉ = 12
+servers, i.e. 96 installed B300s. This is a conditional figure, not an observation: the records
+cannot show server by server that all eight slots are filled, and the 90 were seen between 21 and
+29 October, so they are a cumulative inventory rather than boards present at one instant. It is
+kept out of the headline.
 
-**Pool estimate.** Each benchmark run asks the platform for GPUs and records the UUIDs it got.
-Treating each of the 49 runs as a capture occasion, the number of boards seen in exactly one run
-(Q₁ = 74) and in exactly two (Q₂ = 11) gives the bias-corrected Chao2 estimate for incidence data
+**Pool estimate.** Each benchmark run asks the platform for GPUs and records the UUIDs it got, so
+the 49 runs are capture occasions and the boards they report are an incidence matrix (111
+run–board pairs, 90 distinct boards; 74 seen in one run, 11 in two, 5 in three). The estimand is
+narrow on purpose: the size of a closed pool from which these runs could have drawn their boards.
+It is not the size of a cluster, a site or a company's fleet.
 
-  N̂ = S + ((m−1)/m) · Q₁(Q₁−1) / (2(Q₂+1)) = 90 + (48/49) · 74·73 / 24 ≈ 310,
+- *Reference model.* A closed pool of N boards; each run draws its k boards (1–4) uniformly and
+  independently of other runs. The number of distinct boards then has an exact distribution (new
+  boards per run are hypergeometric given those already seen), which gives the maximum-likelihood
+  N = 249 and an exact 95% interval of 176–387.
+- *Chao2.* The bias-corrected incidence estimator,
+  N̂ = S + ((m−1)/m) · Q₁(Q₁−1) / (2(Q₂+1)) = 90 + (48/49) · 74·73 / 24 ≈ 310 (nominal 95% interval
+  200–534), uses only the boards seen once and twice and needs no uniformity assumption.
 
-with Chao's log-normal 95% interval 200–534. With independent runs, Chao2 errs low when some boards
-are drawn more often than others. The runs are not fully independent, though. On 29 October 16
-Nsight profiles ran on 16 boards at the same moment; jobs that run at once cannot share a board, which
-removes repeats and pushes the estimate up. Boards are also handed out again within minutes of
-release, which adds repeats and pushes it down. Merging the 16 simultaneous captures into one
-draw-without-replacement occasion, or the five 10-21 validation runs into one, moves Chao2 to between
-293 and 311. A direct simulation of the run design, in which every run draws its 1–4 boards
-uniformly from N, gives 249 (95% interval 172–386). Two further scenarios sit on the upper side and
-are reported separately: uneven use across boards (462 at CV 1.0) and a two-source Chapman estimate
-that treats the two benchmark pipelines as independent samples (526). The pipelines partly draw from
-different sub-pools, which inflates the second.
+**Does the model hold?** Four checks, all in `results/model.json`:
+
+1. *Fit.* At N = 249 the uniform model expects 71.7 / 15.8 / 2.5 boards seen once / twice / three
+   or more times; the data show 74 / 11 / 5. A parametric bootstrap gives p = 0.14: not rejected,
+   but the surplus of boards seen three times leans toward some boards being drawn more often.
+2. *Structure.* Pairs of runs share boards as often as uniform draws predict within the host-less
+   benchmarks (3 shared vs 3.9 expected). Within the host-record benchmarks they share more (15 vs
+   6.8), and across the two kinds of benchmark less (3 vs 10.8): the two pipelines draw partly from
+   different sub-pools. Fitted separately they give 117 and 309; read as fully separate pools,
+   426.
+3. *Batches.* Treating the 16 simultaneous profiling arms, or the five 10-21 validation runs, as
+   single draws without replacement moves Chao2 to 293–311.
+4. *Recovery with a known answer.* Simulating the exact run design from pools of known size under
+   five allocation mechanisms shows which way each estimator errs:
+
+| Allocation mechanism (simulated, true N known) | True N | Chao2: median error | Chao2: 95% coverage | Uniform MLE: median error | Uniform: 95% coverage |
+|---|---:|---:|---:|---:|---:|
+| uniform | 250 | -4% | 95% | +0% | 97% |
+| uniform | 800 | -16% | 92% | +3% | 96% |
+| uneven use (gamma CV 1) | 250 | -38% | 40% | -45% | 9% |
+| uneven use (gamma CV 1) | 800 | -48% | 38% | -47% | 41% |
+| sticky reuse (30% of draws repeat a recent board) | 250 | -51% | 15% | -59% | 0% |
+| sticky reuse (30% of draws repeat a recent board) | 800 | -79% | 0% | -83% | 0% |
+| anti-reuse (avoids last 20 boards used) | 250 | +24% | 86% | +46% | 74% |
+| anti-reuse (avoids last 20 boards used) | 800 | +16% | 90% | +47% | 91% |
+| two pipelines on 70%-disjoint sub-pools | 250 | -11% | 92% | -10% | 95% |
+| two pipelines on 70%-disjoint sub-pools | 800 | -16% | 88% | -10% | 93% |
+
+   Uneven use, sticky reuse and separate sub-pools all make both estimators read low; only a
+   scheduler that deliberately rotates through boards it has not used recently makes them read high,
+   by about a quarter for Chao2 and half for the uniform model. That is why the headline gives the
+   two estimates as a range and treats 176 as the low end.
+
+**No upper limit.** If some boards are drawn far more often than others (gamma-distributed draw
+rates), the same data are matched by 310 boards at CV 0.5, 495 at CV 1, 756 at CV 1.5 and 1,108 at
+CV 2, and the data barely prefer one over another. A pool of 250 easily drawn boards plus 10,000
+that are drawn a thousand times less often (10,250 in total) produces almost the same records:
+91 distinct boards on average and a median Chao2 of 257. Boards that the benchmark service never
+schedules are invisible to any estimator built on its records.
 
 ## Validation
 
@@ -209,26 +244,31 @@ different sub-pools, which inflates the second.
 
 Every number above rests on a stated assumption. Changing one at a time:
 
-| Assumption changed | Hard floor | Central (pool) |
-|---|---:|---:|
-| Baseline | 96 | 310 |
-| Servers not fully populated, or not 8-GPU | 90 | 310 |
-| Only site-attested boards count as "in China" | 48 | – |
-| `sh` is not a mainland site | 40 | – |
-| Drop the 4 UUIDs with no device name / SM count | 88 | 307 |
-| 16 simultaneously running Nsight captures as one occasion | – | 311 |
-| 10-21 validation runs as one occasion | – | 293 |
-| Both of the above | – | 293 |
-| Uniform pool, simulated run design | – | 249 |
-| Uneven use across boards, CV 0.5 | – | 299 |
-| Uneven use across boards, CV 1.0 (upper side) | – | 462 |
-| Two pipelines as independent samples, Chapman (upper side) | – | 526 |
+| Assumption changed | Boards observed | Pool estimate | Note |
+|---|---:|---:|---|
+| Reference: exact uniform closed pool, all 90 boards | 90 | 249 | 95%: 176-387; 49 runs, 111 run-board pairs |
+| Chao2 over the same runs | 90 | 310 | 95%: 200-534; Q1=74, Q2=11, Q3=5 |
+| Ulanqab-labelled clusters only | 40 | – | observed boards; no pool estimate by site |
+| 'sh' cluster only (location unverified) | 8 | – | observed boards |
+| No site in the records | 42 | – | not assigned to any site |
+| Drop the 4 UUIDs known only from benchmark context | 86 | 239 | exact uniform 95%: 167-375; Chao2 307 |
+| Host-record benchmarks + 10-21 runs only | 51 | 117 | exact uniform 95%: 80-198; Chao2 182; 24 occasions |
+| Host-less benchmarks only | 42 | 309 | exact uniform 95%: 116-1486; Chao2 220; 25 occasions |
+| The two pipelines as disjoint pools (sum of the two rows above) | – | 426 | upper-side reading of the cross-pipeline overlap deficit; 3 boards are in both, so not fully disjoint |
+| 16 simultaneous Nsight arms as one occasion | – | 311 | Chao2 95%: 200-534; 50 occasions, 111 run-board pairs, Q1=74, Q2=11, Q3=5 |
+| 10-21 validation runs as one occasion | – | 293 | Chao2 95%: 192-494; 45 occasions, 110 run-board pairs, Q1=74, Q2=12, Q3=4 |
+| Both of the above | – | 293 | Chao2 95%: 192-494; 46 occasions, 110 run-board pairs, Q1=74, Q2=12, Q3=4 |
+| Uneven use across boards, CV 0.5 | – | 310 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
+| Uneven use across boards, CV 1 | – | 495 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
+| Uneven use across boards, CV 1.5 | – | 756 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
+| Uneven use across boards, CV 2 | – | 1,108 | N whose simulated mean distinct count is 90; PPS sampling without replacement |
+| Mixture: 250 boards + 10,000 drawn 1,000x less often (true N = 10,250) | – | 257 | median Chao2 on simulated data; mean distinct 91 |
 
-Full table with notes: [`results/sensitivity.md`](results/sensitivity.md).
+Generated by `src/model.py` as [`results/sensitivity.md`](results/sensitivity.md).
 
 **What would make the floor wrong.** The 90 is wrong only if UUIDs are not unique per board
-(virtualization layers can synthesize them; we see no duplicate-bus or multi-host UUIDs that would
-indicate it), if the snapshot was fabricated or mixes data from elsewhere (it is a third-party copy;
+(virtualization layers can synthesize them; the Validation section finds no sign of it), if the
+snapshot was fabricated or mixes data from elsewhere (it is a third-party copy;
 its records are internally consistent and match the Alibaba-owned repositories), or if L20D is not a
 B300 (ruled out by the extended PCI ID and compute capability). The location claim is weaker:
 `wlcb` = Ulanqab rests on Alibaba's own site table and dashboards; `sh` = Shanghai is an inference
@@ -282,10 +322,11 @@ minutes at the unauthenticated rate limit). All randomness is seeded.
 ## Limitations
 
 A lower bound from leaks measures carelessness as much as hardware: the count rises with how much
-an operator publishes, not only with how much it owns. The pool estimate assumes the benchmark
-scheduler draws boards without regard to what earlier benchmarks used; a scheduler that pins jobs
-to a few servers would make 310 an underestimate, while one that deliberately rotates through boards
-would make it an overestimate. All site attributions come from host names chosen by the operator.
+an operator publishes, not only with how much it owns. The pool estimate describes the pool the
+benchmark runs could draw from, under a closed-pool model; the wiki only keeps runs that were
+imported into it, and if repeated or failed runs were dropped before import, the share of boards
+seen once is inflated and so is the estimate. The intervals are conditional on each model and do
+not include the uncertainty about which model is right. All site attributions come from host names chosen by the operator.
 The records show that the platform used these boards, not who owns them. The snapshot is a
 third-party copy: it is internally consistent and agrees with Alibaba's own repositories, but its
 authenticity cannot be proven from the outside. Nothing here says how the hardware reached China or

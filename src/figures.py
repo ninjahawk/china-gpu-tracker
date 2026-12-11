@@ -39,39 +39,48 @@ def title(ax, t, sub):
 
 def fig_estimates(m):
     c = m["capture"]
-    v = c["dependence_variants"]
+    u = c["uniform_exact"]
+    het = {h["cv"]: h["N"] for h in c["heterogeneity"]}
     rows = [
-        ("Chao2, each run independent (central)", c["chao2"], BLUE),
-        ("Chao2, 16 simultaneous captures as one", v["burst"], "#6aabf1"),
-        ("Chao2, 10-21 runs as one batch", v["v1021"], "#6aabf1"),
-        ("Uniform pool, simulated design", c["uniform"], "#6aabf1"),
-        ("Uneven use, CV 1.0 (upper side)", c["gamma_cv1.0"], GRAY),
-        ("Two pipelines, Chapman (upper side)", c["chapman"], GRAY),
+        ("Exact uniform pool (reference)", u["mle"], u["lo95"], u["hi95"], BLUE),
+        ("Chao2, runs as occasions", c["chao2"]["point"], c["chao2"]["lo95"], c["chao2"]["hi95"], BLUE),
+        ("Chao2, batches as single draws", c["dependence_variants"]["both"]["point"],
+         c["dependence_variants"]["both"]["lo95"], c["dependence_variants"]["both"]["hi95"], "#6aabf1"),
+        ("Two pipelines as separate pools", c["pipelines_sum"], None, None, GRAY),
+        ("Uneven use across boards, CV 1", het[1.0], None, None, GRAY),
+        ("Uneven use across boards, CV 2", het[2.0], None, None, GRAY),
     ]
-    fig, ax = plt.subplots(figsize=(9.4, 5.0))
+    fig, ax = plt.subplots(figsize=(9.4, 4.8))
     y = np.arange(len(rows))[::-1]
     floor = m["floors"]["observed_uuids"]
     ax.axvspan(0, floor, color="#eef4fc", zorder=0)
     ax.axvline(floor, color=BLUE, lw=1.5, ls=(0, (4, 3)), zorder=1)
-    ax.text(floor + 10, 0.5, f"{floor} distinct B300s seen\nby UUID (hard floor)",
-            ha="left", va="center", fontsize=9.5, color=INK)
-    for yi, (lab, e, col) in zip(y, rows):
-        line = "#9a9a9a" if col == GRAY else col
-        ax.plot([e["lo95"], e["hi95"]], [yi, yi], color=line, lw=2, solid_capstyle="round", zorder=2)
-        ax.plot(e["point"], yi, "o", ms=9 if col == BLUE else 7.5, color="#7a7a7a" if col == GRAY else col,
-                mec=SURFACE, mew=2, zorder=3)
-        ax.text(e["hi95"] + 18, yi, f"{e['point']:.0f}  ({e['lo95']:.0f}–{e['hi95']:.0f})",
-                va="center", fontsize=9.5, color=INK)
+    ax.text(floor + 10, 0.5, f"{floor} boards seen\nby UUID (floor)", ha="left", va="center", fontsize=9.5, color=INK)
+    for yi, (lab, pt, lo, hi, col) in zip(y, rows):
+        if lo is not None:
+            ax.plot([lo, hi], [yi, yi], color=col, lw=2, solid_capstyle="round", zorder=2)
+            ax.plot(pt, yi, "o", ms=9, color=col, mec=SURFACE, mew=2, zorder=3)
+            ax.text(hi + 18, yi, f"{pt:.0f}  ({lo:.0f}–{hi:.0f})", va="center", fontsize=9.5, color=INK)
+        else:
+            ax.plot(pt, yi, "o", ms=8, mfc=SURFACE, mec="#7a7a7a", mew=2, zorder=3)
+            if pt > 1000:
+                ax.text(pt - 22, yi, f"scenario  {pt:,.0f}", ha="right", va="center", fontsize=9.5, color=INK2)
+            else:
+                ax.text(pt + 22, yi, f"{pt:,.0f}  scenario", va="center", fontsize=9.5, color=INK2)
+    ax.annotate("", xy=(1440, y[-1] - 0.45), xytext=(1200, y[-1] - 0.45),
+                arrowprops=dict(arrowstyle="->", color=INK2, lw=1))
+    ax.text(1195, y[-1] - 0.45, "the data set no upper limit", ha="right", va="center", fontsize=9, color=INK2)
     ax.set_yticks(y, [r[0] for r in rows])
     ax.tick_params(axis="y", length=0)
     for t in ax.get_yticklabels():
         t.set_color(INK)
     ax.set_xlim(0, 1450)
-    ax.set_xlabel("B300 GPUs in the benchmark platform's pool  (point estimate and 95% interval)")
+    ax.set_ylim(y[-1] - 0.8, y[0] + 0.5)
+    ax.set_xlabel("B300s in the pool the runs draw from  (bars: 95% interval under that model)")
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
-    title(ax, "How many B300s does the platform draw from?",
-          f"Capture-recapture over {c['draws']} run–board pairs in {c['occasions']} public benchmark runs")
+    title(ax, "How big is the pool behind the 90?",
+          f"Capture-recapture over {c['draws']} run–board pairs in {c['occasions']} benchmark runs")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "pool_estimates.png"), dpi=170)
     plt.close(fig)

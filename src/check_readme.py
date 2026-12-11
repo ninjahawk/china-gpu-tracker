@@ -34,17 +34,22 @@ def main():
     ncu = sum(o["kind"] == "ncu_device" and o["file"].startswith("kernel_wiki/") for o in obs)
     u1030 = len({o["uuid"] for o in obs if o["uuid"] and "aka-cuda-operators-20261030" in o["file"]})
     q1, q2, M, S = cap["freq"]["1"], cap["freq"]["2"], cap["occasions"], cap["distinct"]
+    u = cap["uniform_exact"]
+    sp = cap["expected_spectrum_at_mle"]
+    ov = cap["overlap"]
+    het = {h["cv"]: h["N"] for h in cap["heterogeneity"]}
+    mix = cap["mixture_demo"]
+    pipes = cap["pipelines"]
+    vb = [x["point"] for x in v.values()]
     expect = [
         (f"At least {fl['observed_uuids']} physically distinct", "observed UUIDs"),
-        (f"at least {fl['servers_floor']} servers\n> ({fl['installed_floor']} B300s)", "installed floor"),
-        (f"about {r0(cap['chao2']['point'])} B300s (95% interval {r0(cap['chao2']['lo95'])}–{r0(cap['chao2']['hi95'])})", "headline pool"),
-        (f"give {r0(ce['point_min'])} to {r0(ce['point_max'])}.", "headline range"),
-        (f"the pool is nearer {round(cap['gamma_cv1.0']['point'], -1):.0f}.", "headline upside"),
         (f"**{s['wlcb']} of them sit in clusters Alibaba's own site codes place in Ulanqab**, Inner Mongolia, and {s['sh']}\n> more", "headline sites"),
         (f"66 with\n> B300-level hardware data in the records, 20 more by the L20D name, 4 by benchmark context only." if (au_h.get("With 148 SMs / CC 10.3 or the B300 PCI id"), au_h.get("With a device name, SM count or PCI id"), fl["observed_uuids"]) == (66, 86, 90) else "@@", "headline ladder"),
         (f"{m['concurrency']['running_at_peak']} were held by concurrently running\n> profiling sessions", "headline concurrency"),
+        (f"**roughly {round(u['mle'], -1):.0f}–{r0(cap['chao2']['point'])} B300s**: {u['mle']} (95% interval {u['lo95']}–{u['hi95']})", "headline pool"),
+        (f"> {r0(cap['chao2']['point'])} by the Chao2 estimator", "headline chao2"),
+        (f"the\n{round(u['mle'], -1):.0f}–{r0(cap['chao2']['point'])} describes the pool", "scope sentence"),
         (f"all {fl['linking_boards']} boards seen both with\nand without a host name are in Ulanqab clusters" if fl["linking_board_sites"] == {"wlcb": fl["linking_boards"]} else "@@", "linking"),
-        (f"moves Chao2 to between\n{r0(min(x['point'] for x in v.values()))} and {r0(max(x['point'] for x in v.values()))}.", "variant range"),
         (f"{nmatch} of {len(rep)} checks match", "reproduction score"),
         (f"{nmatch}%2F{len(rep)}_match", "badge"),
         (f"All {ncu} Nsight Compute device records", "ncu records"),
@@ -52,49 +57,38 @@ def main():
         (f"landed on {S} different\nUUIDs; {q1} boards were seen in one run, {q2} in two, {cap['freq']['3']} in three", "freq"),
         (f"The {fl['with_bus']} boards with a PCI address", "with bus"),
         ("eight different boards share bus\n`0x68`" if fl["pci_bus_counts"]["68"] == 8 else "@@", "bus 0x68"),
-        (f"| **{fl['observed_uuids']}** (≥ {fl['installed_floor']} installed)", "class table B300"),
+        (f"| **B300** (`L20D`) | **{fl['observed_uuids']}** |", "class table B300"),
         (f"{s['wlcb']} Ulanqab, {s['sh']} `sh`, {s['unattributed']} not named", "class table sites"),
         (f"| **{gh_h200.get('uuids', 0)}** | {gh_h200.get('posts', 0)} public issues / PRs in {gh_h200.get('repos', 0)} repositories", "H200 row"),
         (f"{m.get('github_true_name_only', 0)} GB200 UUIDs in a public issue", "GB200 true-name"),
         (f"→ observations.csv ({len(obs)} rows) → gpus.csv ({fl['observed_uuids']} UUIDs) → hosts.csv ({len({o['host'] for o in obs if o['host']})} pods)", "obs rows"),
-        (f"⌈{fl['observed_uuids']}/8⌉ = {math.ceil(fl['observed_uuids'] / 8)} servers", "pigeonhole"),
-        (f"The binding constraint is {fl['servers_floor']} servers, so at least {fl['installed_floor']}", "binding"),
-        (f"each of the {M} runs as a capture occasion", "occasions"),
-        (f"(Q₁ = {q1})", "Q1"), (f"(Q₂ = {q2})", "Q2"),
-        (f"= {S} + ({M - 1}/{M}) · {q1}·{q1 - 1} / {2 * (q2 + 1)} ≈ {r0(cap['chao2']['point'])}", "chao2 formula"),
-        (f"interval {r0(cap['chao2']['lo95'])}–{r0(cap['chao2']['hi95'])}. With", "chao2 CI"),
-        (f"gives {r0(cap['uniform']['point'])} (95% interval {r0(cap['uniform']['lo95'])}–{r0(cap['uniform']['hi95'])})", "uniform"),
-        (f"({r0(cap['gamma_cv1.0']['point'])} at CV 1.0)", "cv1.0"),
-        (f"independent samples ({r0(cap['chapman']['point'])})", "chapman"),
+        (f"at least ⌈{fl['observed_uuids']}/8⌉ = {math.ceil(fl['observed_uuids'] / 8)}\nservers, i.e. {math.ceil(fl['observed_uuids'] / 8) * 8} installed B300s", "conditional installed"),
+        (f"the {M} runs are capture occasions", "occasions"),
+        (f"({cap['draws']}\nrun–board pairs, {S} distinct boards; {q1} seen in one run, {q2} in two, {cap['freq']['3']} in three)", "incidence"),
+        (f"N = {u['mle']} and an exact 95% interval of {u['lo95']}–{u['hi95']}", "uniform exact"),
+        (f"N̂ = S + ((m−1)/m) · Q₁(Q₁−1) / (2(Q₂+1)) = {S} + ({M - 1}/{M}) · {q1}·{q1 - 1} / {2 * (q2 + 1)} ≈ {r0(cap['chao2']['point'])} (nominal 95% interval\n  {r0(cap['chao2']['lo95'])}–{r0(cap['chao2']['hi95'])})", "chao2 formula"),
+        (f"At N = {u['mle']} the uniform model expects {sp['q1']:.1f} / {sp['q2']:.1f} / {sp['q3plus']:.1f} boards", "spectrum"),
+        (f"the data show {q1} / {q2} / {cap['freq']['3']}. A parametric bootstrap gives p = {cap['gof']['p_value']:.2f}", "gof"),
+        (f"({ov['within host-less benchmarks']['observed']} shared vs {ov['within host-less benchmarks']['expected']:.1f} expected)", "overlap hostless"),
+        (f"they share more ({ov['within host-record benchmarks']['observed']} vs\n   {ov['within host-record benchmarks']['expected']:.1f})", "overlap host"),
+        (f"less ({ov['across host-less benchmarks/host-record benchmarks']['observed']} vs {ov['across host-less benchmarks/host-record benchmarks']['expected']:.1f})", "overlap across"),
+        (f"Fitted separately they give {pipes['Host-record benchmarks + 10-21 runs only']['uniform_mle']} and {pipes['Host-less benchmarks only']['uniform_mle']}; read as fully separate pools,\n   {cap['pipelines_sum']}.", "pipelines"),
+        (f"single draws without replacement moves Chao2 to {r0(min(vb))}–{r0(max(vb))}.", "variants"),
+        (f"matched by {het[0.5]} boards at CV 0.5, {het[1.0]} at CV 1, {het[1.5]} at CV 1.5 and {het[2.0]:,} at\nCV 2", "heterogeneity"),
+        (f"A pool of {mix['N_core']} easily drawn boards plus {mix['extra']:,}", "mixture 1"),
+        (f"({mix['true_N']:,} in total) produces almost the same records:\n{mix['mean_S']:.0f} distinct boards on average and a median Chao2 of {mix['median_chao2']:.0f}.", "mixture 2"),
+        (f"treats {u['lo95']} as the low end", "low end"),
         (f"{m['concurrency']['started_within_15s']} profiling jobs started within\n15 seconds on {m['concurrency']['started_within_15s']} different B300s, and all {m['concurrency']['peak_simultaneous']} profiler processes held their board", "concurrency"),
-        (f"On 29 October {m['concurrency']['running_at_peak']}\nNsight profiles ran on {m['concurrency']['running_at_peak']} boards at the same moment", "concurrency 2"),
         (f"the 87 UUIDs of the 2026-10-30 wiki" if u1030 == 87 else "@@", "u1030"),
         (f"**{fl['observed_uuids'] - u1030} more B300 UUIDs**" if fl['observed_uuids'] - u1030 == 3 else "@@", "extra"),
         (f"Including them gives {fl['observed_uuids']}.", "total"),
         (f"The {fl['observed_uuids']} is wrong only if", "floor wrong"),
-        (f"make {r0(cap['chao2']['point'])} an underestimate", "limitations"),
         (f"from the {ncu} Nsight records instead", "ncu 2"),
     ]
-    for name, r in sens.items():
-        key = {"Baseline": "| Baseline |",
-               "Servers not fully populated / not 8-GPU": "| Servers not fully populated, or not 8-GPU |",
-               "Only site-attested GPUs count as 'in China'": "| Only site-attested boards count as \"in China\" |",
-               "'sh' is not a mainland site": "| `sh` is not a mainland site |",
-               "Drop the 4 UUIDs that carry no device name / SM count": "| Drop the 4 UUIDs with no device name / SM count |",
-               f"{m['concurrency']['running_at_peak']} simultaneously running Nsight captures as one occasion":
-                   f"| {m['concurrency']['running_at_peak']} simultaneously running Nsight captures as one occasion |",
-               "10-21 validation runs as one occasion": "| 10-21 validation runs as one occasion |",
-               "Both of the above": "| Both of the above |",
-               "Uniform pool, simulated benchmark design": "| Uniform pool, simulated run design |",
-               "Uneven use across boards, CV 0.5": "| Uneven use across boards, CV 0.5 |",
-               "Uneven use across boards, CV 1.0 (upper-side scenario)": "| Uneven use across boards, CV 1.0 (upper side) |",
-               "Two pipelines as independent samples, Chapman (upper-side scenario)": "| Two pipelines as independent samples, Chapman (upper side) |"}.get(name)
-        if key is None:
-            expect.append((f"<sensitivity row '{name}' has no README mapping>", "sensitivity"))
-            continue
-        fl_ = "–" if r["floor"] is None else str(r["floor"])
-        ce = "–" if r["central"] is None else r0(r["central"])
-        expect.append((f"{key} {fl_} | {ce} |", f"sensitivity: {name}"))
+    for line in open(os.path.join(ROOT, "results", "sensitivity.md")).read().splitlines():
+        expect.append((line, "sensitivity row"))
+    for line in open(os.path.join(ROOT, "results", "recovery.md")).read().splitlines():
+        expect.append((line, "recovery row"))
 
     au = json.load(open(os.path.join(ROOT, "results", "audit.json")))
     for line in open(os.path.join(ROOT, "results", "inclusion_hierarchy.md")).read().splitlines():
