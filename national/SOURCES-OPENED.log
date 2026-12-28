@@ -1,1 +1,35 @@
 # time	http	sha256-16	name	url or search query
+2026-12-28 15:18:06	200	72837b31f39ad6ae	nvda-subs	https://data.sec.gov/submissions/CIK0001045810.json
+2026-12-28 15:18:07	200	52cdbe2a661456d6	amd-subs	https://data.sec.gov/submissions/CIK0000002488.json
+2026-12-28 15:18:19	200	f45225dc4c4c4dca	nvda-20261025	https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+2026-12-28 15:18:21	200	501564cf32215400	nvda-20260726	https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+2026-12-28 15:18:22	200	797839c421070ab3	nvda-20260426	https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm
+2026-12-28 15:18:23	200	f7e6b0389d67d9be	nvda-20260125	https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+2026-12-28 15:18:25	200	566fec34cfcaf606	nvda-20251026	https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm
+2026-12-28 15:18:26	200	fc9d22f8f10ae4b1	nvda-20250727	https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm
+2026-12-28 15:18:28	200	914b2c44c7fd7b0d	nvda-20250427	https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/nvda-20250427.htm
+2026-12-28 15:18:29	200	b1368edf7b43d6a2	nvda-20250126	https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm
+2026-12-28 15:18:31	200	690316c1ef7d39f6	nvda-20241027	https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/nvda-20241027.htm
+2026-12-28 15:18:32	200	1d276b4cfa302745	nvda-20240728	https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/nvda-20240728.htm
+2026-12-28 15:18:33	200	b6f5dc6287dd57ed	nvda-20240428	https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/nvda-20240428.htm
+2026-12-28 15:18:35	200	6e36ae31d4929a7c	nvda-20240128	https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm
+2026-12-28 15:18:36	200	c4ec6ee9896072ac	nvda-20230129	https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+2026-12-28 15:18:38	200	d4ae37b2597ea690	nvda-20220130	https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/nvda-20220130.htm
+2026-12-28 15:18:39	200	ac1a00367eaeff16	nvda-20210131	https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/nvda-20210131.htm
+2026-12-28 15:19:50	200	96582cf92f073e67	amd-20260926	https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
+2026-12-28 15:19:51	200	f937f3da0f115d94	amd-20260627	https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm
+2026-12-28 15:19:53	200	baa73e82117dc298	amd-20251227	https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm
+2026-12-28 15:19:54	200	0b5565164ed4db94	cambricon-ir	https://www.cambricon.com/index.php?m=content&c=index&a=lists&catid=61
+2026-12-28 15:19:54	200	443cf322fc34e264	amd-20241228	https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm
+2026-12-28 15:19:55	404	24aa5ffaad444bb8	doj-gatekeeper-test	https://www.justice.gov/opa/pr/operation-gatekeeper-takes-down-large-scale-ai-chip-smuggling-network
+2026-12-28 15:19:57	412	94ce635b5c8e220d	tr-cd7d6e	http://stats.customs.gov.cn/
+2026-12-28 15:19:58	-	-	search	DOJ Operation Gatekeeper AI chip smuggling Nvidia H100 H200 China
+2026-12-28 15:19:58	-	-	cninfo-api	POST hisAnnouncement/query 688256 annual reports
+2026-12-28 15:19:59	200	14792d3784d71436	tr-754a35	http://english.customs.gov.cn/statics/report/preliminary.html
+2026-12-28 15:20:02	200	a6f6a0cbfe1315ca	tr-5e73a2	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2024&partnerCode=0&cmdCode=847180&flowCode=M
+2026-12-28 15:20:04	200	48f94f2dbede23c1	tr-996e9c	https://comtradeapi.un.org/public/v1/getDA/C/M/HS?reporterCode=156&period=202609
+2026-12-28 15:20:05	200	6cc36ac305bc6ea8	doj-gatekeeper	https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network
+2026-12-28 15:20:06	200	5323f3f1e2504944	tr-ca669e	https://api.census.gov/data/timeseries/intltrade/exports/hs?get=ALL_VAL_MO,QTY_1_MO,CTY_NAME&COMM_LVL=HS6&E_COMMODITY=847180&time=2026-08&CTY_CODE=5700
+2026-12-28 15:20:06	200	e9360bfb6ad2d66c	camb-ar2025	https://static.cninfo.com.cn/finalpage/2026-03-13/1225007336.PDF
+2026-12-28 15:20:08	000		tr-5e44f5	https://cuswebo.trade.gov.tw/FSCE000F/FSCE000F
+2026-12-28 15:20:09	200	87f63aad82dc43fd	camb-ar2024	https://static.cninfo.com.cn/finalpage/2025-04-19/1223155683.PDF

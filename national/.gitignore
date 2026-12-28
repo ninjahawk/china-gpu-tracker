@@ -2,3 +2,5 @@ raw/
 extracts/
 __pycache__/
 *.pyc
+HANDOFF.md
+src/HELPER-RULES.md
