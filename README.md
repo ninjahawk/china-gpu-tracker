@@ -18,6 +18,23 @@
 
 ---
 
+<!-- national:start -->
+## How many AI chips does China have?
+
+**China has about 4.6 million training-class AI chips working on the mainland (80 % interval 3.3 to 6.6 million), with about 1,800 EFLOP/s at FP16. That equals about 1.8 million NVIDIA H100s.**
+
+**The United States has about 14 times as much AI computing power (9 to 21 times).** If each country could put everything it has on one model, that is how much faster the US would train it.
+**On the largest single cluster on record in each country, the US could train the same model about 44 times faster (16 to 74 times).**
+
+As of 31 October 2026. The estimate rests more on assumptions than on records.
+
+Last updated: 28 December 2026 (version 1). **[The answer on one page](national/ANSWER.md)** · **[Report](national/REPORT.md)** · **[Ledger, 254 rows](national/LEDGER.csv)** · **[Review log](national/review/REVIEW-LOG.md)** · **[Changes](national/CHANGELOG.md)**
+
+The count combines customs data, company filings, tenders, court files, official figures and board IDs. The board-ID census below was the first of these methods. It proves single boards and says nothing about the national stock.
+
+---
+<!-- national:end -->
+
 ## Headline
 
 > **At least 90 physically distinct NVIDIA B300 GPUs** appear by board UUID in one public snapshot

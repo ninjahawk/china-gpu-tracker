@@ -396,3 +396,21 @@
 2026-12-28 15:37:12	200	8e9bd7c0fbf96e90	meta-genai-infra	https://engineering.fb.com/2024/03/12/data-center-engineering/building-metas-genai-infrastructure/
 2026-12-28 15:37:26	200	a4bb264de986f192	nvda-20231029	https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/nvda-20231029.htm
 2026-12-28 15:37:28	200	f0a0a963ee02a56b	amd-20260328	https://www.sec.gov/Archives/edgar/data/2488/000000248826000076/amd-20260328.htm
+2026-12-28 15:41:19	-	-	METHOD11	published estimates opened after tag freeze-v1
+2026-12-28 15:41:19	200	b3a877fd206cd949	miit-sep	https://www.gov.cn/lianbo/202610/content_7083833.htm
+2026-12-28 15:41:29	200	feeac5baf70ac09a	m11-epoch	https://epoch.ai/topics/geopolitics
+2026-12-28 15:41:30	403	23c71b8df3db93dc	m11-cb	https://cryptobriefing.com/us-dominates-global-ai-compute-share/
+2026-12-28 15:41:31	403	8d346c58691d91fc	m11-fw	https://fourweekmba.com/ai-us-holds-72-of-the-worlds-ai-chip-compute-up-from-57-5/
+2026-12-28 15:41:33	200	940681f9a6fc6d46	m11-ifp	https://ifp.org/how-to-increase-americas-ai-lead-over-china/
+2026-12-28 15:41:34	200	94b3c27cf9755fd4	m11-smug	https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share
+2026-12-28 15:41:35	200	89f7bf75bbb8318d	m11-hw	https://epoch.ai/publications/huaweis-roadmap-to-2031
+2026-12-28 15:42:12	403	9727f645d74722a8	h04	https://kamlager-dove.house.gov/media/in-the-news/chinas-huawei-can-make-200000-advanced-ai-chips-2025-most-says-us-official
+2026-12-28 15:42:19	404	f0f14679e615eeb7	h04a	https://www.aol.com/news/us-says-chinas-huawei-cant-184914435.html
+2026-12-28 15:42:20	200	1ad61c82623c909d	h04b	https://wccftech.com/chinas-huawei-can-make-200000-advanced-ai-chips-in-2025-at-most-says-us-official/
+2026-12-28 15:42:21	403	d26eae87829adde5	h04c	https://ng.investing.com/news/stock-market-news/huawei-to-produce-no-more-than-200000-advanced-ai-chips-in-2025-93CH-1965251
+2026-12-28 15:42:22	200	c049c3edcb15ed74	s10	https://cset.georgetown.edu/publication/pushing-the-limits-huaweis-ai-chip-tests-u-s-export-controls/
+2026-12-28 15:42:25	200	d3747ba4cde3b873	amdcn	https://www.trendforce.com/news/2026/02/04/news-amd-1q-sales-to-slip-despite-100m-mi308-china-boost-next-gen-ai-chips-set-for-2h-ramp/
+2026-12-28 15:42:27	200	f3cf0ee6434a0b27	avgoq4	https://www.trendforce.com/news/2026/12/10/news-broadcom-lifts-fy2027-ai-revenue-outlook-to-125b-eyes-5-xpus-for-four-customers-in-fy2028/
+2026-12-28 15:43:13	200	d83ca16e9bc6d8b1	h20q1	https://www.theregister.com/2025/05/29/nvidia_q1_fy_2026/
+2026-12-28 15:45:33	200	481f1599468f95a0	llama3	https://arxiv.org/pdf/2407.21783
+2026-12-28 15:45:35	200	812a3fd645c80725	dsv3	https://arxiv.org/pdf/2412.19437

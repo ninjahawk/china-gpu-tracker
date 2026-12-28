@@ -15,10 +15,10 @@ sv=lambda age: np.exp(-ret*age)
 # ================= CHINA, mainland =================
 C={}   # name -> (gross units k, age years, FP16 PF, mem TB/s, by-year key)
 t1a=tri('T1 share of China data-centre revenue FY21-23',.35,.5,.65,'A')
-dc2122=tri('China share of data-centre revenue FY21-22',.17,.21,.25,'R N03')*(6.696+10.613)
+dc2122=tri('China share of data-centre revenue FY21-22',.15,.21,.26,'A; R N03 covers FY23-24 only')*(6.696+10.613)
 a100p=tri('A100/A800 price to NVIDIA, k$',8.5,10.5,13,'R P01 for A800')
 C['A100 (2020-Jan 2023)']=((dc2122+.19*15.005)*1e3*t1a/a100p,4.6,.312,2.0)
-fy24=.14*47.525*tri('T1 share of China data-centre revenue FY24',.7,.82,.92,'A')
+fy24=.14*47.525*tri('T1 chip share of China data-centre revenue FY24, networking out',.6,.75,.88,'A')
 sa=tri('A800+A100 share of that',.2,.35,.55,'A'); h800p=tri('H800/H100 price, k$',21,26,32,'A')
 C['A800 (FY24)']=(fy24*sa*1e3/a100p,3.2,.312,2.0); C['H800, H100 legal (FY24)']=(fy24*(1-sa)*1e3/h800p,3.1,.9895,3.35)
 nondc=tri('China revenue outside data centre FY25, B$',3.0,4.1,5.8,'A from R N01,N02')
@@ -27,32 +27,38 @@ C['H20']=(((17.108-nondc)*h20s+4.6+.06)*1e3/h20p,1.9,.148,4.0)
 h2=(tri('Hopper to China to Jul 2026, B$',.1,.4,.85,'R N08')+2.4)*1e3/tri('H200 price, k$',24,28,34,'A'); cnm=tri('share of licensed H200 inside mainland',.1,.35,.8,'A, press says most must stay outside')
 C['H200 licensed']=(h2*cnm*(.3+.7*lag),.2,.9895,4.8)
 C['AMD MI308']=((.39+.10)*1e3/tri('MI308 price, k$',9,12,15,'A'),.8,tri('MI308 FP16 PF',.15,.25,.8,'A'),4.0)
-smv=ln('diverted hardware to Oct 2026, B$',5.5,26,'A sized from R T01-T09'); smp=ln('diverted price per GPU with server, k$',35,75,'R E018 E033 E034')
+TR=[t for t in csv.DictReader(open('data/trade.csv')) if t['series']=='CN imports by partner' and (t['hs6'],t['partner']) in {('847180','490'),('847150','490'),('847150','458'),('847180','484'),('847150','484'),('847150','842'),('847180','842')}]
+yr=lambda y: sum(float(t['value_usd']) for t in TR if t['period']==str(y))/1e9
+base=sum(yr(y) for y in(2020,2021,2022))/3; excess=sum(yr(y)-base for y in(2023,2024,2025))
+legal=(fy24+(17.108-nondc)*h20s+4.6+.39)*tri('customs value over NVIDIA price for legal chips',1,1.15,1.4,'A')
+smv=np.maximum(excess-legal,0)*tri('AI share of the unexplained customs excess',.08,.4,.85,'A')+ln('diverted hardware Jan-Oct 2026, B$',.8,7,'A; no customs data for 2026')
+smp=ln('diverted price per GPU with server, k$',35,83,'R E018 E033 E034')
 C['NVIDIA, not sold under licence']=(smv*1e3/smp,1.6,tri('their mean FP16 PF',.9,1.4,1.9,'A'),5.5)
 # domestic
 a26=1000*tri('Ascend 2026 above the stated million',1,1.1,1.3,'R H01')*tri('part shipped by 31 Oct',.7,.79,.86,'A')*(.8+.2*lag)
-t1=tri('T1 share of Ascend units',.65,.87,1,'A')
+t1=tri('T1 packages per stated Ascend unit',.5,.85,1,'A; H01 does not define its unit')
 a25=ln('Ascend 2025, k',220,750,'A, between R H03 (300 sets by Sep) and R H04 (US official: at most 200k)'); a24=ln('Ascend 2024, k',150,480,'A'); a23=ln('Ascend to 2023, k',60,220,'A')
 C['Ascend to 2024']=((a23+a24)*t1,2.7,tri('FP16 PF 910B',.3,.34,.4,'R S10 partly'),1.6)
 C['Ascend 2025']=(a25*t1,1.3,tri('mean FP16 PF 2025',.36,.48,.65,'A from R S11'),2.2)
 C['Ascend 2026 to Oct']=(a26*t1,.4,tri('mean FP16 PF 2026',.42,.56,.72,'A from R S11'),2.6)
-C['T-Head Zhenwu']=(560+ln('Zhenwu May-Oct 2026, k',80,320,'A'),1.0,ln('mean FP16 PF Zhenwu',.11,.32,'A, vendor gives none'),2.7)
+C['T-Head Zhenwu']=(560+ln('Zhenwu May-Oct 2026, k',80,320,'A'),1.0,ln('mean FP16 PF Zhenwu',.125,.32,'A, vendor gives none'),2.7)
 fx=7.1
 C['Cambricon cloud']=(40+(6477+9526*tri('Cambricon 2026 to Oct over 9 months',1.0,1.08,1.15,'A'))/tri('Cambricon price per card, kCNY',42,57,80,'R D rows 2025: revenue/units'),.8,tri('mean FP16 PF Cambricon',.25,.4,.75,'A'),2.4)
 C['Kunlunxin P800']=(ln('Kunlunxin P800, k',90,280,'A; 32k cluster on record'),1.0,.345,1.8)
 C['Hygon DCU']=(ln('Hygon DCU T1, k',150,500,'A; 100k-card system on record R C02'),1.0,tri('mean FP16 PF DCU',.19,.3,.5,'A'),1.6)
-C['MetaX, Moore Threads, Biren, Iluvatar']=(ln('four smaller makers, k',170,420,'R D rows to 2025; 2026 from revenue'),.7,tri('mean FP16 PF small makers',.1,.2,.4,'A'),1.5)
-mc=ln('China model error (missed channels, bias)',.80,1.45,'A, PREREG amendment 7'); mu=ln('US model error',.80,1.25,'A, PREREG amendment 7')
+C['MetaX, Moore Threads, Biren, Iluvatar']=(ln('four smaller makers, k',170,420,'R D rows to 2025; 2026 from revenue'),.7,tri('mean FP16 PF small makers',.125,.2,.4,'A'),1.5)
+mc=ln('China model error (missed channels, bias)',.72,1.39,'A, PREREG amendment 8'); mu=ln('US model error',.80,1.25,'A, PREREG amendment 7')
 if os.environ.get('NOFACTOR'): mc=mu=np.ones(N)
-U={k:v[0]*sv(v[1])*mc for k,v in C.items()}; F={k:U[k]*C[k][2]/1e3*1e0 for k in C}   # k units*PF=1e18 -> EF
+ml=tri('share of China-booked and Chinese-made chips inside the mainland',.85,.95,1,'A')
+U={k:v[0]*sv(v[1])*mc*(1 if k=='H200 licensed' else ml) for k,v in C.items()}; out_=sum(U[k]*(1/ml-1) for k in U if k!='H200 licensed'); outF=sum(U[k]*C[k][2]*(1/ml-1) for k in U if k!='H200 licensed'); F={k:U[k]*C[k][2]/1e3*1e0 for k in C}   # k units*PF=1e18 -> EF
 for k in F: F[k]=U[k]*C[k][2]          # thousand units x PF = EF
 H=.9895; geo={k:U[k]*np.sqrt(C[k][2]/H*C[k][3]/3.35) for k in C}; mem={k:U[k]*C[k][3]/3.35 for k in C}
 cnU,cnF=sum(U.values()),sum(F.values()); cnG,cnMem=sum(geo.values()),sum(mem.values())
 hk=h2*(1-cnm)*(.3+.7*lag); ab=ln('Chinese-controlled abroad, k GPUs',90,550,'A; anchor CRS: 7.5 B$ through one firm'); abF=ab*tri('mean FP16 PF abroad',1.2,2.0,2.5,'A')
-cwU,cwF=cnU+hk+ab,cnF+hk*H+abF
+cwU,cwF=cnU+hk+ab+out_,cnF+hk*H+abF+outF
 # ================= UNITED STATES =================
 us=tri('share of NVIDIA ex-China units inside the US',.52,.63,.74,'A from R U066-U070, N10'); usown=tri('US-controlled share worldwide',.68,.78,.87,'A from R N10')
-hop=4000*tri('Hopper units, stated 4 M, scope',.9,1,1.1,'R G01'); a1=ln('A100 ex China, k',900,2000,'A from R N rows')
+hop=4000*tri('Hopper units, stated 4 M, scope',.7,.95,1.05,'R G01'); a1=ln('A100 ex China, k',900,2000,'A from R N rows')
 bw1=3000*tri('Blackwell packages to Oct 2025, stated 6 M dies',.92,1,1.05,'R G01')
 cs=tri('compute share of data-centre revenue FY27',.79,.83,.87,'A, FY26 was 83.8% (R N05)')
 rub=(107.610*cs)*tri('Rubin share of Q3 FY27 compute',.05,.2,.4,'A'); rk=rub*1e3/tri('Rubin price per GPU, k$',48,58,75,'A')
@@ -72,14 +78,15 @@ usU,usF=(nvU(us)+cuU(us,g_us))*mu,(nvF(us)+cuF(us,g_us))*mu; uwU,uwF=(nvU(usown)
 usMem=(nvM(us)+((tp*4.0+tr*3.3)*g_us+amd*6*us+oth*2*g_us)*sv(1)/3.35)*mu
 M1=usF/cnF; M1w=uwF/cwF; Mmem=usMem/cnMem; Mgeo=np.sqrt(M1*Mmem)
 # ================= largest single cluster =================
-cl_us=(110*2.5+440*2.5)+220*2.5*tri('GB300 third block running by 31 Oct',0,.6,1,'R C01'); 
+own=rng.random(N)<.75   # A: 75 % that the owner's September count is right, else only what the June prospectus states
+cl_us=np.where(own,(110+440)*2.5+220*2.5*tri('GB300 third block running by 31 Oct',0,.6,1,'R C01'),220*2.5); 
 cl_us=cl_us*tri('share of Colossus 2 usable as one run',.4,.8,1,'A')
 cl_cn=100*tri('FP16 PF per card, Sugon 8000',.19,.3,.5,'A; vendor gives none')*tri('share usable as one run (CN)',.4,.8,1,'A')
-alt=ln('other Chinese cluster (Ascend or NVIDIA), EF',15,90,'A; no record states one')
-cl_cn=np.maximum(cl_cn,alt); M2=cl_us/cl_cn
+alt=ln('unrecorded larger Chinese cluster, EF',15,90,'A; scenario only, no record states one') #'other Chinese cluster (Ascend or NVIDIA), EF',15,90,'A; no record states one')
+M2=cl_us/cl_cn; M2alt=cl_us/np.maximum(cl_cn,alt)
 # ================= output =================
 out={'asof':'2026-10-31','china_units_k':q(cnU),'china_EF_fp16':q(cnF),'china_H100e_k':q(cnF/H),'china_H100e_geo_k':q(cnG),'china_H100e_mem_k':q(cnMem),'hk_units_k':q(hk),'abroad_units_k':q(ab),'controlled_units_k':q(cwU),'controlled_EF':q(cwF),
- 'us_units_k':q(usU),'us_EF_fp16':q(usF),'us_H100e_k':q(usF/H),'us_controlled_EF':q(uwF),'M1':q(M1),'M1_controlled':q(M1w),'M1_memory':q(Mmem),'M1_geo':q(Mgeo),'M2':q(M2),'cluster_us_EF':q(cl_us),'cluster_cn_EF':q(cl_cn),
+ 'us_units_k':q(usU),'us_EF_fp16':q(usF),'us_H100e_k':q(usF/H),'us_controlled_EF':q(uwF),'M1':q(M1),'M1_controlled':q(M1w),'M1_memory':q(Mmem),'M1_geo':q(Mgeo),'M2':q(M2),'M2_if_unrecorded_larger_cluster':q(M2alt),'customs_excess_2023_25_BUSD':[excess]*3,'diverted_BUSD':q(smv),'DeepSeek_V3_days_us':q(2.788e6*H/(cl_us*1e3*24)),'DeepSeek_V3_days_cn':q(2.788e6*H/(cl_cn*1e3*24)),'cluster_us_EF':q(cl_us),'cluster_cn_EF':q(cl_cn),
  'by_chip':{k:{'units_k':q(U[k]),'EF':q(F[k])} for k in C},'us_nvidia_EF':q(nvF(us)*mu),'us_custom_EF':q(cuF(us,g_us)*mu),
  'domestic_units_k':q(sum(U[k] for k in list(C)[7:])),'domestic_share_EF':q(sum(F[k] for k in list(C)[7:])/cnF)}
 L=3.8e25 # Llama 3.1 405B, stated in its paper

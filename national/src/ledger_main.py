@@ -55,6 +55,16 @@ r('S05','BOTH','SPEC','','GB300','T1','',2500,'TFLOP/s FP16 dense per GPU','','3
 r('S06','BOTH','SPEC','','Rubin','T1','',4000,'TFLOP/s FP16 dense per GPU','','22 TB/s','sp-vr2','| FP16/BF16² | 288 PFLOPS | 8 PFLOPS | 4 PFLOPS |','03')
 r('S07','BOTH','SPEC','','MI300X','T1','',1300,'TFLOP/s FP16 dense','','','sp-mi300','1.3 PFLOPs','03')
 r('S08','BOTH','SPEC','','MI355X','T1','',2500,'TFLOP/s FP16 dense','','','sp-mi355','2.5 PFLOPs','03')
+r('H04','CN','CHECK','S0','Ascend, advanced','T1','CN-M','at most 200,000','units','2025 (statement June 2025)','US official statement on what Huawei can produce in 2025','h04b','capable of producing at most 200,000 Huawei Ascend chips','04','contradicts H03 trend and method 11','low: basis not given; interest of the speaker','official, via named press')
+r('S10','BOTH','SPEC','','Ascend 910B','T1','','up to 400 (first 910: 320)','TFLOP/s FP16','','best of at least four 910B versions','s10','capable of 400 FP16 TFLOPS','03','','med: think-tank reading of vendor papers','named analysis')
+r('N13','CN',F,'S1','AMD MI308','T1','CN-M',390,'M USD','Oct-Dec 2025','MI308 sales in China; about 100 M USD more guided for the next quarter','amdcn','$390 million in sales from the MI308 AI chip in China','03','','med','company statement via named press')
+r('U073','WORLD',F,'S1','Broadcom XPU share','T1','WORLD',75,'% of AI revenue','quarter to 1 Nov 2026','custom accelerators as share of AI semiconductor revenue','avgoq4','accounting for approximately 75% of its AI semiconductor revenue','03','','med','company statement via named press')
+r('N14','CN',F,'S1','NVIDIA H20','T1','CN-M+CN-HK, nearly all',4600,'M USD','quarter to 27 Apr 2025','H20 sales before the licence rule','nvda-20250427','Sales of our H20 products were $4.6 billion for the first quarter of fiscal year 2026','03')
+r('N15','WORLD',F,'S1','NVIDIA data centre','T1-T2','WORLD','47,525 (FY2024); 15,005 (FY2023); 10,613 (FY2022)','M USD','FY2022-FY2024','data-centre revenue','nvda-20240128','Data Center | $ | 47,525 | $ | 15,005 | $ | 10,613','03')
+r('N16','WORLD',F,'S1','NVIDIA data centre','T1-T2','WORLD',107610,'M USD','quarter to 25 Oct 2026','data-centre revenue','nvda-20261025','Data Center | $ | 107,610','03','inside N06')
+r('N17','WORLD',F,'S1','NVIDIA compute','T1-T2','WORLD',111027,'M USD','FY2026 first nine months','data-centre compute revenue','nvda-20251026','111,027','03','inside N05')
+r('R01','US','PARAM','','Llama 3.1 405B','','','3.8e25','FLOP','2024','training compute','llama3','3.8 × 1025','09')
+r('R02','CN','PARAM','','DeepSeek-V3 on 2,048 H800','','CN-M',2.788,'M H800 GPU hours','2024','full training','dsv3','2.788M H800 GPU hours','09')
 # customs rows straight from data/trade.csv
 T=list(csv.DictReader(open('data/trade.csv'))); PN={'490':'Taiwan','458':'Malaysia','484':'Mexico'}
 i=0

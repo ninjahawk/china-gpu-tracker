@@ -1,0 +1,2 @@
+# 08 Enforcement
+Rows E001 to E045. Pleas and seizures are PROVEN-b, indictments and complaints are ALLEGED, press is CHECK. No admitted case states a number of units delivered to China. Largest single allegation: servers worth about 2.5 B USD (rows E011 to E013 are one scheme, not three). Two exchange filings, as relayed by the press, report delivered hardware: 64 Blackwell Ultra GPUs plus 8 H200 (E033) and 61 servers (E034).

@@ -1,29 +1,29 @@
 {
  "asof": "2026-10-31",
  "china_units_k": [
-  4581.815392338917,
-  5057.92564353217,
-  5645.030685839095
+  4143.6756316320725,
+  4630.097902281517,
+  5192.063580961258
  ],
  "china_EF_fp16": [
-  1640.2130837339496,
-  1926.4077986471739,
-  2382.30417243958
+  1514.6755529426516,
+  1784.300469532077,
+  2139.4303134917072
  ],
  "china_H100e_k": [
-  1657.61807350576,
-  1946.849720714678,
-  2407.583802364406
+  1530.7484112608909,
+  1803.234431058188,
+  2162.1327069143076
  ],
  "china_H100e_geo_k": [
-  2373.8862488118625,
-  2697.8037028509443,
-  3190.980180527892
+  2187.167000890228,
+  2499.6004105824622,
+  2890.9316979504756
  ],
  "china_H100e_mem_k": [
-  3874.76796080454,
-  4289.099894171983,
-  4860.847388918322
+  3554.9112325421474,
+  3965.981516487491,
+  4449.487965952002
  ],
  "hk_units_k": [
   30.072258821333627,
@@ -31,122 +31,147 @@
   65.57077355600502
  ],
  "abroad_units_k": [
-  89.58710438817312,
-  222.71282039783028,
-  548.404334360526
+  89.8898226355135,
+  222.34155162233247,
+  552.3487952237799
  ],
  "controlled_units_k": [
-  4853.7339144278785,
-  5380.813376554597,
-  6051.678286089716
+  4754.096062848189,
+  5280.366222624136,
+  5922.874596329099
  ],
  "controlled_EF": [
-  2012.843132968626,
-  2463.37429524414,
-  3252.156448675947
+  2004.1789648379556,
+  2431.7479645361295,
+  3151.357398690727
  ],
  "us_units_k": [
-  13103.471546382321,
-  15167.844184613063,
-  17826.68173264339
+  12892.487178858646,
+  14946.800673868296,
+  17611.015642073795
  ],
  "us_EF_fp16": [
-  21406.85754937398,
-  24472.43102274323,
-  28381.802890982923
+  21204.304922446245,
+  24265.030869635106,
+  28162.23513227852
  ],
  "us_H100e_k": [
-  21634.014703763496,
-  24732.118264520694,
-  28682.97411923489
+  21429.31270585775,
+  24522.517301298743,
+  28461.076434844388
  ],
  "us_controlled_EF": [
-  27056.35221468142,
-  30600.099616126077,
-  35314.54745051376
+  26807.095012092486,
+  30341.69467220766,
+  35066.556142828565
  ],
  "M1": [
-  9.915082171860876,
-  12.670999117108025,
-  15.745635756352371
+  10.895456044608157,
+  13.59791620797245,
+  16.90737464203372
  ],
  "M1_controlled": [
-  9.213881246950551,
-  12.412730757693922,
-  15.86250668018178
+  9.396534539904529,
+  12.469547273923187,
+  15.844096724669848
  ],
  "M1_memory": [
-  4.86882597372049,
-  5.77491574728511,
-  6.800975057968406
+  5.258316270765476,
+  6.203298214580933,
+  7.330956087113282
  ],
  "M1_geo": [
-  6.992683475407843,
-  8.555881331275435,
-  10.282802993994013
+  7.61460181157136,
+  9.182419438360196,
+  11.067221663520554
  ],
  "M2": [
-  12.941290406311307,
-  31.4693394284079,
-  56.98912699528663
+  15.631351233700855,
+  44.4597008895778,
+  74.1976866709626
+ ],
+ "M2_if_unrecorded_larger_cluster": [
+  7.758589786324669,
+  24.06578870368891,
+  53.18597912811647
+ ],
+ "customs_excess_2023_25_BUSD": [
+  50.747061392,
+  50.747061392,
+  50.747061392
+ ],
+ "diverted_BUSD": [
+  8.626725767036405,
+  14.592536543235802,
+  21.94038512610944
+ ],
+ "DeepSeek_V3_days_us": [
+  0.07791223847515782,
+  0.10212775424625462,
+  0.294517824091044
+ ],
+ "DeepSeek_V3_days_cn": [
+  3.4948267344296218,
+  4.857199909853138,
+  7.010311198596422
  ],
  "cluster_us_EF": [
-  913.6506150702616,
-  1234.9178753358524,
-  1511.0324565341941
+  390.2884894030091,
+  1125.520849019736,
+  1475.338392484292
  ],
  "cluster_cn_EF": [
-  22.401756087119008,
-  37.581413320476145,
-  89.60654770806116
+  16.39683509221145,
+  23.665263691130143,
+  32.890590979592545
  ],
  "by_chip": {
   "A100 (2020-Jan 2023)": {
    "units_k": [
-    173.47907092630675,
-    220.18051505578302,
-    276.1544575187057
+    158.62118915419117,
+    203.44095090396388,
+    257.72412261148975
    ],
    "EF": [
-    54.12547012900771,
-    68.6963206974043,
-    86.16019074583619
+    49.489811016107645,
+    63.473576682036736,
+    80.40992625478479
    ]
   },
   "A800 (FY24)": {
    "units_k": [
-    107.05782436348593,
-    147.34957400179007,
-    196.64319467810847
+    90.36681616982264,
+    125.43182422097158,
+    169.1403149887452
    ],
    "EF": [
-    33.40204120140761,
-    45.97306708855851,
-    61.35267673956984
+    28.194446644984662,
+    39.13472915694313,
+    52.7717782764885
    ]
   },
   "H800, H100 legal (FY24)": {
    "units_k": [
-    84.02173359966648,
-    104.81736832899045,
-    128.68262017914583
+    70.51261584961553,
+    89.1807697440736,
+    111.20372958765631
    ],
    "EF": [
-    83.13950539686998,
-    103.71678596153606,
-    127.33145266726481
+    69.77223338319456,
+    88.24437166176082,
+    110.03609042698592
    ]
   },
   "H20": {
    "units_k": [
-    1072.1732001689054,
-    1215.1967785257361,
-    1379.7755419876032
+    992.9747455732582,
+    1133.7423578486353,
+    1295.927941474868
    ],
    "EF": [
-    158.68163362499803,
-    179.8491232218089,
-    204.2067802141653
+    146.96026234484222,
+    167.793868961598,
+    191.79733533828048
    ]
   },
   "H200 licensed": {
@@ -163,261 +188,271 @@
   },
   "AMD MI308": {
    "units_k": [
-    33.882070075048865,
-    38.62073461731261,
-    44.86241828505928
+    31.434088470147792,
+    36.04414673653709,
+    42.07284757329387
    ],
    "EF": [
-    8.763922417767036,
-    14.619432488981452,
-    23.99622650166936
+    8.16696097738216,
+    13.637286140128861,
+    22.434532699699485
    ]
   },
   "NVIDIA, not sold under licence": {
    "units_k": [
-    87.57932760208232,
-    208.27298140188972,
-    491.9085057937668
+    113.50954474543964,
+    222.23123105846054,
+    410.0670386189777
    ],
    "EF": [
-    118.89225353795372,
-    288.72245113675154,
-    696.6854763226403
+    152.6307721234436,
+    307.301976510709,
+    585.235349418324
    ]
   },
   "Ascend to 2024": {
    "units_k": [
-    173.36761746487414,
-    277.80776133584686,
-    447.6912160328275
+    147.10539782879366,
+    240.86688157207232,
+    394.43689637393925
    ],
    "EF": [
-    59.558069279164904,
-    96.12457608426145,
-    156.056359274028
+    50.59339144955421,
+    83.42910651589017,
+    137.12521918163753
    ]
   },
   "Ascend 2025": {
    "units_k": [
-    166.44515727095654,
-    310.4763209691439,
-    579.6455208010777
+    141.33553001122826,
+    268.58119867547055,
+    509.521377601101
    ],
    "EF": [
-    80.65364494388658,
-    153.07925500470427,
-    291.2991262117686
+    68.4912206320117,
+    132.43642646187908,
+    255.7330793090249
    ]
   },
   "Ascend 2026 to Oct": {
    "units_k": [
-    588.2774949167671,
-    687.7185934162613,
-    790.3035370216393
+    474.0594687991889,
+    602.56969056816,
+    720.4082507439098
    ],
    "EF": [
-    313.4924213708827,
-    387.1732010187345,
-    471.9503761144373
+    257.7645043024229,
+    337.35316660479333,
+    426.04193373084223
    ]
   },
   "T-Head Zhenwu": {
    "units_k": [
-    595.1536526797448,
-    671.4080963544777,
-    821.1022628846694
+    551.8683517180322,
+    628.0079055190565,
+    770.7472630374664
    ],
    "EF": [
-    73.7909024914386,
-    128.44955898662738,
-    226.04243844620552
+    78.06376335369659,
+    128.3480636998493,
+    212.19953063116918
    ]
   },
   "Cambricon cloud": {
    "units_k": [
-    261.15363380329126,
-    305.20972741549417,
-    357.53718748703346
+    242.72812948413255,
+    284.695060936362,
+    335.2357859644096
    ],
    "EF": [
-    99.39515204498039,
-    138.9599860905327,
-    194.3725399340593
+    92.51367447230817,
+    129.748045049961,
+    181.52432003555458
    ]
   },
   "Kunlunxin P800": {
    "units_k": [
-    84.05053552498774,
-    148.30050411876852,
-    261.6227648607557
+    78.11518158396213,
+    138.3171717836571,
+    244.71895319185688
    ],
    "EF": [
-    28.997434756120764,
-    51.16367392097514,
-    90.2598538769607
+    26.949737646466936,
+    47.7194242653617,
+    84.42803885119062
    ]
   },
   "Hygon DCU": {
    "units_k": [
-    139.62390476122536,
-    255.21521531209925,
-    467.8414153072078
+    130.44632727759583,
+    238.86155949200815,
+    437.9173970885669
    ],
    "EF": [
-    43.00480453670121,
-    82.70663884119634,
-    159.24294917339384
+    40.09240090618349,
+    77.3563347638277,
+    148.66244870313494
    ]
   },
   "MetaX, Moore Threads, Biren, Iluvatar": {
    "units_k": [
-    162.07503120658083,
-    255.01642582934394,
-    401.48384995791815
+    150.54543536763168,
+    237.0287714860412,
+    373.77251532414897
    ],
    "EF": [
-    31.980366435144816,
-    57.618749756998284,
-    101.55220936519856
+    32.058651979637716,
+    55.63942542212263,
+    96.76830975404819
    ]
   }
  },
  "us_nvidia_EF": [
-  14674.04240463357,
-  16487.838762956955,
-  18428.649532044124
+  14466.318644978488,
+  16276.940822690427,
+  18199.329496876187
  ],
  "us_custom_EF": [
-  5622.232521945516,
-  7846.435998914206,
-  11276.583311164784
+  5613.941768047094,
+  7844.906613482424,
+  11280.671901326456
  ],
  "domestic_units_k": [
-  2662.006612308356,
-  3028.5464218227507,
-  3492.3380352717872
+  2364.7650946751414,
+  2746.6944976188806,
+  3208.942169911549
  ],
  "domestic_share_EF": [
-  0.4933466509682866,
-  0.6066970809001773,
-  0.6822373992760032
+  0.4994969118102142,
+  0.5905867113768835,
+  0.664274986430778
  ],
  "days_llama_all_us": [
-  0.044275332382538064,
-  0.051348137643003125,
-  0.058701458339514075
+  0.04462052641673425,
+  0.051787024849258075,
+  0.05926219987921592
  ],
  "days_llama_all_cn": [
-  0.527478300694638,
-  0.6523093176309152,
-  0.7661283580020222
+  0.5873590500656694,
+  0.7042612934717005,
+  0.8296256938836091
  ],
  "days_llama_one_us": [
-  0.8316259198670135,
-  1.0175686834823117,
-  1.3753766876520743
+  0.8517461234768942,
+  1.11647310462507,
+  3.2197048868565243
  ],
  "days_llama_one_cn": [
-  14.023682295047676,
-  33.437107484533556,
-  56.09443080230894
+  38.20587344853352,
+  53.099503686944345,
+  76.63757972600168
  ],
  "sensitivity": {
   "china_units": [
    [
-    0.38,
+    0.37,
+    "share of China-booked and Chinese-made chips inside the mainland",
+    "A"
+   ],
+   [
+    0.37,
+    "T1 packages per stated Ascend unit",
+    "A; H01 does not define its unit"
+   ],
+   [
+    0.33,
     "Ascend 2025, k",
     "A, between R H03 (300 sets by Sep) and R H04 (US official: at most 200k)"
    ],
    [
-    0.34,
-    "diverted hardware to Oct 2026, B$",
-    "A sized from R T01-T09"
-   ],
-   [
-    -0.34,
+    -0.31,
     "retirement per year",
     "A"
    ],
    [
-    0.31,
+    0.29,
     "Hygon DCU T1, k",
     "A; 100k-card system on record R C02"
    ],
    [
-    0.26,
-    "T1 share of Ascend units",
-    "A"
-   ],
-   [
-    0.22,
+    0.21,
     "four smaller makers, k",
     "R D rows to 2025; 2026 from revenue"
    ],
    [
-    -0.22,
-    "H20 price to NVIDIA, k$",
-    "R P02"
-   ],
-   [
-    0.22,
-    "Ascend 2024, k",
-    "A"
-   ],
-   [
-    0.21,
+    0.2,
     "Zhenwu May-Oct 2026, k",
     "A"
    ],
    [
-    -0.17,
+    -0.2,
+    "H20 price to NVIDIA, k$",
+    "R P02"
+   ],
+   [
+    -0.19,
     "diverted price per GPU with server, k$",
     "R E018 E033 E034"
    ],
    [
-    0.17,
-    "Kunlunxin P800, k",
-    "A; 32k cluster on record"
-   ],
-   [
-    0.12,
-    "H20 share of China data-centre revenue FY25",
-    "A"
-   ]
-  ],
-  "china_EF": [
-   [
-    0.65,
-    "diverted hardware to Oct 2026, B$",
-    "A sized from R T01-T09"
-   ],
-   [
-    -0.31,
-    "diverted price per GPU with server, k$",
-    "R E018 E033 E034"
-   ],
-   [
-    0.29,
-    "Ascend 2025, k",
-    "A, between R H03 (300 sets by Sep) and R H04 (US official: at most 200k)"
-   ],
-   [
-    0.21,
-    "mean FP16 PF Zhenwu",
-    "A, vendor gives none"
-   ],
-   [
-    0.2,
-    "T1 share of Ascend units",
-    "A"
-   ],
-   [
-    -0.18,
-    "retirement per year",
+    0.19,
+    "Ascend 2024, k",
     "A"
    ],
    [
     0.16,
+    "AI share of the unexplained customs excess",
+    "A"
+   ],
+   [
+    0.16,
+    "Kunlunxin P800, k",
+    "A; 32k cluster on record"
+   ]
+  ],
+  "china_EF": [
+   [
+    -0.43,
+    "diverted price per GPU with server, k$",
+    "R E018 E033 E034"
+   ],
+   [
+    0.37,
+    "AI share of the unexplained customs excess",
+    "A"
+   ],
+   [
+    0.32,
+    "T1 packages per stated Ascend unit",
+    "A; H01 does not define its unit"
+   ],
+   [
+    0.28,
+    "Ascend 2025, k",
+    "A, between R H03 (300 sets by Sep) and R H04 (US official: at most 200k)"
+   ],
+   [
+    0.24,
+    "share of China-booked and Chinese-made chips inside the mainland",
+    "A"
+   ],
+   [
+    0.22,
+    "diverted hardware Jan-Oct 2026, B$",
+    "A; no customs data for 2026"
+   ],
+   [
+    0.2,
+    "mean FP16 PF Zhenwu",
+    "A, vendor gives none"
+   ],
+   [
+    -0.19,
+    "retirement per year",
+    "A"
+   ],
+   [
+    0.19,
     "their mean FP16 PF",
     "A"
    ],
@@ -435,38 +470,33 @@
     0.12,
     "mean FP16 PF Cambricon",
     "A"
-   ],
-   [
-    0.12,
-    "Ascend 2024, k",
-    "A"
-   ],
-   [
-    0.09,
-    "Kunlunxin P800, k",
-    "A; 32k cluster on record"
    ]
   ],
   "M1": [
    [
-    -0.53,
-    "diverted hardware to Oct 2026, B$",
-    "A sized from R T01-T09"
-   ],
-   [
-    -0.39,
+    -0.41,
     "Broadcom revenue per TPU, k$",
     "A"
    ],
    [
-    0.28,
+    0.34,
+    "diverted price per GPU with server, k$",
+    "R E018 E033 E034"
+   ],
+   [
+    -0.29,
+    "AI share of the unexplained customs excess",
+    "A"
+   ],
+   [
+    0.29,
     "share of NVIDIA ex-China units inside the US",
     "A from R U066-U070, N10"
    ],
    [
-    0.26,
-    "diverted price per GPU with server, k$",
-    "R E018 E033 E034"
+    -0.25,
+    "T1 packages per stated Ascend unit",
+    "A; H01 does not define its unit"
    ],
    [
     -0.22,
@@ -474,9 +504,19 @@
     "A, between R H03 (300 sets by Sep) and R H04 (US official: at most 200k)"
    ],
    [
-    0.2,
+    0.22,
     "mean BF16 PF per TPU",
     "A from R U041-U045"
+   ],
+   [
+    -0.19,
+    "share of China-booked and Chinese-made chips inside the mainland",
+    "A"
+   ],
+   [
+    -0.17,
+    "diverted hardware Jan-Oct 2026, B$",
+    "A; no customs data for 2026"
    ],
    [
     -0.16,
@@ -484,71 +524,46 @@
     "A, vendor gives none"
    ],
    [
-    -0.16,
-    "T1 share of Ascend units",
+    -0.15,
+    "their mean FP16 PF",
     "A"
    ],
    [
     -0.14,
     "Blackwell compute revenue per package, k$",
     "A, fits R G01"
-   ],
-   [
-    -0.13,
-    "their mean FP16 PF",
-    "A"
-   ],
-   [
-    -0.12,
-    "Hygon DCU T1, k",
-    "A; 100k-card system on record R C02"
-   ],
-   [
-    -0.12,
-    "mean FP16 PF 2026",
-    "A from R S11"
    ]
   ],
   "M2": [
    [
-    -0.89,
-    "other Chinese cluster (Ascend or NVIDIA), EF",
-    "A; no record states one"
-   ],
-   [
-    0.31,
-    "share of Colossus 2 usable as one run",
-    "A"
-   ],
-   [
-    0.12,
-    "GB300 third block running by 31 Oct",
-    "R C01"
-   ],
-   [
-    -0.1,
+    -0.38,
     "FP16 PF per card, Sugon 8000",
     "A; vendor gives none"
    ],
    [
-    -0.09,
+    -0.34,
     "share usable as one run (CN)",
     "A"
    ],
    [
-    0.01,
-    "diverted price per GPU with server, k$",
-    "R E018 E033 E034"
-   ],
-   [
-    -0.0,
-    "T1 share of Ascend units",
+    0.34,
+    "share of Colossus 2 usable as one run",
     "A"
    ],
    [
+    0.11,
+    "GB300 third block running by 31 Oct",
+    "R C01"
+   ],
+   [
     -0.0,
-    "Google share of that",
+    "share of last quarter installed",
     "A"
+   ],
+   [
+    0.0,
+    "share of licensed H200 inside mainland",
+    "A, press says most must stay outside"
    ],
    [
     0.0,
@@ -557,26 +572,36 @@
    ],
    [
     -0.0,
-    "Ascend 2025, k",
-    "A, between R H03 (300 sets by Sep) and R H04 (US official: at most 200k)"
-   ],
-   [
-    -0.0,
-    "H20 share of China data-centre revenue FY25",
+    "mean FP16 PF abroad",
     "A"
    ],
    [
+    -0.0,
+    "mean FP16 PF 2026",
+    "A from R S11"
+   ],
+   [
     0.0,
-    "Ascend to 2023, k",
+    "share of Google and AWS chips in the US",
+    "R U067 U070"
+   ],
+   [
+    -0.0,
+    "H20 price to NVIDIA, k$",
+    "R P02"
+   ],
+   [
+    0.0,
+    "Broadcom revenue per TPU, k$",
     "A"
    ]
   ]
  },
  "assumption_share_of_top_variance": {
-  "china_units": 0.84,
-  "china_EF": 0.88,
-  "M1": 0.92,
-  "M2": 0.98
+  "china_units": 0.85,
+  "china_EF": 0.76,
+  "M1": 0.85,
+  "M2": 0.97
  },
  "inputs": {
   "retirement per year": {
@@ -598,10 +623,10 @@
    "basis": "A"
   },
   "China share of data-centre revenue FY21-22": {
-   "low": 0.17,
-   "high": 0.25,
+   "low": 0.15,
+   "high": 0.26,
    "form": "triangular mode 0.21",
-   "basis": "R N03"
+   "basis": "A; R N03 covers FY23-24 only"
   },
   "A100/A800 price to NVIDIA, k$": {
    "low": 8.5,
@@ -609,10 +634,10 @@
    "form": "triangular mode 10.5",
    "basis": "R P01 for A800"
   },
-  "T1 share of China data-centre revenue FY24": {
-   "low": 0.7,
-   "high": 0.92,
-   "form": "triangular mode 0.82",
+  "T1 chip share of China data-centre revenue FY24, networking out": {
+   "low": 0.6,
+   "high": 0.88,
+   "form": "triangular mode 0.75",
    "basis": "A"
   },
   "A800+A100 share of that": {
@@ -675,15 +700,27 @@
    "form": "triangular mode 0.25",
    "basis": "A"
   },
-  "diverted hardware to Oct 2026, B$": {
-   "low": 5.5,
-   "high": 26,
+  "customs value over NVIDIA price for legal chips": {
+   "low": 1,
+   "high": 1.4,
+   "form": "triangular mode 1.15",
+   "basis": "A"
+  },
+  "AI share of the unexplained customs excess": {
+   "low": 0.08,
+   "high": 0.85,
+   "form": "triangular mode 0.4",
+   "basis": "A"
+  },
+  "diverted hardware Jan-Oct 2026, B$": {
+   "low": 0.8,
+   "high": 7,
    "form": "lognormal 10/90",
-   "basis": "A sized from R T01-T09"
+   "basis": "A; no customs data for 2026"
   },
   "diverted price per GPU with server, k$": {
    "low": 35,
-   "high": 75,
+   "high": 83,
    "form": "lognormal 10/90",
    "basis": "R E018 E033 E034"
   },
@@ -705,11 +742,11 @@
    "form": "triangular mode 0.79",
    "basis": "A"
   },
-  "T1 share of Ascend units": {
-   "low": 0.65,
+  "T1 packages per stated Ascend unit": {
+   "low": 0.5,
    "high": 1,
-   "form": "triangular mode 0.87",
-   "basis": "A"
+   "form": "triangular mode 0.85",
+   "basis": "A; H01 does not define its unit"
   },
   "Ascend 2025, k": {
    "low": 220,
@@ -754,7 +791,7 @@
    "basis": "A"
   },
   "mean FP16 PF Zhenwu": {
-   "low": 0.11,
+   "low": 0.125,
    "high": 0.32,
    "form": "lognormal 10/90",
    "basis": "A, vendor gives none"
@@ -802,22 +839,28 @@
    "basis": "R D rows to 2025; 2026 from revenue"
   },
   "mean FP16 PF small makers": {
-   "low": 0.1,
+   "low": 0.125,
    "high": 0.4,
    "form": "triangular mode 0.2",
    "basis": "A"
   },
   "China model error (missed channels, bias)": {
-   "low": 0.8,
-   "high": 1.45,
+   "low": 0.72,
+   "high": 1.39,
    "form": "lognormal 10/90",
-   "basis": "A, PREREG amendment 7"
+   "basis": "A, PREREG amendment 8"
   },
   "US model error": {
    "low": 0.8,
    "high": 1.25,
    "form": "lognormal 10/90",
    "basis": "A, PREREG amendment 7"
+  },
+  "share of China-booked and Chinese-made chips inside the mainland": {
+   "low": 0.85,
+   "high": 1,
+   "form": "triangular mode 0.95",
+   "basis": "A"
   },
   "Chinese-controlled abroad, k GPUs": {
    "low": 90,
@@ -844,9 +887,9 @@
    "basis": "A from R N10"
   },
   "Hopper units, stated 4 M, scope": {
-   "low": 0.9,
-   "high": 1.1,
-   "form": "triangular mode 1",
+   "low": 0.7,
+   "high": 1.05,
+   "form": "triangular mode 0.95",
    "basis": "R G01"
   },
   "A100 ex China, k": {
@@ -963,11 +1006,11 @@
    "form": "triangular mode 0.8",
    "basis": "A"
   },
-  "other Chinese cluster (Ascend or NVIDIA), EF": {
+  "unrecorded larger Chinese cluster, EF": {
    "low": 15,
    "high": 90,
    "form": "lognormal 10/90",
-   "basis": "A; no record states one"
+   "basis": "A; scenario only, no record states one"
   }
  }
 }
