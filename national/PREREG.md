@@ -1,0 +1,70 @@
+# PREREG: China's AI chips, compute, and the US multiplier
+Written 2026-12-28, committed before any data search. Changes after this commit go into the AMENDMENTS section with time and reason.
+
+## 0. How blind this is
+The analyst is a language model whose training data contains published estimates of this very number (Epoch AI, SemiAnalysis, CNAS and others). It cannot unlearn them. What can be controlled: no such estimate is opened before the freeze tag `freeze-v1`; every input to our number has a ledger row with a URL; SOURCES-OPENED.log shows the order with times; an estimate met by accident is logged with the word CONTAMINATION.
+
+## 1. Date and places
+- As-of date: **31 October 2026**, both countries (latest quarter end with filings expected on both sides). Later evidence is used only for what existed on that date.
+- CN-M: chips physically in mainland China (headline). CN-HK: Hong Kong. CN-ABROAD: owned or leased long-term by Chinese-headquartered firms outside China. CN-RENT: hours rented from foreign clouds (not a stock; reported in words only unless a contract states units).
+- "Chinese-controlled worldwide" = CN-M + CN-HK + CN-ABROAD. US = chips physically in the United States, whoever owns them. "US-controlled worldwide" is given beside it, as the partner of the second Chinese line.
+
+## 2. Tiers (never added without conversion)
+- T1 training-class: data-centre accelerator with HBM and TPP >= 2,000 (A100, A800, H100, H800, H20, H200, B200, B300, GB200/300; MI2xx/3xx; Gaudi 2/3; Ascend 910 family and 950 family; Kunlun P800; MLU590/690; TPU v4 and later; Trainium; others that meet the rule).
+- T2 data-centre, other: no HBM or TPP < 2,000 (V100, T4, L4, L2, L20, A10, A30, P40; Ascend 310; MLU270/370; Hygon DCU if below the line; Kunlun 1/2 ...).
+- T3 workstation cards. T4 consumer cards with >= 8 GB from the RTX 20 generation on.
+The headline COUNT and the headline COMPUTE are T1. T2 to T4 are own lines, with their H100-equivalents.
+Unit = one accelerator package as the vendor sells it (Ascend 910C with two dies = 1 unit; GB200 NVL72 = 72 units; TPU = 1 chip). Dies are noted.
+
+## 3. Three counts, never mixed
+1. PROVEN. P-a: unique hardware identifier (UUID, serial) in a public record that ties the board to a place or a Chinese operator. P-b: a stated number of units in an official act (court file, customs/seizure act, acceptance or award of a public tender, sworn filing) for a specific delivery. P-a and P-b are given apart. Offers, plans and press are not PROVEN. Awarded but not shown delivered = "awarded".
+2. DOCUMENTED. Volumes stated by a seller, buyer or authority over its own business (annual report, prospectus, customs statistics, ministry), overlap-handled by the matrix below. Units derived by dividing money by price are DOCUMENTED-DERIVED and labelled.
+3. ESTIMATE. Installed and working on the as-of date: median and 80 % interval (10th to 90th percentile) from a Monte Carlo.
+
+### Which count each chip can reach
+| chip | P-a | P-b | documented | estimate rests on |
+|---|---|---|---|---|
+| A100 A800 H100 H800 | yes, UUIDs in issues | court files, tenders | NVIDIA China revenue (money, not units) | revenue / price |
+| H20 | UUIDs possible | tenders, NVIDIA filings (charge, sales) | NVIDIA quarterly sentences | filing / price |
+| H200 after Jan 2026 rule changes | UUIDs possible (disguised names) | licences, filings if stated | NVIDIA quarterly sentences | filing plus smuggling |
+| B200 B300 GB200 GB300 | UUIDs (90 B300 known) | court files | none expected, no legal sale | smuggling estimate, mostly assumption |
+| AMD, Intel | hardly | hardly | filings: China revenue, MI308 charge | revenue / price |
+| Ascend 910B/C, 950 | no public identifier known; may be ZERO | tenders | company statements, tenders | supply side (wafers, HBM) and buyers |
+| Cambricon, Hygon, Moore Threads, Biren, Enflame, Kunlunxin, MetaX | expected ZERO | tenders | prospectuses, annual reports (sometimes units) | revenue / price or units sold |
+| T-Head | ZERO expected | hardly | press | assumption |
+| consumer, workstation | not useful | no | market reports | shipments x share |
+A cell that turns out empty is reported as empty, not filled by inference.
+
+## 4. Estimator
+- Only **one level is ever added up: units entering the country (or made in it), by chip family.** Everything seen later in a chip's life (server sales, tenders, operator totals, provincial EFLOPS, megawatts, papers, UUIDs) is a CHECK on that sum and is never added to it.
+- Each family has one PRIMARY estimator, named before it is computed (table above, last column). An independent second route is a CROSS-CHECK. If the medians differ by a factor above 2, the estimate becomes an equal-weight mixture of both routes; otherwise the primary stands. No other averaging.
+- Uncertain inputs are lognormal or triangular with stated 10/90 points, each with a ledger row or the word ASSUMPTION. Shared inputs (exchange rate, retirement, price level) are drawn once per simulation, so errors correlate. 200,000 draws, fixed seed.
+- Smuggled units are their own family, never hidden inside another. Interval at least a factor of 4 wide unless records pin it.
+- Installed and working = cumulative units x survival. Survival = exp(-r x age); r 3 to 12 % a year (ASSUMPTION unless a source is found). Units delivered in the last quarter: 50 to 100 % installed.
+- If over half of the final variance or of the median comes from ASSUMPTION inputs, ANSWER.md says "rests more on assumptions than on records".
+
+## 5. Compute
+- FLOP/s = vendor's dense FP16 (BF16) peak per unit. Sparse figures are never used. FP8, INT8 and FP4 only as labelled extras.
+- H100e (TPP): FP16 x 16 / (H100 FP16 x 16), the plain ratio. H100e (bandwidth-aware): geometric mean of the FP16 ratio and the memory-bandwidth ratio. Memory bandwidth alone is shown as the extreme.
+- Official "EFLOPS" are copied only together with their stated precision and scope; if either is missing, the row is marked "precision not stated" and used for nothing but a rough upper check.
+
+## 6. Multiplier
+- M1 = US FP16 in T1 / CN-M FP16 in T1, same date, same code. M1w = US-controlled / Chinese-controlled worldwide.
+- M2 = FP16 of the largest single cluster usable for one run, US / China. A cluster counts if a first-hand source (operator, vendor, filing, permit) says it is operating; one network domain or one site. Announced capacity does not count.
+- Headline sentence: "The US could train the same model about N times faster", N = median, with its 80 % interval, first without corrections. Corrections (utilisation, software, interconnect, share available for training, power) in their own table, each with source or "assumption".
+- Days: Llama 3.1 405B with the training FLOPs its paper states, and one Chinese run with stated GPU-hours. days = FLOPs / (units x FP16 x utilisation x 86,400).
+
+## 7. US side, same method
+Supply by family entering the US: NVIDIA data-centre revenue by period and geography (10-K/10-Q) x share compute x US-located share / price; AMD the same; Google TPU, AWS Trainium, Microsoft Maia, Meta MTIA from filings of the operator and of the design partner (Broadcom, Marvell), first-hand unit statements. Checks: hyperscaler capital spending, stated fleets, site power. Same survival rate draw as China. No published national total before the freeze.
+
+## 8. What would change our mind
+- Buyer-side totals (operators plus clouds plus provinces, FP16 only, de-duplicated) above the supply-side 90th percentile: the supply side misses a channel; the estimate is reopened.
+- Trade records show accelerator-class imports in quarters when filings show no legal sale, above the smuggling 90th percentile: smuggling raised.
+- Stated power of all known AI sites below what the 10th percentile needs: lowered.
+- Capture-recapture: only used if a sample comes from one defined pool. Public issue trackers are not a random draw; no national extrapolation from them.
+
+## 9. Blinding and freeze
+Order: stage 2 and 3 fill the ledger, `src/estimate.py` gives A, B, C, tag `freeze-v1`. Only then method 11 (published estimates) is opened, the difference explained, and nothing in the frozen inputs is changed because of it. A correction of a plain error found that way is allowed only with its own CHANGELOG line and both numbers kept.
+
+## AMENDMENTS
+(none)
