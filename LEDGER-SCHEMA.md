@@ -1,0 +1,3 @@
+# LEDGER.csv columns
+id | side (CN/US/BOTH) | count_type (PROVEN-a, PROVEN-b, AWARDED, DOCUMENTED, DERIVED, SPEC, PRICE, PARAM, CHECK, METHOD11) | stage (S0..S6) | chip | tier | place (CN-M, CN-HK, CN-ABROAD, US, WORLD ...) | value | unit | date (period the value describes) | counts_what (exactly what is counted) | url | accessed | quote (short, original language) | method (01..11) | overlaps (ids or stage rule) | confidence (high/med/low + reason) | sourcing (first-hand, official, named press, unnamed sources)
+A row needs an opened URL (in SOURCES-OPENED.log). Rows are only added; a wrong row gets confidence "WITHDRAWN: reason".

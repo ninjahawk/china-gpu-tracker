@@ -1,0 +1,4 @@
+raw/
+extracts/
+__pycache__/
+*.pyc
