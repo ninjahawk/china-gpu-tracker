@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Main ledger rows. Each quote is looked up in the fetched text; the build stops if one is missing. Merges the part files into LEDGER.csv."""
+import csv,re,os,sys
+os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
+COL='id,side,count_type,stage,chip,tier,place,value,unit,date,counts_what,url,accessed,quote,method,overlaps,confidence,sourcing'.split(',')
+LOG={}
+for l in open('SOURCES-OPENED.log'):
+    p=l.rstrip('\n').split('\t')
+    if len(p)>4: LOG[p[3]]=p[4]
+rows=[]
+def r(id,side,ct,st,chip,tier,place,val,unit,date,what,src,quote,m,ov='',conf='high',sou='first-hand'):
+    n=lambda s: re.sub(r'[\s|]+','',s)
+    t=n(open(f'extracts/{src}.txt',errors='replace').read())
+    for q in quote.split(' ... '):
+        if n(q) not in t: print('MISSING',id,src,q[:80]); global bad; bad=1
+    rows.append(dict(zip(COL,[id,side,ct,st,chip,tier,place,val,unit,date,what,LOG.get(src,'?'),'2026-12-28',quote,m,ov,conf,sou])))
+bad=0
+F='DOCUMENTED'
+r('N01','CN',F,'S1','NVIDIA, all products','T1-T4','CN-M+CN-HK',17108,'M USD','FY2025 (Feb 2024-Jan 2025)','revenue billed to China incl. Hong Kong','nvda-20250126','China (including Hong Kong) | 17,108','03','S1: contains H20')
+r('N02','CN',F,'S1','NVIDIA, all products','T1-T4','CN-M+CN-HK',10306,'M USD','FY2024','revenue billed to China incl. Hong Kong','nvda-20240128','China (including Hong Kong) | 10,306','03','contains A800 H800')
+r('N03','CN',F,'S1','NVIDIA data centre','T1-T2','CN-M+CN-HK','19 % (FY2023), 14 % (FY2024)','share','FY2023, FY2024','China share of data-centre revenue','nvda-20240128','from 19% in fiscal year 2023 to 14% in fiscal year 2024','03','part of N02')
+r('N04','CN',F,'S1','NVIDIA H20 under licence','T1','CN-M+CN-HK',60,'M USD','Aug 2025-Jan 2026','H20 revenue under US licences','nvda-20260125','approximately $60 million in H20 revenue','03')
+r('N05','WORLD',F,'S1','NVIDIA compute','T1-T2','WORLD',162361,'M USD','FY2026','data-centre compute revenue','nvda-20260125','Compute | 162,361','03')
+r('N06','WORLD',F,'S1','NVIDIA data centre','T1-T2','WORLD',271879,'M USD','FY2027 first nine months','data-centre revenue','nvda-20261025','271,879','03')
+r('N07','CN',F,'S1','NVIDIA Hopper (H200)','T1','CN-M+CN-HK',2400,'M USD','quarter to 25 Oct 2026','Hopper data-centre revenue to China','nvda-20261025','Data Center Hopper products revenue to China during the quarter was $2.4 billion','03')
+r('N08','CN',F,'S1','NVIDIA H200','T1','CN-M+CN-HK','under 890','M USD','quarter to 26 Jul 2026','H200 shipments under licence, stated as under 1 % of data-centre revenue','nvda-20260726','Those shipments account for less than 1% of Data Center revenue','03')
+r('N09','CN','CHECK','S1','NVIDIA, all products','T1-T4','CN HQ, worldwide',11050,'M USD','quarter to 25 Oct 2026','revenue from customers with headquarters in China: includes a large OEM that sells worldwide, so NOT China demand','nvda-20261025','China (including Hong Kong) is comprised of a large OEM','03','never used as China sales')
+r('N10','US',F,'S1','NVIDIA data centre','T1-T2','US+Europe','76','% of data-centre revenue from Taiwan-headquartered customers','FY2026','end customers in the US and Europe','nvda-20260125','we estimate 76% of Data Center revenue from Taiwan-headquartered customers was attributed to end customers based in the United States and Europe','03')
+r('N11','CN',F,'S1','NVIDIA H20','T1','CN',4500,'M USD','quarter to Apr 2025','charge for H20 that could not be shipped (not units in China)','nvda-20260125','we incurred a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20','03')
+r('N12','CN',F,'S1','NVIDIA H20','T1','WORLD',4000,'M USD','May-Jul 2025 vs Feb-Apr 2025','fall in H20 sales','nvda-20250727','driven by a $4.0 billion reduction in H20 sales','03')
+r('P01','CN','PRICE','S4','A800','T1','CN-M',10000,'USD per unit','2023','order of 1 B$ for about 100,000 A800','a800order','orders worth $1 billion to acquire about 100,000 A800 processors','05','inside N02','med: unnamed sources via FT','unnamed sources')
+r('P02','CN','PRICE','S4','H20','T1','CN-M',100000,'CNY per unit','May 2024','distributor price of H20; 910B over 120,000','h20p2','approximately 100,000 yuan per unit','05','','med','named press, unnamed sources')
+r('G01','WORLD',F,'S1','NVIDIA Hopper; Blackwell','T1','WORLD ex China','4,000,000 Hopper; 6,000,000 Blackwell counted as two GPUs per package','units','to Oct 2025','cumulative units stated by the CEO','np-gtc','with Hopper, Nvida sold four million GPUs ... already shipped 6 million of the Blackwells','03','S1 of N05','med: scope read from a trade press report','named press, CEO statement')
+r('H01','CN',F,'S1','Ascend, all models','T1-T2','WORLD, mostly CN-M','over 1,000,000','units','2026 (statement 12 Dec 2026)','shipments of Ascend; model mix and unit not defined','hw-xu26','2026年昇腾出货量超过百万','03','contains H02','med: unit undefined, period ends after the as-of date')
+r('H02','CN',F,'S5','Ascend 910C','T1','WORLD, mostly CN-M','over 384,000 if every set is full (1,000 sets x up to 384)','units','to 17 Sep 2026','Ascend 910C supernodes deployed','tn-960','more than 1,000 Ascend 910C supernodes have been deployed','05','inside H01 and 2025','med: sets may be smaller than 384')
+r('H03','CN',F,'S5','Ascend 910C','T1','WORLD, mostly CN-M','over 300 sets','sets of up to 384','to 18 Sep 2025','supernodes deployed','hw-xu25',"we've deployed more than 300 Atlas 900 A3 SuperPoDs",'05','inside H02')
+r('H05','CN',F,'S5','Ascend 910C','T1','WORLD, mostly CN-M','over 750 sets','sets of up to 384','to Jul 2026','supernodes deployed','hw-950sp','昇腾384超节点已在全球部署750+套','05','inside H02')
+r('S11','BOTH','SPEC','','Ascend 910C','T1','',781,'TFLOP/s FP16 per unit','','300 PFLOPS over 384 chips','hw-xu25','packs up to 384 Ascend 910C chips ... delivering up to 300 PFLOPS','03')
+r('S12','BOTH','SPEC','','Ascend 950','T1','','1 PFLOPS FP8 (FP16 not stated)','per unit','','low-precision peak','hw-xu25','deliver 1 PFLOPS in FP8','03')
+r('T-H1','CN',F,'S1','T-Head Zhenwu','T1','mostly CN-M',560000,'units','to Apr/May 2026','cumulative shipments','thead56b','真武系列芯片已累计出货56万片','03','Alibaba own use and sales','med: model mix and FP16 not stated')
+r('C02','CN',F,'S5','Sugon 8000, domestic cards','T1','CN-M',100000,'cards','Jul 2026','first all-domestic 100,000-card system, in operation in Zhengzhou','sugon100k','全国产10万卡人工智能超集群——曙光8000正式落成投用','07','','med: FP16 not stated','official press')
+r('C01','US',F,'S5','GB200, GB300','T1','US','110,000 GB200 + 440,000 GB300','units','25 Sep 2026','Colossus 2 running, plus 220,000 GB300 stated for the week after','toms-xai','Colossus 2 is 110k GB200 and 440k GB300','07','inside NVIDIA revenue','med: statement by the owner on X; prospectus of June confirms 110,000 GB200 and the first 110,000 GB300')
+r('M01','CN','CHECK','S5','all intelligent computing','T1-T4','CN-M',2592,'EFLOP/s, precision not stated','30 Sep 2026','national intelligent computing capacity','miit-sep','截至9月底，我国智能算力规模达2592EFLOPS','06','contains every chip in CN-M data centres','med: scope not published in detail','official')
+r('M02','CN','CHECK','S5','all intelligent computing','T1-T4','CN-M',2185,'EFLOP/s FP16','30 Jun 2026','national intelligent computing capacity','miit-jun','我国智能算力规模达2185EFLOPS（FP16）','06','inside M01','med','official')
+r('M03','CN','CHECK','S5','China Mobile','T1-T4','CN-M',112.7,'EFLOP/s FP16','30 Jun 2026','operator total','op-2026','智算总规模达11.27万PFLOPS(FP16)','06','inside M02','med','trade press citing the report')
+r('B01','CN','AWARDED','S4','Ascend supernode cards','T1','CN-M',52160,'cards','16 Dec 2026 (after the as-of date)','China Mobile second supernode tender, about 510,900 CNY per card','cm-266','此次集采合计52160卡','05','inside H01 or 2027','high','named press on the public notice')
+r('B02','CN','AWARDED','S4','Ascend supernode cards','T1','CN-M',20480,'cards','Oct 2026','China Mobile first supernode tender','cm-266','较第一批20480卡','05','inside H01 or 2027','high','named press on the public notice')
+r('B03','CN','AWARDED','S4','Ascend servers','T1','CN-M',5705,'servers','2026','China Telecom supernode N series, all to Ascend partners','op-2026','智算超节点N系列5705台','05','inside H01 or 2027','med','trade press')
+r('X01','CN','CHECK','S1','Blackwell','T1','CN-ABROAD',7.5,'B USD','to 2026','chips one Singapore firm supplied to data centres in Southeast Asia that Chinese firms use','crs','$7.5 billion worth of Blackwell chips to data centers in Southeast Asia accessed by PRC firms','08','same as E027','med','CRS report citing press')
+r('S01','BOTH','SPEC','','A100','T1','',312,'TFLOP/s FP16 dense','','','sp-a100','312 TFLOPS | 624 TFLOPS*','03')
+r('S02','BOTH','SPEC','','H100, H800','T1','',989.5,'TFLOP/s FP16 dense','','half of the 1,979 stated with sparsity','sp-h100','1,979 teraFLOPS','03')
+r('S03','BOTH','SPEC','','H200','T1','',989.5,'TFLOP/s FP16 dense','','half of the 1,979 stated with sparsity; 4.8 TB/s','sp-h200','1,979 TFLOPS','03')
+r('S04','BOTH','SPEC','','B200, GB200','T1','',2500,'TFLOP/s FP16 dense per GPU','','360 PFLOPS sparse over 72 GPUs, halved','sp-gb200','360 PFLOPS ... Dense is one-half sparse spec shown','03')
+r('S05','BOTH','SPEC','','GB300','T1','',2500,'TFLOP/s FP16 dense per GPU','','360 PFLOPS sparse over 72 GPUs, halved','sp-gb300','360 PFLOPS','03')
+r('S06','BOTH','SPEC','','Rubin','T1','',4000,'TFLOP/s FP16 dense per GPU','','22 TB/s','sp-vr2','| FP16/BF16² | 288 PFLOPS | 8 PFLOPS | 4 PFLOPS |','03')
+r('S07','BOTH','SPEC','','MI300X','T1','',1300,'TFLOP/s FP16 dense','','','sp-mi300','1.3 PFLOPs','03')
+r('S08','BOTH','SPEC','','MI355X','T1','',2500,'TFLOP/s FP16 dense','','','sp-mi355','2.5 PFLOPs','03')
+# customs rows straight from data/trade.csv
+T=list(csv.DictReader(open('data/trade.csv'))); PN={'490':'Taiwan','458':'Malaysia','484':'Mexico'}
+i=0
+for y in range(2020,2026):
+    for p,h in(('490','847180'),('490','847150'),('458','847150'),('484','847180')):
+        for t in T:
+            if t['series']=='CN imports by partner' and t['period']==str(y) and t['partner']==p and t['hs6']==h and float(t['value_usd'])>5e7:
+                i+=1; v=float(t['value_usd']); q=float(t['qty'] or 0)
+                rows.append(dict(zip(COL,[f'T{i:02d}','CN','DOCUMENTED','S2',f'HS {h[:4]}.{h[4:]}','T1-T4','CN-M',round(v/1e6,1),'M USD',str(y),f'China imports, origin {PN[p]}'+(f'; {q:,.0f} units, {v/q:,.0f} USD per unit' if q else ''),f'https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period={y}&cmdCode={h}&flowCode=M&partnerCode={p}','2026-12-28',f"primaryValue {t['value_usd']}, qty {t['qty']}",'02','S2: contains N rows and diverted hardware','high for the value, low for what is inside','official'])))
+import collections
+c=collections.Counter(u['device'] for u in csv.DictReader(open('data/uuid_census.csv')) if u['china_only_model']=='1')
+for k,(d,n) in enumerate(sorted(c.items())): rows.append(dict(zip(COL,[f'I{k+1:02d}','CN','PROVEN-a','S6',d,'T1','China-market model, place not shown',n,'distinct board UUIDs','to Dec 2026','boards of a model sold only into China, by UUID in public GitHub posts','https://api.github.com/search/issues (queries in data/uuid_census_queries.json)','2026-12-28','see data/uuid_census.csv','01','UUIDs de-duplicated','high for distinct boards','first-hand logs'])))
+rows.append(dict(zip(COL,['I10','CN','PROVEN-a','S6','B300 (reports as L20D)','T1','48 located in CN-M, 42 not located',90,'distinct board UUIDs','Oct 2026','boards in a public benchmark record of one company','https://github.com/ninjahawk/china-gpu-tracker','2026-12-28','At least 90 physically distinct NVIDIA B300 GPUs','01','UUIDs de-duplicated','high','own census'])))
+rows.append(dict(zip(COL,['I11','CN','PROVEN-a','S6','H200 (reports as H20D, H20Z, L20X)','T1','not located',13,'distinct board UUIDs','to Dec 2026','boards under China-market names in public issues','https://github.com/ninjahawk/china-gpu-tracker','2026-12-28','results by GPU class, H200 row','01','UUIDs de-duplicated','high','own census'])))
+if bad: sys.exit('quotes missing, ledger not written')
+for f in('ledger_domestic.csv','ledger_us_enf.csv'): rows+=list(csv.DictReader(open(f)))
+ids=[x['id'] for x in rows]; assert len(ids)==len(set(ids)),[i for i in ids if ids.count(i)>1]
+w=csv.DictWriter(open('LEDGER.csv','w'),COL); w.writeheader(); w.writerows(rows)
+print(len(rows),'rows',collections.Counter(x['count_type'] for x in rows)); print('no url:',[x['id'] for x in rows if not x['url'].startswith('http')][:20])
