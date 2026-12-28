@@ -33,3 +33,366 @@
 2026-12-28 15:20:06	200	e9360bfb6ad2d66c	camb-ar2025	https://static.cninfo.com.cn/finalpage/2026-03-13/1225007336.PDF
 2026-12-28 15:20:08	000		tr-5e44f5	https://cuswebo.trade.gov.tw/FSCE000F/FSCE000F
 2026-12-28 15:20:09	200	87f63aad82dc43fd	camb-ar2024	https://static.cninfo.com.cn/finalpage/2025-04-19/1223155683.PDF
+2026-12-28 15:21:02	200	bc268c9cbefc304f	camb-ar2023	https://static.cninfo.com.cn/finalpage/2024-04-30/1219923837.PDF
+2026-12-28 15:21:04	200	d14fedd06d401ded	camb-ar2022	https://static.cninfo.com.cn/finalpage/2023-04-29/1216711776.PDF
+2026-12-28 15:21:06	-	-	search	Southern District of Florida Tampa A100 H200 export China indictment Nvidia smuggling
+2026-12-28 15:21:06	-	-	search	California ALX Solutions Nvidia chips China indictment Hon Ning Ho
+2026-12-28 15:21:06	-	-	search	Supermicro co-founder indicted smuggling Nvidia servers China 2026
+2026-12-28 15:21:15	200	69bdf67fdab56e21	doj-tampa	https://www.justice.gov/opa/pr/us-citizens-and-chinese-nationals-arrested-exporting-artificial-intelligence-technology
+2026-12-28 15:21:17	298 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2020&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:21:18	-	-	cninfo-api	hisAnnouncement query (several)
+2026-12-28 15:21:19	200	60aeeabba03bce62	camb-ar2021	https://static.cninfo.com.cn/finalpage/2022-05-26/1213501911.PDF
+2026-12-28 15:21:20	-	-	search	justice.gov Central District of California Geng Yang ALX Solutions press release GPUs
+2026-12-28 15:21:20	-	-	search	justice.gov Southern District of New York Liaw Chang Sun Super Micro servers China press release
+2026-12-28 15:21:20	-	-	search	justice.gov indicted smuggling Nvidia GPUs China 2026 export control guilty plea
+2026-12-28 15:21:20	-	-	search	justice.gov NVIDIA GPUs China sentenced export control 2026
+2026-12-28 15:21:22	323 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2021&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:21:27	294 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2022&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:21:27	200	fc1b462746bfd119	camb-q3-2026	https://static.cninfo.com.cn/finalpage/2026-10-24/1225620944.PDF
+2026-12-28 15:21:29	200	983c42361b73ba39	mthreads-prosp	https://static.cninfo.com.cn/finalpage/2025-11-28/1224831699.PDF
+2026-12-28 15:21:31	300 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2023&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:21:33	200	60d23d473f855a48	doj-alx	https://www.justice.gov/opa/pr/two-chinese-nationals-arrested-complaint-alleging-they-illegally-shipped-china-sensitive
+2026-12-28 15:21:35	200	c2558bfbb7d717d8	doj-smci-mar26	https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence
+2026-12-28 15:21:35	292 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2024&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:21:36	200	a4865bc37e8aa923	doj-smci-dec26	https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china
+2026-12-28 15:21:39	200	1cc7bfc42e5436f3	doj-lui	https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china
+2026-12-28 15:21:39	292 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2025&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:21:41	200	c514761e4dc24ea9	doj-chinese-two-us	https://www.justice.gov/opa/pr/chinese-national-and-two-us-citizens-charged-conspiring-smuggle-artificial-intelligence
+2026-12-28 15:21:43	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2026&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:22:45	200	d16d9f20d6e6adaf	metax-prosp	https://static.cninfo.com.cn/finalpage/2025-12-11/1224867078.PDF
+2026-12-28 15:22:47	200	abe3c5f80e80e2b6	hygon-ar2025	https://static.cninfo.com.cn/finalpage/2026-04-08/1225083088.PDF
+2026-12-28 15:22:49	200	38e0177906a20743	hygon-h12026	https://static.cninfo.com.cn/finalpage/2026-08-14/1225472510.PDF
+2026-12-28 15:23:01	-	-	search	Singapore court fraud case servers Malaysia Nvidia Dell Supermicro value
+2026-12-28 15:23:01	-	-	search	Taiwan prosecutors Nvidia chips smuggling China servers 2026
+2026-12-28 15:23:01	-	-	search	Malaysia MITI Nvidia chips diversion China investigation
+2026-12-28 15:23:01	-	-	search	BIS penalty settlement export Nvidia GPU China 2026
+2026-12-28 15:23:01	-	-	search	Chinese customs seized Nvidia H20 chips smuggling
+2026-12-28 15:23:01	-	-	search	House Select Committee letter Nvidia chips smuggled China units
+2026-12-28 15:23:07	200	75b92c7641f06d31	metax-ar2025	https://static.cninfo.com.cn/finalpage/2026-03-27/1225036092.PDF
+2026-12-28 15:23:09	200	ce45a9aa99d7d98a	metax-h12026	https://static.cninfo.com.cn/finalpage/2026-08-31/1225535168.PDF
+2026-12-28 15:23:10	200	126745101ecc82a2	metax-q3-2026	https://static.cninfo.com.cn/finalpage/2026-10-31/1225649991.PDF
+2026-12-28 15:23:12	200	e32ec786d1582742	sg-390m	https://www.malaymail.com/news/singapore/2025/03/13/singapore-prosecutors-say-us-servers-fraud-case-involves-us390m-of-transactions/169451
+2026-12-28 15:23:13	403	9d4c3b25de7cbb2d	sg-fifth	https://www.malaymail.com/amp/news/singapore/2026/11/13/fifth-person-faces-41-charges-in-singapores-nvidia-linked-server-probe/243128
+2026-12-28 15:23:15	200	f92fb65a008ede9a	sg-megaspeed	https://stockanalysis.com/news/singapore-to-charge-megaspeed-criminal-proceeds/
+2026-12-28 15:23:16	200	eef47ce8e686af6b	tw-keelung-aj	https://www.aljazeera.com/economy/2026/8/25/nvidia-supermicro-employees-charged-over-export-of-ai-servers-to-china
+2026-12-28 15:23:18	200	096385b75fd10854	tw-keelung-tnw	https://thenextweb.com/news/taiwan-indicts-nine-ai-server-smuggling
+2026-12-28 15:23:24	-	-	search	Singapore's Investigations into Alice Huang Huang Le and Megaspeed International Pte Ltd MHA
+2026-12-28 15:23:24	-	-	search	Bloomberg Megaspeed imported  billion Nvidia hardware Southeast Asia February 2025
+2026-12-28 15:23:34	200	6e45b5a1923f19e3	mha-huang	https://mothership.sg/2026/11/mha-alice-huang-megaspeed/
+2026-12-28 15:23:35	200	3b32fdbada4fc535	fortune-megaspeed	https://fortune.com/2026/11/11/megaspeed-nvidia-chips-china-singapore-malaysia/
+2026-12-28 15:23:37	200	e6154fa020af8f7a	th-megaspeed	https://www.tomshardware.com/pc-components/gpus/nvidias-biggest-sea-customer-exposes-the-limits-of-us-ai-export-controls
+2026-12-28 15:23:41	-	-	CONTAMINATION tomshardware.com headline links: 'Mass smuggling of up to 1.5 million Nvidia AI GPUs ... analysts claim' (analyst estimate, not opened, not used)
+2026-12-28 15:23:49	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=344&period=2020,2021,2022,2023,2024,2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156
+2026-12-28 15:24:02	200	16224e486b306de6	enflame-prosp	https://static.cninfo.com.cn/finalpage/2026-09-08/1225552227.PDF
+2026-12-28 15:24:03	200	110bbf6d8148fb69	enflame-q3-2026	https://static.cninfo.com.cn/finalpage/2026-10-31/1225650150.PDF
+2026-12-28 15:24:08	-	-	search	DOJ 2026 Nvidia GPUs smuggling charged B200 B300 China arrest
+2026-12-28 15:24:08	-	-	search	Select Committee on the CCP letter Nvidia chips smuggled China figures 2026
+2026-12-28 15:24:08	-	-	search	China customs seized Nvidia chips Shenzhen smuggling H20 2025 customs crackdown
+2026-12-28 15:24:08	-	-	search	Commerce BIS adds Megaspeed Entity List November 2026
+2026-12-28 15:24:08	-	-	search	Malaysia MITI investigation Nvidia servers diverted China 2026
+2026-12-28 15:24:08	-	-	search	Illegal Nvidia Blackwell Ultra B300 GPUs found inside China Telecom network
+2026-12-28 15:24:19	-	-	search	Biren 壁仞 招股章程 hkexnews 06082 prospectus
+2026-12-28 15:24:19	200	60d35ff0265f1e9d	fr-entity-nov26	https://public-inspection.federalregister.gov/2026-23999.pdf
+2026-12-28 15:24:20	200	4c0bb0767515080e	senate-banking-1214	https://www.banking.senate.gov/wp-content/uploads/2026/12/2026.12.14-Letter-to-Commerce-re-Export-Control-Actions.pdf
+2026-12-28 15:24:22	200	d0f66a6724747470	hsc-h200-dec25	https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/select-committee-h200-letter-to-lutnick-december-2025.pdf
+2026-12-28 15:24:23	403	e24237f23fe289db	axios-megaspeed	https://www.axios.com/2026/12/08/nvidia-megaspeed-doj-jensen-huang-charges
+2026-12-28 15:24:27	200	98311ce8489dc666	biren-prosp	https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122200020_c.pdf
+2026-12-28 15:24:32	200	ca03f95cb68b86c2	senate-warren-banks-0323	https://www.banking.senate.gov/imo/media/doc/letter_to_commerce_nvidia_supermicro.pdf
+2026-12-28 15:24:33	-	-	search	House Select Committee letter January 2026 Justice Department December 8 smuggling ring 60 million H100 H200
+2026-12-28 15:24:42	200	7543e7865bb13c5b	letter-diversion-hearing	https://punchbowl.news/wp-content/uploads/Letter-to-Committee-Chairs-Convene-Nvidia-Chip-Diversion-Hearing.pdf
+2026-12-28 15:24:44	200	f2af5af7499ab685	hsc-deepseek-pla	https://chinaselectcommittee.house.gov/media/press-releases/moolenaar-nvidia-products-used-by-deepseek-people-s-liberation-army
+2026-12-28 15:24:49	-	-	search	Financial Times Nvidia AI chips worth bn smuggled to China after Trump export controls
+2026-12-28 15:24:49	-	-	search	China customs Nvidia chips seized smuggling Shenzhen GPUs crackdown customs officials
+2026-12-28 15:25:00	200	242aee146338d091	reg-ft-1bn	https://www.theregister.com/2025/07/24/nvidia_chips_china_whoops/
+2026-12-28 15:25:01	200	297ba45fe3e663d7	wcc-44gpus	https://wccftech.com/chinese-customs-intercepts-gpu-smuggling-attempt-capturing-44-refurbished-gpus/
+2026-12-28 15:25:03	200	9d437a2ef524b484	th-port	https://www.tomshardware.com/pc-components/gpus/china-launches-port-crackdown-on-nvidia-chips
+2026-12-28 15:25:09	-	-	search	Alan Hao Hsu sentenced Hao Global Nvidia
+2026-12-28 15:25:09	-	-	search	Chuan Geng Shiwei Yang ALX Solutions plea OR indictment OR trial
+2026-12-28 15:25:09	-	-	search	Brian Raymond Hon Ning Ho Janford Realtor plea guilty OR trial
+2026-12-28 15:25:09	-	-	search	Tom Gong Benlin Yuan plea OR indictment Nvidia GPUs
+2026-12-28 15:25:20	200	6dff2bf284a51f46	th-alx	https://www.tomshardware.com/pc-components/gpu-drivers/two-chinese-nationals-arrested-in-the-u-s-over-gpu-smuggling-worth-tens-of-millions-of-dollars-over-20-shipments-of-ai-chips-and-numerous-illicit-payments-tracked
+2026-12-28 15:25:22	200	d429dde3f771b0fe	reg-gk	https://www.theregister.com/2025/12/09/feds_bust_nefarious_plot_to/
+2026-12-28 15:25:26	-	-	search	Chinese firms signed deals for over 12 million of restricted Nvidia chips from 2023 to 2026
+2026-12-28 15:25:26	-	-	search	Two Californian Nvidia AI chip customers are really Chinese-owned
+2026-12-28 15:25:26	-	-	search	US government warned systemic industrial-scale smuggling AI chips Taiwan
+2026-12-28 15:25:37	200	a7e1ba3341f96036	cbs-512m	https://cbsnews.com/news/china-pursuit-nvidia-chips-corporate-filings-reveal
+2026-12-28 15:25:38	200	eecd4a62ac723b2a	cable-1-2bn	https://investinglive.com/stocks/us-cable-warned-1-2-billion-of-smuggled-ai-chips-and-hardware-had-reached-china/
+2026-12-28 15:25:40	200	8ec4b13085ae6845	th-tw-arrest	https://www.tomshardware.com/tech-industry/artificial-intelligence/taiwan-authorities-arrest-three-on-suspicion-of-smuggling-nvidia-chips-to-china-operation-allegedly-used-japan-as-transshipment-point-before-forwarding-banned-supermicro-servers-to-hong-kong
+2026-12-28 15:25:44	-	-	CONTAMINATION cbs-512m extract: sentence 'Experts have estimated the total value of all Nvidia chips already smuggled into China is in the tens of billions' (unnamed expert estimate, not used)
+2026-12-28 15:25:49	-	-	search	64 Nvidia B300 servers routed through Japan for smuggling into China, Taiwan indictments reveal
+2026-12-28 15:25:49	-	-	search	CBS News State Department cable .2 billion hardware smuggled 18 months Taiwan
+2026-12-28 15:25:55	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=490&period=2020,2021,2022,2023,2024,2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156
+2026-12-28 15:25:59	403	9680b56cc7eed00c	tw-news-keelung	https://www.taiwannews.com.tw/news/6485934
+2026-12-28 15:26:01	200	766c3fb68359dcb5	pbs-keelung	https://www.pbs.org/newshour/economy/taiwan-charges-9-over-illegal-ai-server-exports-to-china-including-nvidia-and-super-micro-staffers
+2026-12-28 15:26:46	-	-	search	Malaysia trade ministry Nvidia chips diversion investigation Megaspeed Speedmatrix findings
+2026-12-28 15:26:46	-	-	search	Bloomberg Megaspeed at least 136,000 Nvidia GPUs imports
+2026-12-28 15:26:46	-	-	search	Illegal Nvidia Blackwell Ultra B300 GPUs found inside China Telecom network
+2026-12-28 15:26:58	200	7e646ca760798c65	th-lava	https://www.tomshardware.com/tech-industry/data-centers/illegal-nvidia-blackwell-ultra-b300-gpus-found-inside-state-owned-china-telecoms-network-nvidia-says-chip-smuggling-a-drop-in-the-bucket-insists-smuggling-remains-a-nonfactor
+2026-12-28 15:27:00	200	194caa822c57e298	th-wsj2300	https://www.tomshardware.com/tech-industry/artificial-intelligence/chinese-ai-startup-gets-access-to-2-300-banned-blackwell-gpus-by-exploiting-cloud-loophole-rents-compute-from-indonesian-firm-with-32-nvidia-gb200-server-racks
+2026-12-28 15:27:01	403	4a6374bf8993130c	bbg-megaspeed	https://www.bloomberg.com/news/features/2025-12-22/nvidia-partner-megaspeed-draws-china-chip-smuggling-concerns-in-us
+2026-12-28 15:27:03	403	443c15a1e18273be	tt-megaspeed13	https://www.tweaktown.com/news/115031/megaspeed-records-show-dollars13-3-billion-in-ai-deals-involving-nvidia-hardware/index.html
+2026-12-28 15:27:19	200	49fdada29fe7fb55	w-media-miti	https://w.media/malaysia-has-never-cleared-megaspeed-and-speedmatrix/
+2026-12-28 15:27:30	200	2a63b3699e93e391	capex-MSFT-PaymentsToAcquirePropertyPlantAndEquipment	https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json
+2026-12-28 15:27:31	404	b72abf10dca64594	capex-MSFT-PaymentsToAcquireProductiveAssets	https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquireProductiveAssets.json
+2026-12-28 15:27:33	200	baa3f1b8c8cb4c85	capex-GOOGL-PaymentsToAcquirePropertyPlantAndEquipment	https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json
+2026-12-28 15:27:35	404	eec635eede25dd28	capex-GOOGL-PaymentsToAcquireProductiveAssets	https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquireProductiveAssets.json
+2026-12-28 15:27:36	200	fd1573c0fec0fb25	capex-AMZN-PaymentsToAcquirePropertyPlantAndEquipment	https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json
+2026-12-28 15:27:37	200	0dfad42ac2af2e13	capex-AMZN-PaymentsToAcquireProductiveAssets	https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json
+2026-12-28 15:27:38	200	389927a37e2d9b0c	capex-META-PaymentsToAcquirePropertyPlantAndEquipment	https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json
+2026-12-28 15:27:40	404	cf7a415e559ddd76	capex-META-PaymentsToAcquireProductiveAssets	https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquireProductiveAssets.json
+2026-12-28 15:27:41	200	dba138760dc067e8	capex-ORCL-PaymentsToAcquirePropertyPlantAndEquipment	https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json
+2026-12-28 15:27:42	404	de16d086cd1c0cae	capex-ORCL-PaymentsToAcquireProductiveAssets	https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/PaymentsToAcquireProductiveAssets.json
+2026-12-28 15:28:02	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=490&period=2020,2021,2022,2023,2024,2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=344
+2026-12-28 15:28:10	200	79ffac766dceefdf	subs-MSFT	https://data.sec.gov/submissions/CIK0000789019.json
+2026-12-28 15:28:11	200	40dc7622d2545b7a	subs-GOOGL	https://data.sec.gov/submissions/CIK0001652044.json
+2026-12-28 15:28:13	200	718793cf61a48450	subs-AMZN	https://data.sec.gov/submissions/CIK0001018724.json
+2026-12-28 15:28:14	200	f0fb6b99ab64b91b	subs-META	https://data.sec.gov/submissions/CIK0001326801.json
+2026-12-28 15:28:15	200	adaa18e843f9b1c9	subs-ORCL	https://data.sec.gov/submissions/CIK0001341439.json
+2026-12-28 15:28:17	200	1543a9f1133cfb05	subs-AVGO	https://data.sec.gov/submissions/CIK0001730168.json
+2026-12-28 15:28:18	200	05bf265c30cf91b9	subs-MRVL	https://data.sec.gov/submissions/CIK0001058057.json
+2026-12-28 15:28:19	200	9fd9b86c03709229	subs-CRWV	https://data.sec.gov/submissions/CIK0001769628.json
+2026-12-28 15:28:21	200	40c90a801c904e50	subs-NBIS	https://data.sec.gov/submissions/CIK0001513845.json
+2026-12-28 15:28:29	200	7432e3b1512933e2	idx-avgo-test	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/
+2026-12-28 15:28:33	200	425c2c7527b20252	avgoidx-000173016826000089	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/
+2026-12-28 15:28:34	200	7432e3b1512933e2	avgoidx-000173016826000076	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/
+2026-12-28 15:28:36	200	c10c893c95cece92	avgoidx-000173016826000051	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000051/
+2026-12-28 15:28:37	200	e89f2104e88eaf58	avgoidx-000173016826000011	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000011/
+2026-12-28 15:28:38	200	ebeb5e8d70dace85	avgoidx-000173016825000116	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000116/
+2026-12-28 15:28:39	200	cdb0ac1a822a9bb2	avgoidx-000173016825000094	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000094/
+2026-12-28 15:28:40	200	a6e1a213472802d3	avgoidx-000173016825000061	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000061/
+2026-12-28 15:28:42	200	8f1be2cba82b4297	avgoidx-000173016825000009	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000009/
+2026-12-28 15:28:43	200	65b32e2341e75258	avgoidx-000173016824000125	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000125/
+2026-12-28 15:28:44	200	07e50840e2ce38ce	avgoidx-000173016824000095	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000095/
+2026-12-28 15:28:45	200	215d8578fc7804c1	avgoidx-000173016824000077	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000077/
+2026-12-28 15:28:47	200	b8929f7fab0c9b19	avgoidx-000173016824000012	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000012/
+2026-12-28 15:28:48	200	b3c0519e7fe77a1a	avgoidx-000173016823000093	https://www.sec.gov/Archives/edgar/data/1730168/000173016823000093/
+2026-12-28 15:28:49	200	f6a55ba784a70afd	avgoidx-000173016823000074	https://www.sec.gov/Archives/edgar/data/1730168/000173016823000074/
+2026-12-28 15:28:51	200	796eba97bb590505	avgoidx-000173016823000062	https://www.sec.gov/Archives/edgar/data/1730168/000173016823000062/
+2026-12-28 15:28:58	200	4a4c09864781347d	avgo-pr-2026-12-09	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm
+2026-12-28 15:28:59	200	c806814979f02940	avgo-pr-2026-09-02	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm
+2026-12-28 15:29:00	200	0eb5c2d1371e567b	avgo-pr-2026-06-03	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000051/avgo-05032026x8kxex99.htm
+2026-12-28 15:29:02	200	5fd459e22128a0be	avgo-pr-2026-03-04	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000011/avgo-02012026x8kxex99.htm
+2026-12-28 15:29:03	200	52c56c30d412628e	avgo-pr-2025-12-11	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000116/avgo-11022025x8kxex99.htm
+2026-12-28 15:29:04	200	44e2514eb82516a3	avgo-pr-2025-09-04	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000094/avgo-08032025x8kxex99.htm
+2026-12-28 15:29:06	200	94c0356dc999c373	avgo-pr-2025-06-05	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000061/avgo-05042025x8kxex99.htm
+2026-12-28 15:29:07	200	5940d87fc72af353	avgo-pr-2025-03-06	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000009/avgo-02022025x8kxex99.htm
+2026-12-28 15:29:08	200	54f7efa75bbeb825	avgo-pr-2024-12-12	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000125/avgo-11032024x8kxex99.htm
+2026-12-28 15:29:10	200	764aa80c0b4da22a	avgo-pr-2024-09-05	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000095/avgo-08042024x8kxex99.htm
+2026-12-28 15:29:11	200	1a7bc4b4c8f78834	avgo-pr-2024-06-12	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000077/avgo-05052024x8kxex99.htm
+2026-12-28 15:29:12	200	841481758383f586	avgo-pr-2024-03-07	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000012/avgo-02042024x8kxex99.htm
+2026-12-28 15:29:13	200	43a0ce6299bf3280	avgo-pr-2023-12-07	https://www.sec.gov/Archives/edgar/data/1730168/000173016823000093/avgo-10292023x8kxex99.htm
+2026-12-28 15:29:15	200	d39cad5630f2366f	avgo-pr-2023-08-31	https://www.sec.gov/Archives/edgar/data/1730168/000173016823000074/avgo-07302023x8kxex99.htm
+2026-12-28 15:29:40	200	232e5a606665a002	avgo-10k-fy23	https://www.sec.gov/Archives/edgar/data/1730168/000173016823000096/avgo-20231029.htm
+2026-12-28 15:29:42	200	755efbfcae78fba2	avgo-10k-fy24	https://www.sec.gov/Archives/edgar/data/1730168/000173016824000139/avgo-20241103.htm
+2026-12-28 15:29:43	200	0ce973a499dbb419	avgo-10k-fy25	https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm
+2026-12-28 15:29:45	200	3a3fb0ba10987522	avgo-10k-fy26	https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm
+2026-12-28 15:30:10	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2020,2021,2022,2023,2024,2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156
+2026-12-28 15:30:14	-	-	search	Amazon Project Rainier New Carlisle Trainium2 chips aboutamazon.com
+2026-12-28 15:30:14	-	-	search	Amazon shareholder letter 2025 Trainium2 chips Andy Jassy Trainium3 million
+2026-12-28 15:30:14	-	-	search	Anthropic Google TPUs up to one million announcement gigawatt
+2026-12-28 15:30:14	-	-	search	Marvell earnings AI revenue fiscal 2027 quarter press release data center
+2026-12-28 15:30:27	-	-	CONTAMINATION search results listed epoch.ai data-center pages (Epoch AI); not opened, not used
+2026-12-28 15:30:27	200	43b0e96447f3f98b	amz-rainier	https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster
+2026-12-28 15:30:28	200	3ea7273447b2d809	anth-tpu	https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
+2026-12-28 15:30:30	200	71b89ca600b1f10a	amz-jassy-aws-ai	https://www.aboutamazon.com/news/aws/amazon-ceo-andy-jassy-aws-ai
+2026-12-28 15:30:32	200	3e79f92f52c61d7e	tc-amz-letter	https://techcrunch.com/2026/04/09/amazon-ceo-takes-aim-at-nvidia-intel-starlink-more-in-annual-shareholder-letter/
+2026-12-28 15:30:55	200	9551b02e2d3354ab	subs-MRVL2	https://data.sec.gov/submissions/CIK0001835632.json
+2026-12-28 15:31:02	200	410d4a349a478bd1	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563224000004/
+2026-12-28 15:31:03	200	62dea78ef9b3f9eb	mrvl-pr-2024-03-07	https://www.sec.gov/Archives/edgar/data/1835632/000183563224000004/q424_8kx232024ex-991.htm
+2026-12-28 15:31:04	200	9206bf19ac922e1f	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563224000060/
+2026-12-28 15:31:05	200	06b67ef79042e173	mrvl-pr-2024-05-30	https://www.sec.gov/Archives/edgar/data/1835632/000183563224000060/q125_8kx542024ex-991.htm
+2026-12-28 15:31:07	200	ea511be5a7614539	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563224000140/
+2026-12-28 15:31:08	200	ef7d8a1f6e8696e4	mrvl-pr-2024-08-29	https://www.sec.gov/Archives/edgar/data/1835632/000183563224000140/q225_8kx832024ex-991.htm
+2026-12-28 15:31:09	200	bc94f307c51e79de	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563224000197/
+2026-12-28 15:31:10	200	b72ae73cc5075db6	mrvl-pr-2024-12-03	https://www.sec.gov/Archives/edgar/data/1835632/000183563224000197/q325_8kx1122024ex-991.htm
+2026-12-28 15:31:12	200	6829dcd40dbfdb41	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000051/
+2026-12-28 15:31:13	200	298b5129a10ee32d	mrvl-pr-2025-03-05	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000051/q425_8kx212025ex-991.htm
+2026-12-28 15:31:14	200	bdc7a978e9f4a846	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000115/
+2026-12-28 15:31:16	200	67ac37c756b342f0	mrvl-pr-2025-05-29	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000115/q126_8kx532025ex-991.htm
+2026-12-28 15:31:17	200	4e08c0de74b9615b	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000187/
+2026-12-28 15:31:18	200	47be37c1915829c5	mrvl-pr-2025-08-28	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000187/q226_8kx822025ex-991.htm
+2026-12-28 15:31:22	200	40831c72d884e607	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000193/
+2026-12-28 15:31:23	200	d9393eacbd7b6613	mrvl-pr-2025-12-02	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000193/q326_8kx1112025ex-991.htm
+2026-12-28 15:31:24	200	efbf2143d8fde05a	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563226000006/
+2026-12-28 15:31:26	200	aff5e4daf72b0573	mrvl-pr-2026-03-05	https://www.sec.gov/Archives/edgar/data/1835632/000183563226000006/q426_8kx1312026ex-991.htm
+2026-12-28 15:31:27	200	b9f32fb2e0edc239	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563226000014/
+2026-12-28 15:31:28	200	7bdd934b77944368	mrvl-pr-2026-05-27	https://www.sec.gov/Archives/edgar/data/1835632/000183563226000014/q127_8kx522026ex-991.htm
+2026-12-28 15:31:29	200	57717c36e592c909	mrvlidx	https://www.sec.gov/Archives/edgar/data/1835632/000183563226000022/
+2026-12-28 15:31:31	200	db09ca6c15f75f1d	mrvl-pr-2026-08-27	https://www.sec.gov/Archives/edgar/data/1835632/000183563226000022/q227_8kx812026ex-991.htm
+2026-12-28 15:31:42	200	7bde4d567339635b	mrvl-10k-fy26	https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm
+2026-12-28 15:31:44	200	8dd7ddb128632d27	mrvl-10k-fy25	https://www.sec.gov/Archives/edgar/data/1835632/000183563225000057/mrvl-20250201.htm
+2026-12-28 15:31:48	200	7de30b0fb2958e51	biren-ar2025	https://static.cninfo.com.cn/finalpage/2026-04-22/1225143148.PDF
+2026-12-28 15:31:52	200	e1fa94b6e357d1ec	biren-ir2026	https://static.cninfo.com.cn/finalpage/2026-09-17/1225569479.PDF
+2026-12-28 15:31:57	200	028bddce31403764	gtpu-v4	https://docs.cloud.google.com/tpu/docs/v4
+2026-12-28 15:31:59	200	f2e3ff1df4befa97	gtpu-v5e	https://docs.cloud.google.com/tpu/docs/v5e
+2026-12-28 15:32:00	200	6937d1308d60d9ce	gtpu-v5p	https://docs.cloud.google.com/tpu/docs/v5p
+2026-12-28 15:32:02	200	3c00d4627ef270e1	gtpu-v6e	https://docs.cloud.google.com/tpu/docs/v6e
+2026-12-28 15:32:03	404	59e3b5b32d18cabf	gtpu-v7	https://docs.cloud.google.com/tpu/docs/v7
+2026-12-28 15:32:05	404	81f54cf20d2a8701	gtpu-v8	https://docs.cloud.google.com/tpu/docs/v8
+2026-12-28 15:32:10	200	40cca3bdebb839c8	gtpu-tpu7x	https://docs.cloud.google.com/tpu/docs/tpu7x
+2026-12-28 15:32:11	404	5ede6b08f9750e0b	gtpu-ironwood	https://docs.cloud.google.com/tpu/docs/ironwood
+2026-12-28 15:32:13	404	3060ab15bf79ca62	gtpu-tpu8x	https://docs.cloud.google.com/tpu/docs/tpu8x
+2026-12-28 15:32:14	404	655cb86966027db5	gtpu-tpu8t	https://docs.cloud.google.com/tpu/docs/tpu8t
+2026-12-28 15:32:16	404	9b8a07ade7fa1e7a	gtpu-tpu8i	https://docs.cloud.google.com/tpu/docs/tpu8i
+2026-12-28 15:32:17	-	-	search	Google Cloud TPU eighth generation TPU 8 specifications announced
+2026-12-28 15:32:25	200	f253b8d955374a9c	gtpu-v8-blog	https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive
+2026-12-28 15:32:29	298 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2020&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:32:34	323 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2021&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:32:35	-	-	search	Huawei Ascend 910C shipments 2025 2026 units ...
+2026-12-28 15:32:35	-	-	search	昇腾 384超节点 累计部署 套 ...
+2026-12-28 15:32:35	-	-	search	2026年 运营商 AI服务器 集采 中标 昇腾 ...
+2026-12-28 15:32:35	-	-	search	人工智能计算卡 进口 海关 归类 8471.80
+2026-12-28 15:32:35	-	-	search	NVIDIA H20 sales / Q3 FY2027 China / H200 China shipments (3 queries)
+2026-12-28 15:32:35	-	-	CONTAMINATION	search summary (SMM flash): Ascend H1 2026 shipments 572,000 = 28 % of China market; not used before freeze
+2026-12-28 15:32:35	-	-	CONTAMINATION	search summary: IDC, Nvidia China AI chip shipments H1 2026 -44 % yoy; not used before freeze
+2026-12-28 15:32:35	200	783cfdbf508e7db9	neuron-trn1	https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html
+2026-12-28 15:32:35	200	c875f06b55d167b9	hw-950sp	https://www.huawei.com/cn/news/2026/7/atlas-950-superpod
+2026-12-28 15:32:37	200	97d541d171235c86	neuron-trn2	https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html
+2026-12-28 15:32:38	200	17d79b90b0cbea2b	tn-960	https://technode.com/2026/09/17/huawei-npo-based-ascend-960-supernode/
+2026-12-28 15:32:38	200	15dda16f23a2cdec	neuron-trn3	https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html
+2026-12-28 15:32:40	294 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2022&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:32:40	200	8c53745c018844a5	cm-266	https://news.ifeng.com/c/8yvIQzOH7YF
+2026-12-28 15:32:40	200	28ccad870297eaca	aws-trn	https://aws.amazon.com/ai/machine-learning/trainium/
+2026-12-28 15:32:41	000	-	op-super	https://cj.sina.com.cn/articles/view/2311077472/89c03e6002002rioq
+2026-12-28 15:32:44	200	60c6cfc0ac2ef069	op-2026	https://news.10jqka.com.cn/20261217/c682966343.shtml
+2026-12-28 15:32:44	-	-	search	Microsoft Maia 200 specifications BF16 HBM3e bandwidth announced
+2026-12-28 15:32:44	-	-	search	Microsoft Maia 100 specifications Hot Chips 64 GB HBM2E bandwidth
+2026-12-28 15:32:44	-	-	search	Meta MTIA next generation specifications FP16 TFLOPS HBM bandwidth ai.meta.com
+2026-12-28 15:32:44	300 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2023&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:32:46	200	d9b8b7551d5ecf1c	c114a	https://m.c114.com.cn/w3542-1320529.html
+2026-12-28 15:32:49	200	0b1794774e9ae29f	c114b	https://m.c114.com.cn/w118-1320528.html
+2026-12-28 15:32:49	292 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2024&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:32:52	200	66f37021f5340ca9	hw-xu25	https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech
+2026-12-28 15:32:53	292 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2025&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0
+2026-12-28 15:32:56	200	7237e684d9a33d96	msft-maia200	https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/
+2026-12-28 15:32:58	4 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=344&period=2022&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156
+2026-12-28 15:33:00	200	9afdce5fc1388b4e	msft-maia200-deep	https://techcommunity.microsoft.com/blog/azureinfrastructureblog/deep-dive-into-the-maia-200-architecture/4489312
+2026-12-28 15:33:02	4 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=344&period=2023&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156
+2026-12-28 15:33:03	200	5356797294858564	meta-mtia2	https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/
+2026-12-28 15:33:04	200	4164f0d7c231a7cc	meta-mtia-scale	https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/
+2026-12-28 15:33:05	4 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=344&period=2024&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156
+2026-12-28 15:33:10	4 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=344&period=2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156
+2026-12-28 15:33:13	-	-	search	Microsoft Maia 100 AI accelerator Hot Chips 2024 specifications 64GB HBM2E 1.8 TB/s BF16
+2026-12-28 15:33:14	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=490&period=2022&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:33:21	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=490&period=2023&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:33:21	-	-	CONTAMINATION	search summary: IDC 2025 China about 4.0 M cards, domestic 1.65 M, Kunlunxin = Cambricon = 116,000; T-Head over 600,000 to Q1 2026 (IDC); TechInsights 2024 demand 1.5 M; not used before freeze
+2026-12-28 15:33:21	-	-	search	平头哥 真武 累计出货
+2026-12-28 15:33:21	-	-	search	昆仑芯 招股书 销量
+2026-12-28 15:33:21	-	-	search	Kessler testimony Huawei 200,000
+2026-12-28 15:33:21	-	-	search	智能算力规模 EFLOPS FP16 2026
+2026-12-28 15:33:21	-	-	search	国产 单体 智算集群 投产 万卡 2026
+2026-12-28 15:33:22	200	b31ffe4c73223ce2	hc24-maia100	https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf
+2026-12-28 15:33:24	493	9eb26eb1b30b6db3	thead56	https://m.mp.oeeee.com/a/BAAFRD0000202605201593529.html
+2026-12-28 15:33:25	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=490&period=2024&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:33:25	200	b3a877fd206cd949	miit-sep	https://www.gov.cn/lianbo/202610/content_7083833.htm
+2026-12-28 15:33:32	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=490&period=2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:33:32	200	ee00ddcb07130604	miit-jun	https://m.jiemian.com/article/14794286.html
+2026-12-28 15:33:33	403	77fa07c8c25486ae	hw-million	https://oodaloop.com/analysis/disruptive-technology/huawei-counts-million-ascend-shipments-congress-china-chip-controls/
+2026-12-28 15:33:35	200	37fd07d5fd6c8b12	sugon100k	https://www.news.cn/liangzi/20260727/3d82d981673c47cf8101d92399810bb3/c.html
+2026-12-28 15:33:36	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2022&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:33:39	200	164221554b4d0e01	sugon-tmt	https://www.tmtpost.com/8064226.html
+2026-12-28 15:33:40	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2023&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:33:40	200	420778cdffc1463d	crs	https://www.everycrsreport.com/files/2026-12-11_R48642_0e835b076c79911bf65bdb7ddee154b5bac89a82.html
+2026-12-28 15:33:42	200	7fe956ac5c590a0c	feith	https://www.banking.senate.gov/imo/media/doc/feith_testimony_6-11-26.pdf
+2026-12-28 15:33:43	200	d0f66a6724747470	h200letter	https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/select-committee-h200-letter-to-lutnick-december-2025.pdf
+2026-12-28 15:33:44	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2024&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:33:48	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:33:53	-	-	search	xAI Colossus 2 gigawatt GPUs operational x.ai
+2026-12-28 15:33:53	-	-	search	OpenAI Oracle Stargate Abilene operational GB200 gigawatt openai.com
+2026-12-28 15:33:53	-	-	search	Meta Prometheus 1GW cluster online New Albany Zuckerberg
+2026-12-28 15:33:53	-	-	search	Microsoft Fairwater Atlanta Wisconsin GB200 GPUs blogs.microsoft.com
+2026-12-28 15:33:53	-	-	search	CoreWeave 10-K active power megawatts contracted power GPUs
+2026-12-28 15:33:54	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=458&period=2022&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:34:02	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=458&period=2023&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:34:03	200	abda2fd5776d37a5	hw-xu26	https://tech.ifeng.com/c/8yn7HmWsd9C
+2026-12-28 15:34:05	200	1b2573776e2463b2	thead56b	https://finance.eastmoney.com/a/202605203743244910.html
+2026-12-28 15:34:06	200	e16be284a828b910	tnw-prometheus	https://thenextweb.com/news/meta-prometheus-supercluster-1-million-gpus-muse
+2026-12-28 15:34:06	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=458&period=2024&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:34:07	403	b6bdc5a2b1f51900	scmp-hw	https://www.scmp.com/tech/big-tech/article/3377825/huawei-projects-tenfold-surge-ascend-ai-chip-shipments-despite-us-export-controls
+2026-12-28 15:34:07	403	5f5419e94a92dd8e	dcd-prometheus	https://datacenterdynamics.com/en/news/meta-details-ohio-prometheus-data-center-campus-with-first-phase-live
+2026-12-28 15:34:08	200	8384dfdea8f0ce4d	msft-fairwater-wi	https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/
+2026-12-28 15:34:10	200	91285900214e19eb	msft-fairwater-atl	https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/
+2026-12-28 15:34:10	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=458&period=2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:34:11	200	8c0762052c56e3cd	oai-5-sites	https://openai.com/index/five-new-stargate-sites/
+2026-12-28 15:34:14	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2022&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:34:17	-	-	search	engineering.fb.com Prometheus New Albany Ohio supercluster 1 million GPUs Catalina Clemente
+2026-12-28 15:34:17	-	-	search	SpaceX S-1 xAI Colossus GPUs H100 GB200 filing sec.gov
+2026-12-28 15:34:17	-	-	search	Zuckerberg Instagram reel 350,000 Nvidia H100 end of 2024 600,000 H100 equivalents
+2026-12-28 15:34:17	-	-	search	Oracle Abilene Stargate campus GB200 GPUs Magouyrk earnings
+2026-12-28 15:34:19	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2023&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:34:23	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2024&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:34:27	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2025&cmdCode=847150,847180,847330,854231&flowCode=X&customsCode=C00&motCode=0&partner2Code=0&partnerCode=156,344
+2026-12-28 15:34:30	200	5464ee8d0c471f69	meta-eng-prometheus	https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/
+2026-12-28 15:34:32	200	a90405709b5e1871	sec-spacex-browse	https://www.sec.gov/cgi-bin/browse-edgar?company=space+exploration+technologies&type=S-1&dateb=&owner=include&count=40&action=getcompany
+2026-12-28 15:34:32	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202501&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:34:36	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202502&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:34:38	-	-	CONTAMINATION	search summary: Epoch AI Colossus 1 = 276k H100e, Colossus 2 = 1,475k H100e, 1,246 MW; not used before freeze
+2026-12-28 15:34:38	200	0b26378cd59a6d06	spacex-idx	https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/
+2026-12-28 15:34:39	200	b3418a28e31556ff	toms-xai	https://www.tomshardware.com/tech-industry/data-centers/elon-musks-spacexai-to-add-another-660-000-ai-gpus-this-year-nearing-a-total-of-1-44-million-in-operation-firm-is-building-1-2-gigawatt-power-plant-to-bring-systems-fully-online
+2026-12-28 15:34:40	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202503&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:34:40	404	c7ba3c17d4b8cbb2	h20price	https://www.aol.com/news/exclusive-nvidia-cuts-china-prices-033402363.html
+2026-12-28 15:34:42	200	723e66447664a1e2	spacex-subs	https://data.sec.gov/submissions/CIK0001181412.json
+2026-12-28 15:34:43	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202504&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:34:44	200	26ae36e22b408c99	spacex-s1a2	https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/spaceexplorationtechnologib.htm
+2026-12-28 15:34:48	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202505&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:34:52	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202506&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:34:55	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202507&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:34:59	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202508&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:02	200	f6abbb93bea574f6	spcx-q3	https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+2026-12-28 15:35:02	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202509&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:04	200	286be5bcfa383016	spcx-424	https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+2026-12-28 15:35:05	-	-	search	Jensen Blackwell units
+2026-12-28 15:35:05	-	-	search	H20 price
+2026-12-28 15:35:05	-	-	search	A800 orders 100,000
+2026-12-28 15:35:05	-	-	search	GTC October 6 million
+2026-12-28 15:35:05	-	-	search	SpaceX S-1 GPUs
+2026-12-28 15:35:05	200	0d5b6f719e2a8aac	a800order	https://malaysia.news.yahoo.com/chinas-internet-giants-order-5-202356890.html
+2026-12-28 15:35:07	200	c1b4b95784f08f44	np-gtc	https://www.nextplatform.com/ai/2025/10/29/as-rackscale-gpu-systems-boom-big-green-is-emphatically-red-white-and-blue/1640768
+2026-12-28 15:35:07	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202510&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:09	200	6c17c7725902d876	h20p2	https://www.trendforce.com/news/2024/05/24/news-nvidia-reportedly-facing-price-cut-pressure-of-h20-chip-in-china-amid-competition-with-huawei/
+2026-12-28 15:35:12	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202511&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:15	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202512&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:18	404	298ca11c17988aee	orcl-10q-0831	https://www.sec.gov/Archives/edgar/data/1341439/000119312626389274/orcl-20260831.htm
+2026-12-28 15:35:19	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202601&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:19	404	c0ba2e9bef9eeb6f	orcl-10k-fy26	https://www.sec.gov/Archives/edgar/data/1341439/000119312626277521/orcl-20260531.htm
+2026-12-28 15:35:23	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202602&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:27	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202603&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:28	404	6f9b372db827549e	orcl-idx	https://www.sec.gov/Archives/edgar/data/1341439/000119312626389274/
+2026-12-28 15:35:32	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202604&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:36	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202605&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:37	200	3f4d4c55856586f2	crwv-10q-q3	https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+2026-12-28 15:35:38	200	8012fdd2744d0316	sp-h200	https://www.nvidia.com/en-us/data-center/h200/
+2026-12-28 15:35:38	200	cea43c3c40efa517	crwv-10k-fy25	https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm
+2026-12-28 15:35:39	200	c29c3958da6f5f9d	sp-h100	https://www.nvidia.com/en-us/data-center/h100/
+2026-12-28 15:35:39	200	ba4dc392930a52a8	nbis-6k-q3	https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-20261112x6k.htm
+2026-12-28 15:35:40	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202606&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:40	200	426e7a395bc61501	sp-a100	https://www.nvidia.com/en-us/data-center/a100/
+2026-12-28 15:35:41	200	6aed74ca12fee138	sp-gb200	https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+2026-12-28 15:35:43	200	f1991d85a243f406	sp-gb300	https://www.nvidia.com/en-us/data-center/gb300-nvl72/
+2026-12-28 15:35:44	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202607&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:44	200	74f86614bdd73b17	sp-vr	https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/
+2026-12-28 15:35:45	200	8022d5f36aaa3435	sp-b300	https://www.nvidia.com/en-us/data-center/dgx-b300/
+2026-12-28 15:35:46	200	8b170a7f409aceb0	sp-hgx	https://www.nvidia.com/en-us/data-center/hgx/
+2026-12-28 15:35:47	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202608&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:48	403	863bf26ca19289e3	sp-910c	https://e.huawei.com/cn/products/computing/ascend/atlas-900-a3-superpod
+2026-12-28 15:35:49	200	248c7c092d474d11	sp-mi300	https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html
+2026-12-28 15:35:51	200	3e9efcb5fd7c896a	sp-mi355	https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html
+2026-12-28 15:35:51	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202609&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:35:52	200	a72cfdf9c3399f73	sp-mi325	https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html
+2026-12-28 15:35:55	0 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202610&cmdCode=847150,847180,847330,854231&flowCode=M&customsCode=C00&motCode=0&partner2Code=0&partnerCode=0
+2026-12-28 15:36:03	404	15d0b002aaf66e52	msft-10k-fy26	https://www.sec.gov/Archives/edgar/data/789019/000119312626323660/msft-20260630.htm
+2026-12-28 15:36:05	200	248d234a64196f1e	goog-10k-fy25	https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+2026-12-28 15:36:06	200	0ebee640003700aa	amzn-10k-fy25	https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
+2026-12-28 15:36:07	200	e726fdc46f95bd4c	meta-10k-fy25	https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm
+2026-12-28 15:36:11	200	ffe1a1bbd5b21554	sp-zw	https://help.aliyun.com/en/document_detail/3175802.html
+2026-12-28 15:36:12	200	6bbc9f7b2a467223	sp-vr2	https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72.md
+2026-12-28 15:36:14	200	f276be68bf34aebf	msft-10k-fy25	https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm
+2026-12-28 15:36:16	200	12009fd0861a1313	orcl-10k-fy25	https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm
+2026-12-28 15:36:34	404	84259b4c01d734cb	orcl-idx2	https://www.sec.gov/Archives/edgar/data/1341439/000119312626495937/
+2026-12-28 15:36:35	403	5f07f9a41ae97494	ewk-abilene	https://www.eweek.com/news/oracle-openai-abilene-stargate-campus/
+2026-12-28 15:37:04	-	-	search	Zuckerberg 350,000 Nvidia H100 GPUs end of 2024 almost 600,000 H100 equivalents Instagram reel January 2024
+2026-12-28 15:37:04	-	-	search	Nebius 20-F 2025 GPUs deployed contracted power megawatts connected
+2026-12-28 15:37:04	-	-	search	Google AI data center cluster TPU Ironwood superpod 9216 chips deployed operational site Council Bluffs
+2026-12-28 15:37:12	200	8e9bd7c0fbf96e90	meta-genai-infra	https://engineering.fb.com/2024/03/12/data-center-engineering/building-metas-genai-infrastructure/
+2026-12-28 15:37:26	200	a4bb264de986f192	nvda-20231029	https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/nvda-20231029.htm
+2026-12-28 15:37:28	200	f0a0a963ee02a56b	amd-20260328	https://www.sec.gov/Archives/edgar/data/2488/000000248826000076/amd-20260328.htm

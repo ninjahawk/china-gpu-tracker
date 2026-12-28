@@ -67,4 +67,10 @@ Supply by family entering the US: NVIDIA data-centre revenue by period and geogr
 Order: stage 2 and 3 fill the ledger, `src/estimate.py` gives A, B, C, tag `freeze-v1`. Only then method 11 (published estimates) is opened, the difference explained, and nothing in the frozen inputs is changed because of it. A correction of a plain error found that way is allowed only with its own CHANGELOG line and both numbers kept.
 
 ## AMENDMENTS
-(none)
+2026-12-28 15:45 (US Eastern), all written before the first total was computed.
+1. New count type ALLEGED: units or money stated in an indictment or complaint without plea or verdict. Not PROVEN, never added to it. PROVEN-b keeps pleas, seizures and deliveries stated in exchange filings.
+2. Ascend primary route changed from "supply side (wafers, HBM)" to Huawei's own stated shipments and deployed sets, because wafer records were not reached in run 1. Years without a statement are ASSUMPTION.
+3. The trigger in section 8 (accelerator-class imports beyond legal sales) fired in customs data for 2023-2025. The smuggled family is therefore sized from the customs value that legal sales do not explain, times an ASSUMED share that is AI accelerators.
+4. UUID method: boards of models sold only into China (A800, H800, H20) count as P-a "China-market board"; the place is not shown by the UUID. UUIDs are stored as hashes.
+5. MIIT's national "intelligent computing" total is an official figure (method 6), used as a CHECK, not an input. It was seen before the first total was computed.
+6. Contamination: search summaries showed market-research totals (IDC, SMM, TechInsights) and Epoch AI site figures. Logged with time in SOURCES-OPENED.log, not used.

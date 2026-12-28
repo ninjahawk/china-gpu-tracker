@@ -1,0 +1,59 @@
+uuid_sha256_16,device,chinese_text,china_only_model,url
+136a28ebb592d49b,A100-PCIE-40GB,0,0,https://github.com/Project-HAMi/HAMi/issues/1054
+0badfbb3db9b5248,A100-PCIE-40GB,0,0,https://github.com/Project-HAMi/HAMi/issues/1054
+8c6210cb13c310fb,A100-PCIE-40GB,0,0,https://github.com/Project-HAMi/HAMi/issues/1054
+2a422be82bd0ff3e,A100-PCIE-40GB,0,0,https://github.com/Project-HAMi/HAMi/issues/1054
+ca9cc3307eda932b,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+0b3529efacd33bbf,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+074d5779611527d3,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+20717fb6aff5ce91,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+d6e742b053ccf7f3,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+603460e0fd14cffb,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+65b9ceadb67cafe9,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+8564b9af3f560589,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+adcfc8c8863fe687,A800 80GB PCIe,0,1,https://github.com/xuanzhaogao/benchmark_tropical_tensornetwork/blob/f67478457b638c776125175895e8f5ca0e582c80/data/info_gpu
+857c2df319e9203d,A800 80GB PCIe,0,1,https://github.com/xuanzhaogao/benchmark_tropical_tensornetwork/blob/f67478457b638c776125175895e8f5ca0e582c80/data/info_gpu
+e2dddfba795b4ae0,A800 80GB PCIe,0,1,https://github.com/xuanzhaogao/benchmark_tropical_tensornetwork/blob/f67478457b638c776125175895e8f5ca0e582c80/data/info_gpu
+ba4f6a54b28d95aa,A800 80GB PCIe,0,1,https://github.com/xuanzhaogao/benchmark_tropical_tensornetwork/blob/f67478457b638c776125175895e8f5ca0e582c80/data/info_gpu
+d9a2b01b4e5b8b5e,A800 80GB PCIe,0,1,https://github.com/xuanzhaogao/benchmark_tropical_tensornetwork/blob/f67478457b638c776125175895e8f5ca0e582c80/data/info_gpu
+193f7a531cf1ca01,A800 80GB PCIe,0,1,https://github.com/xuanzhaogao/benchmark_tropical_tensornetwork/blob/f67478457b638c776125175895e8f5ca0e582c80/data/info_gpu
+0aefba0eea7da1dd,A800-SXM4-80GB,0,1,https://github.com/ShZ-Li/Triton-Ascend-RL/blob/6f8a4b699e369cb7c82eee690b8f4f9fab60058d/sandbox/service/tests/test_device_backend.py
+f07942401130bca8,A800-SXM4-80GB,0,1,https://github.com/ShZ-Li/Triton-Ascend-RL/blob/6f8a4b699e369cb7c82eee690b8f4f9fab60058d/sandbox/service/tests/test_device_backend.py
+d01654cfdbea9a9a,A800-SXM4-80GB,0,1,https://github.com/ShZ-Li/Triton-Ascend-RL/blob/6f8a4b699e369cb7c82eee690b8f4f9fab60058d/sandbox/service/tests/test_device_backend.py
+abfa9730c7b8ecf9,A800-SXM4-80GB,0,1,https://github.com/SteadfastAsArt/XAI-HDiff/blob/ae9e9598f146e1410fde96c03234275b5802b355/results/ablation_dropH2O/ablation_metrics.json
+e127a678b0274607,A800-SXM4-80GB,0,1,https://github.com/Sunzr25/gae_wam/blob/026ab9a8b1e520031f143bac07378d81136ee560/docs/experiments/target3d_readiness_20260728.json
+5552fc7e060907bb,A800-SXM4-80GB,1,1,https://github.com/zibyn/orrery/blob/f54efa975410b76429f5efcb9da0b6c071db7ca0/docs/research/containerd-cdi-runsc-cni-spike.md
+a1e321ef9a9ca469,H20,0,1,https://github.com/NathanWu7/T2-VLA/blob/53495aded6bf2c476a02ad39847234252c2faa1e/slurm/t2vla_train-20014.out
+67eedfb130213406,H20,0,1,https://github.com/NathanWu7/T2-VLA/blob/53495aded6bf2c476a02ad39847234252c2faa1e/slurm/t2vla_train-20014.out
+7cc3c6e61834b35c,H20,0,1,https://github.com/Project-HAMi/HAMi/issues/1381
+edb7879837c1ff2b,H20,0,1,https://github.com/Project-HAMi/HAMi/issues/1381
+3162b22b1f388942,H20,0,1,https://github.com/gqcn/johns-blog/blob/f642df246af27a6f27269348a50a989037812120/docs/docs/1000-AI技术/600-推理服务/8000-单机多卡部署，GPU之间无法使用NVLINK通信问题排查.md
+8d3d45aee16ccdb5,H20,0,1,https://github.com/gqcn/johns-blog/blob/f642df246af27a6f27269348a50a989037812120/docs/docs/1000-AI技术/600-推理服务/8000-单机多卡部署，GPU之间无法使用NVLINK通信问题排查.md
+54245a828818e1a2,H20,0,1,https://github.com/gqcn/johns-blog/blob/f642df246af27a6f27269348a50a989037812120/docs/docs/1000-AI技术/800-基础架构/800-GPU虚拟化/200-GPU Share/8000-GPU MIG拆卡后，调度到该节点的Pod偶发Pending、Terminating状态阻塞问题排查.md
+27a985cc99970910,H20,0,1,https://github.com/gqcn/johns-blog/blob/f642df246af27a6f27269348a50a989037812120/docs/docs/1000-AI技术/800-基础架构/800-GPU虚拟化/200-GPU Share/8000-GPU MIG拆卡后，调度到该节点的Pod偶发Pending、Terminating状态阻塞问题排查.md
+ab214250270dae06,H20,0,1,https://github.com/hunter20041220/BeyondMimic/blob/1ab3ec1a39507c10102b9d9470f7d825b69b03a5/res/setup/vulkan_runtime_probe/vulkan_runtime_probe.json
+9a5d84b7c86e526c,H20,0,1,https://github.com/hunter20041220/BeyondMimic/blob/1ab3ec1a39507c10102b9d9470f7d825b69b03a5/res/setup/vulkan_runtime_probe/vulkan_runtime_probe.json
+dc0f3309f01f3964,H20,0,1,https://github.com/hunter20041220/BeyondMimic/blob/1ab3ec1a39507c10102b9d9470f7d825b69b03a5/res/setup/vulkan_runtime_probe/vulkan_runtime_probe.json
+ead90e705ff02bf6,H20,0,1,https://github.com/hunter20041220/BeyondMimic/blob/1ab3ec1a39507c10102b9d9470f7d825b69b03a5/res/setup/vulkan_runtime_probe/vulkan_runtime_probe.json
+fb38dab0e36e151d,H20,0,1,https://github.com/hunter20041220/BeyondMimic/blob/1ab3ec1a39507c10102b9d9470f7d825b69b03a5/res/setup/vulkan_runtime_probe/vulkan_runtime_probe.json
+176308fc9bad0301,H20,0,1,https://github.com/hunter20041220/BeyondMimic/blob/1ab3ec1a39507c10102b9d9470f7d825b69b03a5/res/setup/vulkan_runtime_probe/vulkan_runtime_probe.json
+5e26067e5e8ad9d3,H20,0,1,https://github.com/hunter20041220/BeyondMimic/blob/1ab3ec1a39507c10102b9d9470f7d825b69b03a5/res/setup/vulkan_runtime_probe/vulkan_runtime_probe.json
+21a0bd0c193052ca,H20,0,1,https://github.com/hunter20041220/BeyondMimic/blob/1ab3ec1a39507c10102b9d9470f7d825b69b03a5/res/setup/vulkan_runtime_probe/vulkan_runtime_probe.json
+79265cc20a041d9d,H20,0,1,https://github.com/openucx/ucx/issues/10936
+2262c99c2e385247,H20,0,1,https://github.com/openucx/ucx/issues/10936
+fe09157e1750fe14,H20,0,1,https://github.com/tanjunchen/tanjunchen_blog/blob/722c96b876ac52b0baf32d23b226325b9aebe9fd/content/post/2025-03-23-h20-deepseek-r1.md
+992e972a731fce9d,H20,0,1,https://github.com/zack6116/zack6116.github.io/blob/be4d7094e48a5f699b010b0a787de975a36bc567/_posts/2025-06-18-NVIDIA GPU MIG功能调研.md
+3a7c4df316801198,H20-3e,0,1,https://github.com/Project-HAMi/HAMi/issues/1462
+b5e5961c713c896e,H20-3e,0,1,https://github.com/Project-HAMi/HAMi/issues/1462
+fb48b0c542278f20,H20-3e,0,1,https://github.com/Project-HAMi/HAMi/issues/1462
+e33564a26b88d23e,H20-3e,0,1,https://github.com/Project-HAMi/HAMi/issues/1462
+549fad84ed90b84f,H20-3e,0,1,https://github.com/Project-HAMi/HAMi/issues/1462
+3ac8774e73c8ea63,H20-3e,0,1,https://github.com/Project-HAMi/HAMi/issues/1462
+d1a06b8956ea06c0,H20-3e,0,1,https://github.com/Project-HAMi/HAMi/issues/1462
+1ac7dca94ada3b27,H20-3e,0,1,https://github.com/Project-HAMi/HAMi/issues/1462
+2cd3141e7dee52b3,H20-3e,0,1,https://github.com/flitai-io/gpuworks/blob/744d20909adb637ca4f3ef15f6cd2de0b0a95435/internal/agent/gpu/testdata/nvidia-smi-nvlink-se-h20.txt
+277c2c7d4d4739e0,H20-3e,0,1,https://github.com/flitai-io/gpuworks/blob/744d20909adb637ca4f3ef15f6cd2de0b0a95435/internal/agent/gpu/testdata/nvidia-smi-nvlink-se-h20.txt
+3383009bb0e0c323,H800,0,1,https://github.com/liguodongiot/llm-action/blob/d33c2c0f06e4d402c669bd57e6506955efbec9ff/docs/llm-base/nvidia-smi.md
+90b2d46af5effefa,H800,0,1,https://github.com/liguodongiot/llm-action/blob/d33c2c0f06e4d402c669bd57e6506955efbec9ff/docs/llm-base/nvidia-smi.md
+709300bcd22196fe,H800,0,1,https://github.com/liguodongiot/llm-action/blob/d33c2c0f06e4d402c669bd57e6506955efbec9ff/llm-train/alpaca/README.md
+e42926b33c9bb963,H800,0,1,https://github.com/yqg9651/cuda_test/blob/dade57b3411b8f1e55903d4466a56e9d595f0896/nvls_test/1073741824_n100_w50_reduce/after.d

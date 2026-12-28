@@ -1,0 +1,9 @@
+('A100-PCIE-40GB', False) 4
+('A100-SXM4-80GB', True) 8
+('A800 80GB PCIe', False) 6
+('A800-SXM4-80GB', False) 5
+('A800-SXM4-80GB', True) 1
+('H20', False) 20
+('H20-3e', False) 10
+('H800', False) 4
+queries 35 []
