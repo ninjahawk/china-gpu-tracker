@@ -2,7 +2,13 @@
 """Writes ANSWER.md and the national block of the top README from data/estimate.json, so no number is typed by hand."""
 import json,os,re
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
-j=json.load(open('data/estimate.json')); nf=json.load(open('data/estimate_nofactor.json'))
+j=json.load(open('data/estimate.json')); t=json.load(open('data/tiers.json')); n=sum(1 for _ in __import__('csv').DictReader(open('LEDGER.csv')))
+PV={r['id']:r['value'] for r in __import__('csv').DictReader(open('LEDGER.csv')) if r['id'] in('I21','I22','I23')}
+def mm(k):
+    v=[x/1000 for x in t[k]]; d=0 if v[1]>=20 else 1
+    return f'{v[1]:.{d}f} ({v[0]:.{d}f} to {v[2]:.{d}f})'
+ef2=lambda k:' '.join([f'{round(t[k][1],-1):,.0f}',f'({round(t[k][0],-1):,.0f} to {round(t[k][2],-1):,.0f})'])
+ju=json.load(open('data/frozen-v1.1/tiers.json')); nf=json.load(open('data/estimate_nofactor.json'))
 M=lambda k: [f'{x/1000:.1f}' for x in j[k]]
 def g(v): return [f'{x:,.0f}' for x in (round(y,-1 if y<1000 else -2) if y>=100 else y for y in v)]
 u,h,ef,us=M('china_units_k'),M('china_H100e_k'),g(j['china_EF_fp16']),g(j['us_EF_fp16']); m1,m2=g(j['M1']),g(j['M2']); cw,ub=M('controlled_units_k'),M('us_units_k')
@@ -14,11 +20,24 @@ BLOCK=f"""**China has about {u[1]} million training-class AI chips working on th
 
 As of 31 October 2026. The estimate rests more on assumptions than on records."""
 A=f"""# How many AI chips does China have?
-Version 1, 28 December 2026
+Version 1.1, 29 December 2026
 
 {BLOCK}
 
-## The three counts
+## Every size
+| cards on the mainland, installed and working | million cards | EFLOP/s FP16 | boards proven by hardware ID |
+|---|---:|---:|---:|
+| training chips | {mm('T1_k')} | {ef2('T1_EF')} | 149 |
+| inference cards | {mm('T2_k')} | {ef2('T2_EF')} | {PV['I21']} * |
+| workstation cards | {mm('T3_k')} | {ef2('T3_EF')} | {PV['I22']} * |
+| gaming cards, desktop and laptop | {mm('T4_k')} | {ef2('T4_EF')} | {PV['I23']} * |
+| **all physical cards** | **{mm('total_k')}** | not added up | |
+
+**In all, China has about {round(t['total_k'][1]/1000,-1):.0f} million GPUs and AI cards. Nine in ten are gaming cards, and a gaming card is not a training chip:** it has little memory and no fast link to other cards, so its FLOP/s do not count towards training a large model. The multiplier above uses training chips only.
+\\* From posts written in Chinese. They do not show where the card is.
+Documented: {'11.36'} million PCs in internet cafes and esports hotels at the end of 2025, by their trade association. Graphics inside processors, phones and consoles are left out.
+
+## The three counts of training chips
 | | what it means | number |
 |---|---|---|
 | **Proven** | single boards with their own hardware ID in public records | **149** boards of China-market models; **48** of them placed in mainland China. Ascend and other Chinese chips: 0, they show no public ID |
@@ -27,7 +46,6 @@ Version 1, 28 December 2026
 | **Estimate** | installed and working on the mainland | **{u[1]} million** ({u[0]} to {u[2]}) |
 
 Under Chinese control worldwide, with Hong Kong and data centres abroad: about {cw[1]} million ({cw[0]} to {cw[2]}). The US has about {ub[1]} million chips ({ub[0]} to {ub[2]}), and they are much faster on average.
-Inference, workstation and gaming cards are not in these numbers. There is no estimate for them yet.
 
 ## In days
 Llama 3.1 405B took 3.8e25 operations. At 35 % utilisation (assumed) it takes about {dU[1]:.0f} day on the largest US cluster ({dU[0]:.1f} to {dU[2]:.1f}) and about {dC[1]:.0f} days on China's largest cluster on record ({dC[0]:.0f} to {dC[2]:.0f}).
@@ -40,17 +58,18 @@ Llama 3.1 405B took 3.8e25 operations. At 35 % utilisation (assumed) it takes ab
 5. **The largest clusters:** 550,000 GB200 and GB300 at one US site, by its owner's statement ([Tom's Hardware](https://www.tomshardware.com/tech-industry/data-centers/elon-musks-spacexai-to-add-another-660-000-ai-gpus-this-year-nearing-a-total-of-1-44-million-in-operation-firm-is-building-1-2-gigawatt-power-plant-to-bring-systems-fully-online)); 100,000 Chinese cards in Zhengzhou ([Xinhua](https://www.news.cn/liangzi/20260727/3d82d981673c47cf8101d92399810bb3/c.html)).
 
 ## What is weakest
-- **The ministry's figure is about {100*(mi/j['china_EF_fp16'][1]-1):.0f} % above our middle value**, near the top of our interval. If it counts only training-class chips, the US lead is about {j['us_EF_fp16'][1]/mi:.0f} times, not {m1[1]}. Its scope is not published in detail.
+- **The ministry's figure is about {100*(mi/j['china_EF_fp16'][1]-1):.0f} % above our middle value, and most of that gap is probably a matter of definition.** The ministry's research institute publishes its formula: all AI servers shipped in the last six years, inference included, nothing taken off for broken or idle machines ([white paper 2023, in Chinese](https://www.ahchanye.com/wp-content/uploads/2023/09/2023092815342684.pdf)). On that basis our own middle value is {round(t['six_year_gross_EF'][1],-1):,.0f} EFLOP/s, and the gap is about {100*(mi/t['six_year_gross_EF'][1]-1):.0f} %. The ministry does not say that it uses this formula. If its figure counted only working training chips, the US lead would be about {j['us_EF_fp16'][1]/mi:.0f} times, not {m1[1]}.
 - **The width of the interval is a judgement.** It comes mostly from an error margin we set by hand. Without it the interval for the US lead would be {nf['M1'][0]:.0f} to {nf['M1'][2]:.0f}.
 - **Diverted NVIDIA chips:** we estimate about {round(j['by_chip']['NVIDIA, not sold under licence']['units_k'][1],-1):.0f},000 ({round(j['by_chip']['NVIDIA, not sold under licence']['units_k'][0],-1):.0f},000 to {round(j['by_chip']['NVIDIA, not sold under licence']['units_k'][2],-1):.0f},000). How much of the unexplained import value is AI hardware is an assumption, and 2026 has no customs data yet.
 - **China may have a larger cluster that nobody has published.** With one, the single-cluster lead would be about {j['M2_if_unrecorded_larger_cluster'][1]:.0f} times.
+- **Gaming cards** rest on world shipments times an assumed Chinese share. Two other routes give more: about {t['T4_routes_median_k'][1]/1000:.0f} and {t['T4_routes_median_k'][2]/1000:.0f} million instead of {t['T4_routes_median_k'][0]/1000:.0f}. A mix of all three gives {t['T4_if_routes_mixed_k'][1]/1000:.0f} million.
 - **Not corrected:** software, network and actual use. Rough corrections are in REPORT.md; they raise the US lead.
 
 ## Against published estimates
 Opened only after our first number was frozen. Epoch AI's shares (72 % US, about 10 % China) make the US lead about 7 times, below our interval. The reasons are in methods/11-published-estimates.md. After that comparison, review fixes moved our number from 11.7 to {m1[1]}, further away from theirs; both versions are kept.
 
 ## Changes since the last version
-First version. The frozen first run is in CHANGELOG.md.
+Version 1 (28 December) had no number for inference, workstation and gaming cards. They are new. The training count and the US lead are unchanged. The ministry's gap is now mostly explained. All earlier headlines are in CHANGELOG.md.
 """
 open('ANSWER.md','w').write(A)
 R=open('../README.md').read()
@@ -59,7 +78,9 @@ sec=f"""<!-- national:start -->
 
 {BLOCK}
 
-Last updated: 28 December 2026 (version 1). **[The answer on one page](national/ANSWER.md)** · **[Report](national/REPORT.md)** · **[Ledger, 254 rows](national/LEDGER.csv)** · **[Review log](national/review/REVIEW-LOG.md)** · **[Changes](national/CHANGELOG.md)**
+Counting cards of every size, China has about {round(t['total_k'][1]/1000,-1):.0f} million ({round(t['total_k'][0]/1000,-1):.0f} to {round(t['total_k'][2]/1000,-1):.0f} million). Nine in ten are gaming cards, which are not training chips.
+
+Last updated: 29 December 2026 (version 1.1). **[The answer on one page](national/ANSWER.md)** · **[Report](national/REPORT.md)** · **[Ledger, {n} rows](national/LEDGER.csv)** · **[Review log](national/review/REVIEW-LOG.md)** · **[Changes](national/CHANGELOG.md)**
 
 The count combines customs data, company filings, tenders, court files, official figures and board IDs. The board-ID census below was the first of these methods. It proves single boards and says nothing about the national stock.
 
@@ -69,4 +90,3 @@ The count combines customs data, company filings, tenders, court files, official
 """
 R=re.sub(r'<!-- national:start -->.*?<!-- national:end -->\n\n','',R,flags=re.S)
 i=R.index('## Headline'); open('../README.md','w').write(R[:i]+sec+R[i:])
-n=sum(1 for _ in __import__('csv').DictReader(open('LEDGER.csv'))); assert n==254,('ledger rows in README',n)

@@ -477,3 +477,18 @@
 2026-12-29 11:16:54	200	490df3aff1b4ed5a	sp-l4	https://www.nvidia.com/en-us/data-center/l4/
 2026-12-29 11:16:55	403	f514b12e3e609765	sp-310	https://medium.com/@huaweiclouddevelper/a-brief-introduction-to-huawei-ascend-cloud-cbef8f25bc34
 2026-12-29 11:16:56	200	2d97d5da107946c1	wkq	https://en.wikipedia.org/wiki/Quadro
+2026-12-29 11:19:21	-	-	search	智能算力规模 统计口径 FP16
+2026-12-29 11:19:21	-	-	search	工信部 智能算力规模 788 1590 统计范围
+2026-12-29 11:19:22	200	46edb32d3105b022	m1590	https://www.news.cn/fortune/20260123/d66bdc56d7084fdd93e2b8dcfc9e1f5a/c.html
+2026-12-29 11:19:23	200	7ae2bcc5f2d243f3	m788	https://www.news.cn/fortune/20250825/6eb8bc765b6f4f00b6a543f732e505f3/c.html
+2026-12-29 11:19:26	200	00f583f067a092ca	m2185b	https://m.gmw.cn/2026-07/26/content_1304538178.htm
+2026-12-29 11:19:46	200	5f2a77bb3ec8a9e3	plan23	https://www.cac.gov.cn/2023-10/10/c_1698598959340810.htm
+2026-12-29 11:20:18	200	dbebe96191b3097f	caict26	https://www.caict.ac.cn/kxyj/qwfb/ztbg/202604/P020260430517209165899.pdf
+2026-12-29 11:20:28	200	0b7968d301e781dc	caict25	https://www.caict.ac.cn/kxyj/qwfb/ztbg/202511/P020251106555844142999.pdf
+2026-12-29 11:20:30	200	a6b46de9699f9ba7	cset-wp	https://cset.georgetown.edu/wp-content/uploads/t0402_compute_white_paper_EN-2.pdf
+2026-12-29 11:20:34	200	e979632e9d87d01b	caict23	https://www.ahchanye.com/wp-content/uploads/2023/09/2023092815342684.pdf
+2026-12-29 11:23:44	200	136d71a04b5f6165	h100wp	https://resources.nvidia.com/en-us-hopper-architecture/nvidia-h100-tensor-c
+2026-12-29 11:23:45	404	8a61719df2e5ac20	h100wp2	https://www.advancedclustering.com/wp-content/uploads/2022/03/gtc22-whitepaper-hopper.pdf
+2026-12-29 11:24:01	-	-	METHOD11	search for a published installed base of discrete GPUs in China: none found
+2026-12-29 11:24:01	-	-	search	中国算力发展指数白皮书 计算方法; 行动计划 智能算力 定义
+2026-12-29 11:24:01	200	a6c74d4d7b342767	hopper	https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/

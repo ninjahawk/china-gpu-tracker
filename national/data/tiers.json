@@ -6,24 +6,24 @@
   6565.057357114627
  ],
  "T2_k": [
-  1427.5370887288946,
-  2175.020040024251,
-  3393.431983280089
+  1062.4716553993935,
+  1817.718029071223,
+  3178.1869791275044
  ],
  "T3_k": [
-  2570.4855665758773,
-  4028.008451605496,
-  6300.072989238961
+  1517.214836518819,
+  2825.1008713756096,
+  5287.519561458063
  ],
  "T4_k": [
-  73947.86920059129,
-  107740.55699229433,
-  156028.2451031182
+  60883.41347843529,
+  98261.87714098996,
+  158076.41509743367
  ],
  "total_k": [
-  85046.1744738689,
-  119193.46696948376,
-  167727.85241127372
+  70692.73277958372,
+  108259.6092798096,
+  168279.6652325178
  ],
  "T1_EF": [
   1237.129533365404,
@@ -31,101 +31,107 @@
   2606.714883509451
  ],
  "T2_EF": [
-  119.42920141198053,
-  185.03760452195547,
-  293.67930852797537
+  88.85525684268895,
+  154.19361422977727,
+  272.71940414139203
  ],
  "T3_EF": [
-  152.45511737003946,
-  273.6616752712838,
-  480.7024356396236
+  52.19691073261502,
+  108.87999308644521,
+  225.40343785028486
  ],
  "T4_EF": [
-  3570.843149353085,
-  5648.015878779199,
-  8822.992982409565
+  1366.5593807509747,
+  2547.254680235079,
+  4563.284920005091
  ],
- "total_EF": [
-  5810.521647720312,
-  8039.324991189727,
-  11300.055287515785
- ],
- "T1_share_units": [
-  0.024058646682739764,
-  0.039005420849277994,
-  0.06250464720479461
+ "T4_if_routes_mixed_k": [
+  89234.3629568461,
+  128860.0672981366,
+  186714.30900879376
  ],
  "T2_nvidia_k": [
-  770.4567510384064,
-  1312.9277822898869,
-  2285.274980130593
+  559.8748104733298,
+  1057.3396842476427,
+  2048.6299893432483
  ],
  "T2_ascend310_k": [
-  200.3716086849833,
-  402.1164462363316,
-  792.407012462618
+  173.1160329698993,
+  374.32164576592504,
+  796.1651129714357
  ],
  "T2_enflame_k": [
-  183.71829603293173,
-  258.4763078322394,
-  367.00781312096996
+  150.59245077580917,
+  241.0175388466617,
+  389.1044062118514
  ],
  "T2_other_k": [
-  65.19813247992562,
-  123.85088408623727,
-  235.16603035361172
+  32.687376998679404,
+  72.25769320734702,
+  159.33891850193487
  ],
  "T4_routes_median_k": [
-  107999.55149749597,
-  154292.75444982562,
-  162429.0551860971
+  98414.20585135244,
+  135148.2406981794,
+  162738.19104360472
  ],
  "T4_mixture": false,
  "T4_routes": {
   "boards and laptops shipped": [
-   84396.93387725996,
-   107999.55149749597,
-   136613.09339313055
+   79835.85215701669,
+   98414.20585135244,
+   120471.06248431752
   ],
   "PCs sold in China": [
-   116409.95444598445,
-   154292.75444982562,
-   200838.92958044304
+   102618.23944350246,
+   135148.2406981794,
+   174994.14758999457
   ],
   "NVIDIA revenue": [
-   124144.37473559701,
-   162429.0551860971,
-   210565.53166759788
+   124219.86545917288,
+   162738.19104360472,
+   210770.2082600996
   ]
  },
  "T1_T2_EF": [
-  1429.1898189706465,
-  1993.311134893945,
-  2811.693333990194
+  1398.9351030888902,
+  1965.706064473228,
+  2787.199341567125
  ],
+ "six_year_gross_EF": [
+  1549.4140974768368,
+  2174.0700347980546,
+  3077.8679650135496
+ ],
+ "six_year_gross_share_above_ministry": 0.257725,
  "sensitivity_total": [
   [
-   0.75,
+   0.89,
    "T4 error factor",
-   "A"
+   "A, PREREG amendment 11"
   ],
   [
-   0.49,
+   0.26,
+   "China share of world boards",
+   "A; R K10: 21.9 % of Steam users read Simplified Chinese"
+  ],
+  [
+   0.25,
    "gaming and workstation cards: age at which half are gone",
    "A"
   ],
   [
-   0.3,
-   "China share of world boards",
-   "A; R K10 K11: 21.9 % of Steam users read Simplified Chinese"
-  ],
-  [
-   0.17,
+   0.12,
    "laptop GPUs per year, world, million",
-   "A; R K03: about 20 M discrete in one quarter of which 12.5 M boards"
+   "A; R K03 K05: about 20 M discrete in one quarter of which 12.5 M boards"
   ],
   [
-   0.17,
+   0.12,
+   "laptop GPUs: age at which half are gone",
+   "A"
+  ],
+  [
+   0.11,
    "China share of world laptop GPUs",
    "A"
   ],
@@ -135,55 +141,50 @@
    "A"
   ],
   [
-   0.04,
-   "China model error (missed channels, bias)",
-   "A, PREREG amendment 8"
-  ],
-  [
    0.03,
    "T3 error factor",
-   "A"
+   "A, PREREG amendment 11"
   ]
  ],
  "sensitivity_T2": [
   [
-   0.65,
+   0.77,
    "T2 error factor",
-   "A"
+   "A, PREREG amendment 11"
   ],
   [
-   -0.39,
+   -0.29,
    "NVIDIA revenue per inference card, k$",
    "A"
   ],
   [
-   0.32,
+   0.28,
    "NVIDIA inference cards to China 2025-26, B$",
    "A"
   ],
   [
-   0.23,
+   0.2,
    "Ascend 310 cards to 2023, k",
    "A"
   ],
   [
-   -0.21,
-   "H20 share of China data-centre revenue FY25",
-   "A"
-  ],
-  [
-   -0.18,
+   -0.15,
    "networking and software share of China data-centre revenue",
    "A"
   ],
   [
-   0.16,
+   0.14,
    "inference cards: age at which half are gone",
    "A"
   ],
   [
-   -0.12,
+   -0.11,
    "T1 chip share of China data-centre revenue FY24, networking out",
+   "A"
+  ],
+  [
+   -0.11,
+   "H20 share of China data-centre revenue FY25",
    "A"
   ]
  ],
@@ -192,6 +193,12 @@
    "low": 5,
    "high": 10,
    "form": "triangular mode 7",
+   "basis": "A"
+  },
+  "laptop GPUs: age at which half are gone": {
+   "low": 4,
+   "high": 7.5,
+   "form": "triangular mode 5.5",
    "basis": "A"
   },
   "inference cards: age at which half are gone": {
@@ -210,13 +217,13 @@
    "low": 20,
    "high": 38,
    "form": "triangular mode 28",
-   "basis": "A; R K03: about 20 M discrete in one quarter of which 12.5 M boards"
+   "basis": "A; R K03 K05: about 20 M discrete in one quarter of which 12.5 M boards"
   },
   "China share of world boards": {
    "low": 0.15,
    "high": 0.32,
    "form": "triangular mode 0.22",
-   "basis": "A; R K10 K11: 21.9 % of Steam users read Simplified Chinese"
+   "basis": "A; R K10: 21.9 % of Steam users read Simplified Chinese"
   },
   "China share of world laptop GPUs": {
    "low": 0.15,
@@ -237,9 +244,9 @@
    "basis": "A"
   },
   "self-built PCs and later upgrades on top": {
-   "low": 1.1,
-   "high": 1.6,
-   "form": "triangular mode 1.3",
+   "low": 1,
+   "high": 1.35,
+   "form": "triangular mode 1.15",
    "basis": "A"
   },
   "China share of NVIDIA gaming revenue": {
@@ -261,16 +268,16 @@
    "basis": "A"
   },
   "T4 error factor": {
-   "low": 0.75,
-   "high": 1.333,
+   "low": 0.65,
+   "high": 1.54,
    "form": "lognormal 10/90",
-   "basis": "A"
+   "basis": "A, PREREG amendment 11"
   },
   "mean FP16 PF, gaming card": {
-   "low": 0.03,
-   "high": 0.08,
-   "form": "triangular mode 0.05",
-   "basis": "A from R K12-K14"
+   "low": 0.01,
+   "high": 0.045,
+   "form": "triangular mode 0.025",
+   "basis": "A from R K12 K13, halved to the basis of the H100 figure"
   },
   "China share of NVIDIA professional revenue": {
    "low": 0.12,
@@ -280,8 +287,8 @@
   },
   "NVIDIA professional revenue per card, k$": {
    "low": 0.5,
-   "high": 1.2,
-   "form": "triangular mode 0.8",
+   "high": 2,
+   "form": "triangular mode 0.9",
    "basis": "A"
   },
   "other makers on top": {
@@ -291,15 +298,15 @@
    "basis": "A"
   },
   "T3 error factor": {
-   "low": 0.75,
-   "high": 1.333,
+   "low": 0.65,
+   "high": 1.54,
    "form": "lognormal 10/90",
-   "basis": "A"
+   "basis": "A, PREREG amendment 11"
   },
   "mean FP16 PF, workstation card": {
-   "low": 0.03,
-   "high": 0.12,
-   "form": "triangular mode 0.06",
+   "low": 0.015,
+   "high": 0.07,
+   "form": "triangular mode 0.035",
    "basis": "A"
   },
   "NVIDIA revenue per inference card, k$": {
@@ -338,17 +345,17 @@
    "form": "lognormal 10/90",
    "basis": "A from R D rows revenue and price"
   },
-  "Cambricon to 2023, Kunlun 1 and 2, Iluvatar, MetaX inference cards, k": {
-   "low": 70,
-   "high": 220,
-   "form": "lognormal 10/90",
-   "basis": "A; R K15 and D rows for parts"
-  },
-  "T2 error factor": {
-   "low": 0.75,
-   "high": 1.333,
+  "Cambricon cloud cards to 2023, Kunlun 1 and 2, k": {
+   "low": 40,
+   "high": 150,
    "form": "lognormal 10/90",
    "basis": "A"
+  },
+  "T2 error factor": {
+   "low": 0.65,
+   "high": 1.54,
+   "form": "lognormal 10/90",
+   "basis": "A, PREREG amendment 11"
   },
   "mean FP16 PF, NVIDIA inference card": {
    "low": 0.05,
