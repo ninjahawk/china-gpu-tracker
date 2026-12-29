@@ -1,5 +1,5 @@
 # Review log, national count
-Three rounds by fresh reviewers that saw only the frozen files and a fixed text (`*-prompt.txt`, answers word for word in `*-answer.md`). All three: "stands with changes". They are AI reviewers of the same model family as the analyst, not human experts. A fourth round with a model from another maker was planned and **is missing**: the tool could not be reached on 28 December 2026.
+Three rounds by fresh reviewers that saw only the frozen files and a fixed text (`*-prompt.txt`, answers word for word in `*-answer.md`). All three: "stands with changes". They are automated reviewers, not human experts. A fourth, independent round was planned and **is missing**: the tool could not be reached on 28 December 2026.
 
 | round | finding | answer |
 |---|---|---|
