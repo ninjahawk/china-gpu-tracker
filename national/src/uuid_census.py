@@ -14,6 +14,7 @@ def gh(path,acc=None):
     r=subprocess.run(c,capture_output=True,text=True,timeout=90); time.sleep(3)
     try: return json.loads(r.stdout)
     except Exception: return {'err':(r.stderr or r.stdout)[:200]}
+TIERS=os.environ.get('TIERS'); OUT='data/uuid_census_tiers' if TIERS else 'data/uuid_census'
 found={}
 def take(text,url,name=''):
     zh=bool(ZH.search(text))
@@ -27,6 +28,8 @@ def take(text,url,name=''):
 Q=[]
 for n in('A800-SXM4-80GB','A800 80GB PCIe','H800','H20','RTX 6000D','L20Y'): Q.append(f'"NVIDIA {n}" UUID')
 for n in('A100-SXM4-80GB','A100-SXM4-40GB','H100 80GB HBM3','H200','B200','B300','GB200','GB300'): Q+= [f'"NVIDIA {n}" UUID 显卡',f'"NVIDIA {n}" "UUID: GPU" 环境 报错',f'"NVIDIA {n}" "UUID: GPU" 运行']
+if TIERS:
+    Q=[f'"NVIDIA {n}" "UUID: GPU" {w}' for n in('GeForce RTX 3090','GeForce RTX 4090','GeForce RTX 3060','GeForce RTX 4060','GeForce RTX 5090','GeForce RTX 3080','GeForce GTX 1080 Ti','GeForce RTX 2080 Ti','RTX A6000','RTX A5000','RTX 6000 Ada Generation','Quadro','Tesla T4','Tesla V100','Tesla P40','A10','L20','L40S') for w in('显卡','报错','运行')]
 log=[]
 for q in Q:
     for p in range(1,6):
@@ -34,7 +37,7 @@ for q in Q:
         it=d.get('items',[]); log.append((q,p,d.get('total_count'),len(it),d.get('err','')))
         for i in it: take(i.get('body') or '',i['html_url'])
         if len(it)<100: break
-for n in('A800-SXM4-80GB','H800','H20','H20-3e','A800 80GB PCIe'):
+for n in(() if TIERS else ('A800-SXM4-80GB','H800','H20','H20-3e','A800 80GB PCIe')):
     q=f'"NVIDIA {n} (UUID"'
     for p in(1,2,3):
         d=gh('search/code?'+urllib.parse.urlencode({'q':q,'per_page':100,'page':p}),'Accept: application/vnd.github.text-match+json'); it=d.get('items',[]); log.append((q,p,d.get('total_count'),len(it),d.get('err','')))
@@ -43,11 +46,11 @@ for n in('A800-SXM4-80GB','H800','H20','H20-3e','A800 80GB PCIe'):
         time.sleep(5)
         if len(it)<100: break
 os.makedirs('data',exist_ok=True)
-w=csv.writer(open('data/uuid_census.csv','w')); w.writerow(['uuid_sha256_16','device','chinese_text','china_only_model','url'])
+w=csv.writer(open(OUT+'.csv','w')); w.writerow(['uuid_sha256_16','device','chinese_text','china_only_model','url'])
 c={}
 for u,(d,z,url) in sorted(found.items(),key=lambda x:x[1]):
     only=any(re.search(r'\b'+k,d) for k in CN) or 'L20Y' in d
     w.writerow([hashlib.sha256(u.encode()).hexdigest()[:16],d,int(z),int(only),url]); k=(d,z); c[k]=c.get(k,0)+1
-json.dump(log,open('data/uuid_census_queries.json','w'),ensure_ascii=False,indent=0)
+json.dump(log,open(OUT+'_queries.json','w'),ensure_ascii=False,indent=0)
 for k in sorted(c): print(k,c[k])
 print('queries',len(log),[l for l in log if l[4]][:3])

@@ -414,3 +414,66 @@
 2026-12-28 15:43:13	200	d83ca16e9bc6d8b1	h20q1	https://www.theregister.com/2025/05/29/nvidia_q1_fy_2026/
 2026-12-28 15:45:33	200	481f1599468f95a0	llama3	https://arxiv.org/pdf/2407.21783
 2026-12-28 15:45:35	200	812a3fd645c80725	dsv3	https://arxiv.org/pdf/2412.19437
+2026-12-29 11:12:54	-	-	search	JPR add-in board shipments annual
+2026-12-29 11:12:54	-	-	search	中国 游戏本 出货量 IDC 独显
+2026-12-29 11:12:54	-	-	search	中国 独立显卡 销量 万片
+2026-12-29 11:12:54	-	-	search	Steam survey Simplified Chinese Oct/Nov 2026
+2026-12-29 11:12:54	-	-	search	JPR notebook discrete GPU annual
+2026-12-29 11:12:54	200	5ecce04fb9914b5f	jpr-aib25	https://www.tomshardware.com/pc-components/gpus/nvidia-dominates-discrete-gpu-market-as-sales-of-amd-radeon-graphics-cards-hit-historical-low
+2026-12-29 11:12:55	200	5680b7d0e7dc63e9	jpr-q226	https://www.tomshardware.com/pc-components/gpus/discrete-graphics-card-sales-hit-four-year-record-despite-high-prices-shipments-reach-13-24-million-units-as-market-defies-pc-slump
+2026-12-29 11:12:56	403	a81d4c875b88cf13	jpr-ts	https://www.techspot.com/news/113751-discrete-gpu-shipments-surged-122-despite-weaker-pc.html
+2026-12-29 11:12:59	200	a2a0c7194371f9fb	cn-aib1	https://tech.ifeng.com/c/8rKHzTsZ2S5
+2026-12-29 11:13:00	200	06b206bc0a91310a	cn-aib2	https://www.zhihu.com/tardis/jm/art/2017984755841396790
+2026-12-29 11:13:08	200	59a6717b2669a4e4	cn-aib3	https://diy.zol.com.cn/1279/12798261.html
+2026-12-29 11:13:10	200	ab08c14a9164b654	cn-aib4	https://news.qq.com/rain/a/20260103A05PPR00
+2026-12-29 11:13:12	200	a4895167f063393c	cn-aib5	https://www.ithome.com/0/914/728.htm
+2026-12-29 11:13:14	200	d0417130fefd5632	steam-oct	https://hwbusters.com/news/steam-hardware-survey-october-undoes-september-putting-16gb-and-the-rtx-3060-back-on-top/
+2026-12-29 11:13:16	200	e5db5bee66b8cee5	steam-hw	https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam
+2026-12-29 11:13:17	200	9dd2a676f0fb1fc3	steam-gpu	https://store.steampowered.com/hwsurvey/videocard/
+2026-12-29 11:13:40	-	-	CONTAMINATION	headline seen on a news page: Chinese AI firms bought 1 M NVIDIA GPUs in one year; not used
+2026-12-29 11:13:40	-	-	search	desktop graphics card shipments by year 2016-2023
+2026-12-29 11:13:40	-	-	search	China PC shipments 2021-2025 Canalys
+2026-12-29 11:13:40	-	-	search	博板堂 2025 全年 显卡
+2026-12-29 11:13:40	-	-	search	中国 游戏笔记本 出货量 2021-2024
+2026-12-29 11:13:41	200	da58598dea4195ca	aib-24	https://www.tomshardware.com/tech-industry/amd-grabs-a-share-of-the-gpu-market-from-nvidia-as-gpu-shipments-rise-slightly-in-q4
+2026-12-29 11:13:42	200	6415509dc41f8d5d	aib-20	https://www.tomshardware.com/news/gpu-sales-report-q4-2020-jpr
+2026-12-29 11:13:43	403	028514e510ae4322	aib-21	https://www.techspot.com/news/94070-graphics-card-shipments-surpassed-50-million-mark-last.html
+2026-12-29 11:13:44	200	2e66382d3483652e	aib-26	https://www.tomshardware.com/pc-components/gpus/desktop-graphics-card-shipments-hit-four-year-high-of-12-5-million-despite-increasing-prices-nvidia-takes-90-percent-share-as-gamers-rush-to-beat-looming-price-spikes
+2026-12-29 11:13:47	200	5f53973ae68353b7	aib-16	https://www.anandtech.com/show/10864/discrete-desktop-gpu-market-trends-q3-2016/6
+2026-12-29 11:13:49	403	04637aa9e8300a44	cn-pc2021	https://canalys.com/newsroom/china-PC-market-Q4-2021
+2026-12-29 11:13:50	403	04637aa9e8300a44	cn-pc2022	https://canalys.com/newsroom/china-PC-market-Q4-2022
+2026-12-29 11:13:52	403	04637aa9e8300a44	cn-pc2023	https://canalys-forum-emea.canalys.com/newsroom/chinas-pc-market-q4-2023
+2026-12-29 11:13:54	403	04637aa9e8300a44	cn-pc2024	https://canalys.com/newsroom/china-pc-market-q4-2024
+2026-12-29 11:13:59	200	e60799b503720151	cn-nb25	https://finance.sina.cn/tech/2026-02-08/detail-inhmcmee2920561.d.html
+2026-12-29 11:14:00	200	6e6ce429a3365ccd	steam-cn	https://www.tomshardware.com/desktops/gaming-pcs/huge-os-and-ram-usage-swings-in-steam-survey-likely-to-have-been-influenced-by-china-influx
+2026-12-29 11:14:50	-	-	search	Steam monthly active users 2025 2026
+2026-12-29 11:14:50	-	-	search	全国 网吧 电竞酒店 终端 数量
+2026-12-29 11:14:50	-	-	search	笔记本 独立显卡 占比 洛图
+2026-12-29 11:14:50	-	-	search	天数智芯 招股书 销量
+2026-12-29 11:14:51	200	08c74e3f70d99c1b	cafe1	https://news.pedaily.cn/202608/568222.shtml
+2026-12-29 11:15:52	200	2a5bf281347d1d3b	cafe2	https://www.huxiu.com/article/4888407.html
+2026-12-29 11:15:55	200	15eabebc561b4177	cafe3	https://m.jiemian.com/article/14798309.html
+2026-12-29 11:15:57	200	e8f8f6269cf821fa	iluv	https://www.36kr.com/p/3630245654004999
+2026-12-29 11:16:00	200	109a6eddb56354b6	iluv2	https://www.guancha.cn/economy/2026_01_08_803160.shtml
+2026-12-29 11:16:04	200	347438caa1fbe609	cpc1	https://displaydaily.com/?p=380512
+2026-12-29 11:16:06	200	5b3ad3f94ff6a9a7	cpc2	https://techloy.com/chinas-pc-market-stumbles-in-2024-but-finds-hope-in-a-late-rally
+2026-12-29 11:16:07	200	72efd125c5e05751	cpc3	https://techpowerup.com/forums/threads/320859
+2026-12-29 11:16:12	200	dc15c8f73ac7bfb3	cpc4	https://www.communicationstoday.co.in/?p=341878
+2026-12-29 11:16:16	200	5757d3d0e5c86298	cpc5	https://laoyaoba.com/n/852396
+2026-12-29 11:16:17	403	9aad57cc32612198	steam-mau	https://www.ghacks.net/2026/07/12/steam-passes-200-million-monthly-active-users-50-more-than-playstation/
+2026-12-29 11:16:19	200	2f62b04368b8818d	wk10	https://en.wikipedia.org/wiki/GeForce_GTX_10_series
+2026-12-29 11:16:20	200	1b66341437d93488	wk16	https://en.wikipedia.org/wiki/GeForce_GTX_16_series
+2026-12-29 11:16:21	200	c74164ea71cc787c	wk20	https://en.wikipedia.org/wiki/GeForce_RTX_20_series
+2026-12-29 11:16:23	200	52c4cf13b4daaf26	wk30	https://en.wikipedia.org/wiki/GeForce_RTX_30_series
+2026-12-29 11:16:24	200	c32478423336548a	wk40	https://en.wikipedia.org/wiki/GeForce_RTX_40_series
+2026-12-29 11:16:25	200	465b40ac9f60037d	wk50	https://en.wikipedia.org/wiki/GeForce_RTX_50_series
+2026-12-29 11:16:27	200	7cbe859bf7e63e16	ada-wp	https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf
+2026-12-29 11:16:50	-	-	CONTAMINATION	search summary: IDC 2025 China about 2.2 M NVIDIA, 160,000 AMD, 1.65 M Chinese accelerator cards; FT over 1 M gaming and workstation chips bought by Chinese firms in 2026; not used before freeze-v1.1
+2026-12-29 11:16:50	-	-	search	昇腾310 累计出货
+2026-12-29 11:16:50	-	-	search	workstation GPU China share
+2026-12-29 11:16:50	200	90e0495c244057af	sp-t4	https://www.nvidia.com/en-us/data-center/tesla-t4/
+2026-12-29 11:16:51	200	68c75701c3bdbdc2	sp-v100	https://www.nvidia.com/en-us/data-center/v100/
+2026-12-29 11:16:52	200	2c16fee128e5d4d0	sp-a10	https://www.nvidia.com/en-us/data-center/products/a10-gpu/
+2026-12-29 11:16:54	200	490df3aff1b4ed5a	sp-l4	https://www.nvidia.com/en-us/data-center/l4/
+2026-12-29 11:16:55	403	f514b12e3e609765	sp-310	https://medium.com/@huaweiclouddevelper/a-brief-introduction-to-huawei-ascend-cloud-cbef8f25bc34
+2026-12-29 11:16:56	200	2d97d5da107946c1	wkq	https://en.wikipedia.org/wiki/Quadro
