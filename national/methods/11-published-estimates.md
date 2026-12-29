@@ -7,4 +7,4 @@
 | IFP, October 2026 | 4.6 M H100e by end of 2026 incl. remote access abroad; domestic stock 1.7 M (1.4 to 2.2) | domestic about 1.3 M H100e, end of October |
 
 **Where we differ and why.** (1) Our diverted family is about half of Epoch's: we give AI hardware a smaller share of the customs residual. (2) Our Ascend number for 2025 leans on the US official's statement of at most 200,000; Epoch's is four times that. (3) Our US side counts Google, Amazon and other own-design chips at about a third of US compute and ends four months later. All three differences push our multiplier up. The frozen inputs were not changed because of this page.
-The analyst model had seen earlier versions of such estimates in training; see PREREG section 0.
+Earlier versions of such estimates were known before the work began, so the blinding is not complete; see PREREG section 0.
