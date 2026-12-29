@@ -28,7 +28,9 @@
 
 As of 31 October 2026. The estimate rests more on assumptions than on records.
 
-Last updated: 28 December 2026 (version 1). **[The answer on one page](national/ANSWER.md)** · **[Report](national/REPORT.md)** · **[Ledger, 254 rows](national/LEDGER.csv)** · **[Review log](national/review/REVIEW-LOG.md)** · **[Changes](national/CHANGELOG.md)**
+Counting cards of every size, China has about 110 million (70 to 170 million). Nine in ten are gaming cards, which are not training chips.
+
+Last updated: 29 December 2026 (version 1.1). **[The answer on one page](national/ANSWER.md)** · **[Report](national/REPORT.md)** · **[Ledger, 280 rows](national/LEDGER.csv)** · **[Review log](national/review/REVIEW-LOG.md)** · **[Changes](national/CHANGELOG.md)**
 
 The count combines customs data, company filings, tenders, court files, official figures and board IDs. The board-ID census below was the first of these methods. It proves single boards and says nothing about the national stock.
 

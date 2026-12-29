@@ -1,5 +1,5 @@
 # Review log, national count
-Three rounds by fresh reviewers that saw only the frozen files and a fixed text (`*-prompt.txt`, answers word for word in `*-answer.md`). All three: "stands with changes". They are automated reviewers, not human experts. A fourth, independent round was planned and **is missing**: the tool could not be reached on 28 December 2026.
+Three rounds by fresh reviewers that saw only the frozen files and a fixed text (`*-prompt.txt`, answers word for word in `*-answer.md`). All three: "stands with changes". They are automated reviewers, not human experts. A fourth, independent round was planned and **is missing**: the tool could not be reached on 28 December 2026, nor in two tries on 29 December 2026. A missing round is not a pass.
 
 | round | finding | answer |
 |---|---|---|
@@ -20,3 +20,19 @@ Three rounds by fresh reviewers that saw only the frozen files and a fixed text 
 | 3 | chips abroad counted as mainland | accepted: mainland share 85 to 100 % |
 | 3 | no PROVEN-b row meets the rule; 46 boards have no place | accepted: PROVEN-b is zero, boards reported apart |
 | 3 | the interval is mostly the hand-set error factor | true and stated; the run without the factor is in `data/estimate_nofactor.md` |
+
+## Round 5, inference, workstation and gaming cards (29 December 2026)
+One fresh automated reviewer, on the tag `freeze-v1.1`. Verdict: "stands with changes". Text and answer: `r5-tiers-prompt.txt`, `r5-tiers-answer.md`.
+
+| finding | answer |
+|---|---|
+| intervals must be a factor 4 wide | rejected as a rule: that sentence covers the diverted family. The error factors were widened anyway, to 0.65 and 1.54 |
+| gaming cards rated too fast | accepted. Checked with NVIDIA's own H100 article (row K20): same basis now, about half the speed |
+| one total of all cards misleads | partly: the number of cards stays, because it is the question, with a plain sentence beside it. Their FLOP/s are no longer added up |
+| both cross-checks lie above the route used | accepted: stated in ANSWER.md with the mixed value. The rule fixed beforehand keeps the first route |
+| laptops live shorter | accepted: own life, 4 to 7.5 years |
+| older years are typed in without rows | true: boards before 2019 and in 2021, PCs before 2022 and after 2024, and revenue before FY2024. They are assumptions and named in methods/10 |
+| networking taken off wrongly | half: training share, networking and rest must add up to the whole, so it stays. FY2025 now uses the same share as the other years |
+| mainland share missing | accepted for inference and workstation cards |
+| small makers counted in two tiers | accepted: Iluvatar and MetaX stay in the training group |
+| price range of workstation cards too narrow | accepted: 500 to 2,000 USD |

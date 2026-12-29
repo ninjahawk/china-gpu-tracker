@@ -1,0 +1,34 @@
+uuid_sha256_16,device,chinese_text,china_only_model,url
+ca9cc3307eda932b,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+0b3529efacd33bbf,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+074d5779611527d3,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+20717fb6aff5ce91,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+d6e742b053ccf7f3,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+603460e0fd14cffb,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+65b9ceadb67cafe9,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+8564b9af3f560589,A100-SXM4-80GB,1,0,https://github.com/InfiniTensor/InfiniTrain/pull/123
+289353f3ada9142d,GeForce GTX 1050,1,0,https://github.com/Project-HAMi/HAMi/issues/1128
+02a1a6a5ae069110,GeForce RTX 2060,0,0,https://github.com/NVIDIA/open-gpu-kernel-modules/issues/483
+2beec68916868a02,GeForce RTX 2060 SUPER,0,0,https://github.com/NVIDIA/nvidia-docker/issues/1496
+f41070780c43f6d2,GeForce RTX 2080 Ti,1,0,https://github.com/PaddlePaddle/PaddleDetection/issues/7597
+736a097807a0f599,GeForce RTX 2080 Ti,1,0,https://github.com/PaddlePaddle/PaddleDetection/issues/7597
+71bd0ed126d0ad74,GeForce RTX 2080 Ti,1,0,https://github.com/PaddlePaddle/PaddleDetection/issues/7597
+c369dcbde5b8d845,GeForce RTX 2080 Ti,1,0,https://github.com/PaddlePaddle/PaddleDetection/issues/7597
+56173e9e806524e9,GeForce RTX 3080 Ti,0,0,https://github.com/wilicc/gpu-burn/issues/89
+42f86290f40bd330,GeForce RTX 3080 Ti,0,0,https://github.com/wilicc/gpu-burn/issues/89
+135d40390831d51f,GeForce RTX 3090,1,0,https://github.com/GaryOAO/UUWay/issues/15
+ee7a8c869303d201,GeForce RTX 3090,1,0,https://github.com/Project-HAMi/HAMi/issues/595
+a8cd474d1e8e361c,GeForce RTX 3090,1,0,https://github.com/TeamMonad/LabWeaver/pull/194
+9007542a72c7f5bb,GeForce RTX 3090,1,0,https://github.com/TekhneC/server-issues-collect/issues/3
+d8828c552c5315c4,GeForce RTX 3090,1,0,https://github.com/TekhneC/server-issues-collect/issues/3
+48702f9c4595ac69,GeForce RTX 3090,1,0,https://github.com/TekhneC/server-issues-collect/issues/3
+129b570f2538c974,GeForce RTX 3090,1,0,https://github.com/TekhneC/server-issues-collect/issues/3
+3014bbeeb5ab4a2e,GeForce RTX 3090,1,0,https://github.com/TekhneC/server-issues-collect/issues/3
+29c578dad0aa36da,GeForce RTX 3090,1,0,https://github.com/TekhneC/server-issues-collect/issues/3
+a01445eeb5fbace3,GeForce RTX 4090,0,0,https://github.com/NVIDIA/nvidia-container-toolkit/issues/381
+86d500cfa70e8e01,H100 PCIe,1,0,https://github.com/Project-HAMi/HAMi/issues/620
+3d14c6a190f22707,L20,1,0,https://github.com/1Panel-dev/1Panel/issues/10990
+17157511c46b4d5a,L20,1,0,https://github.com/1Panel-dev/1Panel/issues/10990
+d3d42bad982cc94d,L20,1,0,https://github.com/1Panel-dev/1Panel/issues/10990
+29b3ed8f2ca299f1,L20,1,0,https://github.com/1Panel-dev/1Panel/issues/10990
+908989e0d6923584,Quadro P520,1,0,https://github.com/hiyouga/LlamaFactory/issues/8085

@@ -277,7 +277,7 @@
    "low": 0.01,
    "high": 0.045,
    "form": "triangular mode 0.025",
-   "basis": "A from R K12 K13, halved to the basis of the H100 figure"
+   "basis": "A from R K13 K21, on the basis of the H100 figure (R K20)"
   },
   "China share of NVIDIA professional revenue": {
    "low": 0.12,

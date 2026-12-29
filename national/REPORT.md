@@ -1,5 +1,5 @@
-# Report, version 1 (28 December 2026)
-Short form: [ANSWER.md](ANSWER.md). Rules fixed before the search: [PREREG.md](PREREG.md), with nine dated amendments. Double counting: [OVERLAP.md](OVERLAP.md). Every source row: [LEDGER.csv](LEDGER.csv).
+# Report, version 1.1 (29 December 2026)
+Short form: [ANSWER.md](ANSWER.md). Rules fixed before the search: [PREREG.md](PREREG.md), with eleven dated amendments. Double counting: [OVERLAP.md](OVERLAP.md). Every source row: [LEDGER.csv](LEDGER.csv).
 
 ## A. Count on the mainland, by chip
 Installed and working on 31 October 2026. Thousand units, median and 80 % interval.
@@ -25,10 +25,20 @@ Installed and working on 31 October 2026. Thousand units, median and 80 % interv
 
 Chinese-made chips are 2,754 (1,913 to 3,960) thousand of these and about 59 % of the FLOP/s. Hong Kong: 48 (30 to 66) thousand H200. Under Chinese control abroad: 222 (90 to 552) thousand, an assumption with one anchor. Rented from US clouds: not counted.
 
-Blackwell chips (B200, B300, GB200, GB300) are inside "NVIDIA, not sold under licence". Records do not let us split them by model. Intel Gaudi, Enflame and older inference chips are not in the sum.
+Blackwell chips (B200, B300, GB200, GB300) are inside "NVIDIA, not sold under licence". Records do not let us split them by model. Intel Gaudi is not in the sum.
 
-### Not estimated yet: inference, workstation and gaming cards
-What is on record: Enflame sold 129,036 cards and modules from 2023 to 2025. Cambricon sold 1.34 million boards of all sizes from 2021 to 2025, most of them small edge cards. China imported about 92 million units under customs code 8471.80 from 2020 to 2025, but that code holds many kinds of computer parts.
+### Cards of every other size
+| tier | thousand units | mean speed assumed | rests on |
+|---|---:|---|---|
+| inference, NVIDIA | 1,057 (560 to 2,049) | 50 to 120 TFLOP/s | China data-centre revenue not spent on training chips / assumed price |
+| inference, Ascend 310 family | 374 (173 to 796) | 10 to 120 | assumption |
+| inference, Enflame | 241 (151 to 389) | 60 to 200 | units in the prospectus to 2025 (129,036), revenue for 2026 |
+| inference, Cambricon to 2023, Kunlun 1 and 2 | 72 (33 to 159) | 100 | assumption |
+| workstation | 2,825 (1,517 to 5,288) | 15 to 70 | NVIDIA professional revenue x assumed China share / assumed price |
+| gaming, desktop and laptop | 98,262 (60,883 to 158,076) | 10 to 45 | world shipments x assumed China share x assumed life |
+| **all cards, training included** | **108,260 (70,693 to 168,280)** | | |
+
+These tiers rest almost only on assumptions. No published count was found to compare them with. Cambricon also sold more than a million small edge modules, which are not counted. Details: [methods/10-other-tiers.md](methods/10-other-tiers.md).
 
 ## B. Compute
 | measure | China, mainland | United States |
@@ -81,4 +91,4 @@ Assumptions carry 96 % of the variance explained by the top inputs. So the estim
 Tag `freeze-v1`, before any published estimate was opened: 5,460 (3,990 to 7,490) thousand units, 2,096 (1,483 to 3,012) EFLOP/s, ratio 11.7 (7.5 to 18.1), single cluster 31.5 (12.9 to 57.0). The changes since then come from the review rounds and are listed in PREREG amendments 8 and 9.
 
 ## Reproduce
-`python3 src/estimate.py`, `NOFACTOR=1 python3 src/estimate.py`, `python3 src/report.py`, `python3 src/report_tables.py`. `src/ledger_main.py` checks every quote of the main rows against the fetched pages and needs them in `extracts/` (fetch with `src/get.sh`, addresses in SOURCES-OPENED.log).
+`python3 src/estimate.py`, `NOFACTOR=1 python3 src/estimate.py`, `python3 src/tiers.py` (from any folder), `python3 src/report.py`, `python3 src/report_tables.py`. `src/ledger_main.py` checks every quote of the main rows against the fetched pages and needs them in `extracts/` (fetch with `src/get.sh`, addresses in SOURCES-OPENED.log).

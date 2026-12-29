@@ -29,7 +29,7 @@ Q=[]
 for n in('A800-SXM4-80GB','A800 80GB PCIe','H800','H20','RTX 6000D','L20Y'): Q.append(f'"NVIDIA {n}" UUID')
 for n in('A100-SXM4-80GB','A100-SXM4-40GB','H100 80GB HBM3','H200','B200','B300','GB200','GB300'): Q+= [f'"NVIDIA {n}" UUID 显卡',f'"NVIDIA {n}" "UUID: GPU" 环境 报错',f'"NVIDIA {n}" "UUID: GPU" 运行']
 if TIERS:
-    Q=[f'"NVIDIA {n}" "UUID: GPU" {w}' for n in('GeForce RTX 3090','GeForce RTX 4090','GeForce RTX 3060','GeForce RTX 4060','GeForce RTX 5090','GeForce RTX 3080','GeForce GTX 1080 Ti','GeForce RTX 2080 Ti','RTX A6000','RTX A5000','RTX 6000 Ada Generation','Quadro','Tesla T4','Tesla V100','Tesla P40','A10','L20','L40S') for w in('显卡','报错','运行')]
+    Q=[f'{a} {w}' for a in('"nvidia-smi -L"','"UUID: GPU" "GPU 0"','"GPU UUID" "Product Name"','"nvidia-smi" "UUID" GeForce') for w in('显卡','驱动','容器','报错','识别','推理','训练')]
 log=[]
 for q in Q:
     for p in range(1,6):
@@ -46,6 +46,7 @@ for n in(() if TIERS else ('A800-SXM4-80GB','H800','H20','H20-3e','A800 80GB PCI
         time.sleep(5)
         if len(it)<100: break
 os.makedirs('data',exist_ok=True)
+found={u:v for u,v in found.items() if not re.search(r'-\d+[QCAB]$',v[0])}  # virtual slices are not boards
 w=csv.writer(open(OUT+'.csv','w')); w.writerow(['uuid_sha256_16','device','chinese_text','china_only_model','url'])
 c={}
 for u,(d,z,url) in sorted(found.items(),key=lambda x:x[1]):
