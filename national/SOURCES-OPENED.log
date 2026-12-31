@@ -492,3 +492,144 @@
 2026-12-29 11:24:01	-	-	METHOD11	search for a published installed base of discrete GPUs in China: none found
 2026-12-29 11:24:01	-	-	search	中国算力发展指数白皮书 计算方法; 行动计划 智能算力 定义
 2026-12-29 11:24:01	200	a6c74d4d7b342767	hopper	https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
+2026-12-31 10:17:58	200	d4571c8cc41a0e85	da04382	https://comtradeapi.un.org/public/v1/getDA/C/M/HS?reporterCode=156
+2026-12-31 10:18:03	200	7350595137e7758a	da7129b	https://comtradeapi.un.org/public/v1/getDA/C/M/HS?reporterCode=344
+2026-12-31 10:18:08	200	f3680a1dd8407c30	dad7b80	https://comtradeapi.un.org/public/v1/getDA/C/M/HS?reporterCode=490
+2026-12-31 10:18:13	200	1e79d703a7c771a8	da901fa	https://comtradeapi.un.org/public/v1/getDA/C/M/HS?reporterCode=458
+2026-12-31 10:18:18	200	786976c68a5b4191	da454d2	https://comtradeapi.un.org/public/v1/getDA/C/A/HS?reporterCode=156
+2026-12-31 10:20:44	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202401&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:20:49	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202402&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:20:55	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202403&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:00	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202404&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:06	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202405&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:15	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202406&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:21	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202407&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:26	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202408&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:32	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202409&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:41	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202410&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:46	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202411&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:51	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202412&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:21:59	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202501&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:22:05	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202502&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:22:18	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202503&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:22:24	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202504&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:22:29	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202505&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:22:35	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202506&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:22:41	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202507&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:22:50	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202508&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:00	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202509&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:07	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202510&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:12	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202511&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:17	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202512&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:23	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202601&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:29	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202602&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:34	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202603&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:40	14 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202604&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:46	10 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202605&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:51	10 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202606&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:23:56	10 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202607&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:24:04	10 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202608&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:24:09	10 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202609&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:24:15	8 rows	-	comtrade	https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=344,458,842,702&period=202610&cmdCode=847150,847180&flowCode=X&partnerCode=156,344&customsCode=C00&motCode=0&partner2Code=0
+2026-12-31 10:24:20	200	14792d3784d71436	gacc-pre	http://english.customs.gov.cn/statics/report/preliminary.html
+2026-12-31 10:24:21	200	db7fb629b7725303	gacc-mon	http://english.customs.gov.cn/statics/report/monthly.html
+2026-12-31 10:24:27	200	cff96218500df93d	nda-form	https://opendata.sz.gov.cn/files/article-images/全国数据资源统计调查制度.pdf
+2026-12-31 10:24:31	200	e91f29f73991f007	prov1	https://www.ncsti.gov.cn/kjdt/kjrd/202609/t20260915_256165.html
+2026-12-31 10:24:34	200	2bfc8fcdd43ab740	prov2	https://www.news.cn/info/20260912/b7fc48ee5dc341e89f385baa7b1be8e3/c.html
+2026-12-31 10:24:42	200	f8b49233d8a06aaf	prov3	https://www.bjnews.com.cn/detail/1789427116189861.html
+2026-12-31 10:24:43	000	-	prov4	https://163.com/dy/article/L6GNA4DR0519DDQ2.html
+2026-12-31 10:24:47	200	ad7ba3543bb22c58	m1882	https://m.c114.com.cn/w16-1308857.html
+2026-12-31 10:24:49	200	f9e33796585dd0b0	prov5	https://www.stdaily.com/web/gdxw/2026-11/20/content_616335.html
+2026-12-31 10:25:18	-	-	search	海关 84718 8位 月度 2026
+2026-12-31 10:25:18	-	-	search	算力 统计调查 填报 智能算力 指标解释
+2026-12-31 10:25:18	-	-	search	2026中国算力大会 报告 各省 智能算力
+2026-12-31 10:25:18	-	-	search	NVIDIA Huawei Cambricon filings 30 Dec 2026
+2026-12-31 10:25:18	-	-	search	河北 556 EFLOPS
+2026-12-31 10:25:18	-	-	search	十五五 规划 智能算力 1590 注
+2026-12-31 10:25:18	-	-	search	全省 智能算力规模 2026
+2026-12-31 10:25:28	200	3e623d05d21be41b	plan155	https://image.cls.cn/admin/20260907/pdf/BcYJGC9Rtlv2/%E4%BF%A1%E6%81%AF%E9%80%9A%E4%BF%A1%E8%A1%8C%E4%B8%9A%E5%8F%91%E5%B1%95%E2%80%9C%E5%8D%81%E4%BA%94%E4%BA%94%E2%80%9D%E8%A7%84%E5%88%92.pdf
+2026-12-31 10:25:29	000	-	heb1	https://c.m.163.com/news/a/L609Q743051288FS.html
+2026-12-31 10:25:31	200	0f8afa5f30d82989	heb2	https://www.cnfin.com/yw-lb/detail/20260912/4469088_1.html
+2026-12-31 10:25:33	200	2f69eb994de6b364	heb3	https://cn.chinadaily.com.cn/a/202609/21/WS6ab0dac3e4b09a165c78b97a.html
+2026-12-31 10:25:36	200	c828faf0dce49473	rep26	https://m.gmw.cn/2026-09/13/content_1304563129.htm
+2026-12-31 10:25:39	200	e56e6d93c56bd5ba	rep26b	https://www.cnfin.com/hg-lb/detail/20260912/4469087_1.html
+2026-12-31 10:26:28	200	6ab8848cd3c710c7	idx25	https://www.caict.ac.cn/kxyj/qwfb/ztbg/202509/P020250910593366724819.pdf
+2026-12-31 10:26:30	200	99935f0d408d0a54	idx26b	https://pdf.dfcfw.com/pdf/H3_AP202609241829866568_1.pdf
+2026-12-31 10:26:34	200	8ac26fdafafb3114	gacc14-2611	http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html
+2026-12-31 10:26:37	200	90c302e1eb2e019f	gacc16-2611	http://english.customs.gov.cn/Statics/b0ad05ae-0160-4278-859f-04bedf4ad558.html
+2026-12-31 10:26:38	200	42f6ac1388e9a9df	gacc18-2611	http://english.customs.gov.cn/Statics/9d009936-85ba-46d8-a4e6-4e08d677c72d.html
+2026-12-31 10:26:42	200	e92e07bb079178cc	gacc2-2611	http://english.customs.gov.cn/Statics/b2b0f20a-78ac-48a6-b7d4-0400054e379d.html
+2026-12-31 10:28:30	200	bcf96aae59adc5b9	gacc-idx-2022	http://english.customs.gov.cn/statics/report/monthly2022.html
+2026-12-31 10:28:32	200	c76b983f9749331b	gacc14-2212	http://english.customs.gov.cn/Statics/c5ecc8b6-d87f-4744-91bf-c2d08d1a60aa.html
+2026-12-31 10:28:35	200	22acbe9d453b5c9e	gacc16-2212	http://english.customs.gov.cn/Statics/d1f1f603-03c5-49f6-9a2c-3f4e7cb4fe5d.html
+2026-12-31 10:28:40	200	d7199eb5da593594	gacc-idx-2023	http://english.customs.gov.cn/statics/report/monthly2023.html
+2026-12-31 10:28:42	200	6c92d885eace4805	gacc14-2312	http://english.customs.gov.cn/Statics/18476168-7c4d-4601-a2ec-baff9b7ff40a.html
+2026-12-31 10:28:44	200	507b1f64ebc1ee6e	gacc16-2312	http://english.customs.gov.cn/Statics/4c4d5570-5bda-491d-ae69-da4bd57b78b9.html
+2026-12-31 10:28:46	200	c90eaf138e4e36fe	gacc-idx-2024	http://english.customs.gov.cn/statics/report/monthly2024.html
+2026-12-31 10:28:48	200	6eca78be60a3c2a4	gacc14-2412	http://english.customs.gov.cn/Statics/f0701344-a675-4206-adf0-eeb625630dee.html
+2026-12-31 10:28:53	200	b335e250593e0fc6	gacc16-2412	http://english.customs.gov.cn/Statics/6e777d16-f3d8-44e3-95f9-5ff2904041d2.html
+2026-12-31 10:28:54	200	14f6fc765cd0f223	gacc-idx-2025	http://english.customs.gov.cn/statics/report/monthly2025.html
+2026-12-31 10:28:56	200	415725e121fb2429	gacc14-2501	http://english.customs.gov.cn/Statics/2788fd3a-8af4-4e87-b61f-fdba22f7c831.html
+2026-12-31 10:28:59	200	e80fec8e6ae40129	gacc14-2502	http://english.customs.gov.cn/Statics/113e0622-eb9c-463a-8ca8-035e88f32f76.html
+2026-12-31 10:29:03	200	b9e146a5aa236ad0	gacc14-2503	http://english.customs.gov.cn/Statics/3341a51d-979f-400b-88a0-c55b58201b09.html
+2026-12-31 10:29:05	200	f9b4a76f8c38b18f	gacc14-2504	http://english.customs.gov.cn/Statics/0a3eb106-4465-4b6d-8b99-864289b0b088.html
+2026-12-31 10:29:07	200	37a52d0c4d0f3eac	gacc14-2505	http://english.customs.gov.cn/Statics/4654ed9a-040c-4575-9a7a-ac10a020bb2a.html
+2026-12-31 10:29:09	200	2b4279c6632e3714	gacc14-2506	http://english.customs.gov.cn/Statics/546cbce8-9275-4842-9b53-ddc3a31892ae.html
+2026-12-31 10:29:16	200	f6f561ad57f8b67d	gacc14-2507	http://english.customs.gov.cn/Statics/9b78753e-680d-46de-80fa-905c70151989.html
+2026-12-31 10:29:18	200	4d257acd15b72662	gacc14-2508	http://english.customs.gov.cn/Statics/27f7821a-8460-4854-b78f-a437948ca16d.html
+2026-12-31 10:29:21	200	781de07c7e19c821	gacc14-2509	http://english.customs.gov.cn/Statics/0bde2885-0bce-47fe-8d1a-2000a153ffcc.html
+2026-12-31 10:29:23	200	0124d5f8e6aba6ce	gacc14-2510	http://english.customs.gov.cn/Statics/1cb2e30e-cdad-44ba-8eab-5b8d1a62e193.html
+2026-12-31 10:29:29	200	b9f1666ee9db9aad	gacc14-2511	http://english.customs.gov.cn/Statics/875a01f9-11d8-41be-9da0-f2473de7f3ef.html
+2026-12-31 10:29:31	200	90774942cdc99a4c	gacc14-2512	http://english.customs.gov.cn/Statics/c8c25c56-74ff-42fe-83de-272b15d79f45.html
+2026-12-31 10:29:33	200	10068dc9e5930033	gacc16-2501	http://english.customs.gov.cn/Statics/5b956127-4943-4b5e-80c1-c2340e805ef4.html
+2026-12-31 10:29:35	200	68347a8012110ada	gacc16-2502	http://english.customs.gov.cn/Statics/24aa57f6-28df-43be-95be-d12738bcdfdb.html
+2026-12-31 10:29:39	200	346035992e6557be	gacc16-2503	http://english.customs.gov.cn/Statics/0dfa06e4-6bed-4fd7-8809-03d737b7be7f.html
+2026-12-31 10:29:42	200	ea1c83cf8d45b198	gacc16-2504	http://english.customs.gov.cn/Statics/31759505-129a-4711-af86-493f41770681.html
+2026-12-31 10:29:46	200	e03029333bb89dd7	gacc16-2505	http://english.customs.gov.cn/Statics/4cd349ac-2808-4bbd-a1d2-bed0d0234e2f.html
+2026-12-31 10:29:49	200	0af043cd0a7e052f	gacc16-2506	http://english.customs.gov.cn/Statics/85a9480f-9145-4d2c-9358-aa0d76eb4d17.html
+2026-12-31 10:29:51	200	6e01023b9b32d3e2	gacc16-2507	http://english.customs.gov.cn/Statics/566e18a8-c467-4c38-9345-df22f7d1cdda.html
+2026-12-31 10:29:54	200	f2974bf19d0824aa	gacc16-2508	http://english.customs.gov.cn/Statics/a4c141f6-c6f9-4b07-94c3-0f0f0aa81758.html
+2026-12-31 10:29:58	200	276d423270543359	gacc16-2509	http://english.customs.gov.cn/Statics/04ea41fb-b88f-427b-8b7c-e84cd332a7d0.html
+2026-12-31 10:30:00	200	e0e577489dc48c89	gacc16-2510	http://english.customs.gov.cn/Statics/2a1f1ba7-70e1-4d88-b0cb-0bfb208359c7.html
+2026-12-31 10:30:05	200	f4ee08da5901f1ff	gacc16-2511	http://english.customs.gov.cn/Statics/5e3215cb-00e5-4dfd-954b-90c3651f8cda.html
+2026-12-31 10:30:08	200	56c23bb5e485eb6c	gacc16-2512	http://english.customs.gov.cn/Statics/67b0f2b4-20f2-405b-bd3c-d82f58ca29f6.html
+2026-12-31 10:30:09	200	db7fb629b7725303	gacc-idx-2026	http://english.customs.gov.cn/statics/report/monthly.html
+2026-12-31 10:30:24	200	60597df4ca1181e8	gacc14-2601	http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
+2026-12-31 10:30:26	200	16f8f28b44eb3c5d	gacc14-2602	http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
+2026-12-31 10:30:39	200	705c6f4f03a262dc	gacc14-2603	http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
+2026-12-31 10:30:42	200	52885887606fbf02	gacc14-2604	http://english.customs.gov.cn/Statics/8a5a4748-f96f-4252-8a68-cfd3e8e0dbc4.html
+2026-12-31 10:30:44	200	4e7c403a5a032042	gacc14-2605	http://english.customs.gov.cn/Statics/66af1275-fa63-4fcb-82f9-d2e9770a8e6b.html
+2026-12-31 10:30:46	200	fe99c006eefd9f47	gacc14-2606	http://english.customs.gov.cn/Statics/e8a76dfa-0cd3-44ba-ac42-239109c0c283.html
+2026-12-31 10:30:49	200	6a786ff3007b0b7f	gacc14-2607	http://english.customs.gov.cn/Statics/e50833c5-2b72-43c7-9b7a-46f8ed6bbb60.html
+2026-12-31 10:30:51	200	36bf056f1be9a74b	gacc14-2608	http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
+2026-12-31 10:30:55	200	4ac740afb5112ce5	gacc14-2609	http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
+2026-12-31 10:31:03	200	08fb2b706afb8b03	gacc14-2610	http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-12-31 10:31:05	200	1c646ce0a96b37f8	gacc16-2601	http://english.customs.gov.cn/Statics/a30cafcc-4192-46b3-b8dc-3ac9f84b6332.html
+2026-12-31 10:31:19	200	1991693553359f54	gacc16-2602	http://english.customs.gov.cn/Statics/5af3ff67-8f8f-4e91-b777-1d5599047536.html
+2026-12-31 10:31:21	200	8c3449ff2b854d6d	gacc16-2603	http://english.customs.gov.cn/Statics/95fee159-2ee5-4773-b164-843de4f7f3ea.html
+2026-12-31 10:31:24	200	4432f5a90dc85f3b	gacc16-2604	http://english.customs.gov.cn/Statics/5acdd3ea-aefa-462b-8fe4-2e4683475b6e.html
+2026-12-31 10:31:26	200	98577e286c91a9e2	gacc16-2605	http://english.customs.gov.cn/Statics/99687d13-8162-46cf-a351-7aca9ca5ffb6.html
+2026-12-31 10:31:28	200	4a20e17257f08d50	gacc16-2606	http://english.customs.gov.cn/Statics/64e15ffc-7721-4185-95db-3ec2012ff87e.html
+2026-12-31 10:31:31	200	0fce41936beead54	gacc16-2607	http://english.customs.gov.cn/Statics/83b15ba7-84b2-4628-a65c-b7387b4f832b.html
+2026-12-31 10:31:33	200	1fb84001c4acfde6	gacc16-2608	http://english.customs.gov.cn/Statics/4040d94c-69a6-4d09-a03f-109154f62b4e.html
+2026-12-31 10:31:38	200	8082849491ada84b	gacc16-2609	http://english.customs.gov.cn/Statics/cb906519-f621-41a7-a1c1-46b09234c389.html
+2026-12-31 10:31:41	200	2395311c916ced96	gacc16-2610	http://english.customs.gov.cn/Statics/7f361162-8601-4728-8b7e-112c3371ae42.html
+2026-12-31 10:32:50	200	3c04463174263022	peo912	https://finance.people.com.cn/n1/2026/0912/c1004-40797500.html
+2026-12-31 10:32:53	200	409d4ffca881452f	bjn	https://www.bjnews.com.cn/detail/1789975289189367.html
+2026-12-31 10:32:54	200	4a89f6e2d3cadd49	idx25b	https://pdf.dfcfw.com/pdf/H3_AP202509191746485183_1.pdf
+2026-12-31 10:32:56	200	a559a73cd28face1	yic25	https://www.yicai.com/news/103006786.html
+2026-12-31 10:33:10	000	-	sina1882	https://finance.sina.com.cn/tech/roll/2026-04-21/doc-inhvfqcn7020265.shtml
+2026-12-31 10:33:19	-	-	cninfo-688256	http://www.cninfo.com.cn/new/hisAnnouncement/query (2026-12-15 to 2026-12-31)
+2026-12-31 10:33:22	-	-	cninfo-688795	http://www.cninfo.com.cn/new/hisAnnouncement/query (2026-12-15 to 2026-12-31)
+2026-12-31 10:33:26	-	-	cninfo-688802	http://www.cninfo.com.cn/new/hisAnnouncement/query (2026-12-15 to 2026-12-31)
+2026-12-31 10:33:29	-	-	cninfo-688041	http://www.cninfo.com.cn/new/hisAnnouncement/query (2026-12-15 to 2026-12-31)
+2026-12-31 10:33:43	200	207831e7d83b5f0e	mt-1229	http://static.cninfo.com.cn/finalpage/2026-12-29/1225752532.PDF
+2026-12-31 10:33:45	200	e8128069a73fb1d4	hygon-1215	http://static.cninfo.com.cn/finalpage/2026-12-15/1225725460.PDF
+2026-12-31 10:33:49	-	-	hkex-6082	https://www1.hkexnews.hk/search/titlesearch.xhtml (2026-12-15 to 2026-12-31)
+2026-12-31 10:33:52	-	-	hkex-9903	https://www1.hkexnews.hk/search/titlesearch.xhtml (2026-12-15 to 2026-12-31)
+2026-12-31 10:34:04	200	8e45179453b1f725	lut1	https://trendandticker.com/news/markets/semiconductors/2026-12-17/lutnick-nvidia-nvda-h200-china-127000-licensed
+2026-12-31 10:34:06	200	b1e7b9812f83cd82	cnbc1119	https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html
+2026-12-31 10:34:07	403	b75bc1720081259a	forbes1231	https://forbes.com/sites/guneyyildiz/2026/12/31/hormuz-ai-and-power-my-2026-in-ten-numbers
+2026-12-31 10:34:20	200	3e6e6124d44c29a8	luttr	https://techpolicy.press/transcript-of-commerce-secretary-howard-lutnicks-testimony-to-the-senate-banking-committee
+2026-12-31 10:34:23	200	38f065e17a1f6af5	luttr2	https://singjupost.com/full-transcript-of-howard-lutnicks-testimony-at-senate-hearing-dec-17-2026/
+2026-12-31 10:41:50	-	-	review	outside review route closed, round missing

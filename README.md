@@ -21,16 +21,16 @@
 <!-- national:start -->
 ## How many AI chips does China have?
 
-**China has about 4.6 million training-class AI chips working on the mainland (80 % interval 3.3 to 6.6 million), with about 1,800 EFLOP/s at FP16. That equals about 1.8 million NVIDIA H100s.**
+**China has about 4.7 million training-class AI chips working on the mainland (80 % interval 3.3 to 6.7 million), with about 1,900 EFLOP/s at FP16. That equals about 1.9 million NVIDIA H100s.**
 
-**The United States has about 14 times as much AI computing power (9 to 21 times).** If each country could put everything it has on one model, that is how much faster the US would train it.
-**On the largest single cluster on record in each country, the US could train the same model about 44 times faster (16 to 74 times).**
+**The United States has about 13 times as much AI computing power (8 to 20 times).** If each country could put everything it has on one model, that is how much faster the US would train it.
+**On the largest single cluster on record in each country, the US could train the same model about 45 times faster (16 to 74 times).**
 
 As of 31 October 2026. The estimate rests more on assumptions than on records.
 
 Counting cards of every size, China has about 110 million (70 to 170 million). Nine in ten are gaming cards, which are not training chips.
 
-Last updated: 29 December 2026 (version 1.1). **[The answer on one page](national/ANSWER.md)** · **[Report](national/REPORT.md)** · **[Ledger, 280 rows](national/LEDGER.csv)** · **[Review log](national/review/REVIEW-LOG.md)** · **[Changes](national/CHANGELOG.md)**
+Last updated: 31 December 2026 (version 1.2). **[The answer on one page](national/ANSWER.md)** · **[Report](national/REPORT.md)** · **[Ledger, 302 rows](national/LEDGER.csv)** · **[Review log](national/review/REVIEW-LOG.md)** · **[Changes](national/CHANGELOG.md)**
 
 The count combines customs data, company filings, tenders, court files, official figures and board IDs. The board-ID census below was the first of these methods. It proves single boards and says nothing about the national stock.
 

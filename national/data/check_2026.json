@@ -1,0 +1,67 @@
+{
+ "bulletin_vs_comtrade_BUSD": {
+  "2022": {
+   "8471.50 bulletin": 3.21,
+   "8471.50 comtrade": 3.21,
+   "8473.30 bulletin": 22.44,
+   "8473.30 comtrade": 22.44,
+   "rest line": 7.37,
+   "8471.80 comtrade": 5.6,
+   "small codes": 1.77,
+   "four-origin share": 0.399
+  },
+  "2023": {
+   "8471.50 bulletin": 4.84,
+   "8471.50 comtrade": 4.84,
+   "8473.30 bulletin": 15.0,
+   "8473.30 comtrade": 15.0,
+   "rest line": 12.8,
+   "8471.80 comtrade": 11.42,
+   "small codes": 1.38,
+   "four-origin share": 0.545
+  },
+  "2024": {
+   "8471.50 bulletin": 11.8,
+   "8471.50 comtrade": 11.8,
+   "8473.30 bulletin": 22.88,
+   "8473.30 comtrade": 22.88,
+   "rest line": 23.99,
+   "8471.80 comtrade": 22.52,
+   "small codes": 1.48,
+   "four-origin share": 0.69
+  },
+  "2025": {
+   "8471.50 bulletin": 21.91,
+   "8471.50 comtrade": 21.74,
+   "8473.30 bulletin": 28.55,
+   "8473.30 comtrade": 28.78,
+   "rest line": 21.37,
+   "8471.80 comtrade": 20.2,
+   "small codes": 1.17,
+   "four-origin share": 0.652
+  }
+ },
+ "both_codes_plus_small_BUSD": {
+  "202509": 35.5,
+  "202510": 38.0,
+  "202512": 43.3,
+  "202609": 35.6,
+  "202610": 41.7,
+  "202611": 46.7
+ },
+ "HK_exports_to_China_both_codes_BUSD": {
+  "2024": 15.69,
+  "2025": 20.77,
+  "2026": 15.46
+ },
+ "HK_last_month": "202609",
+ "HK_same_months_without_March": {
+  "2025": 11.79,
+  "2026": 14.11
+ },
+ "HK_same_months_2025": 17.99,
+ "growth_2026_EF": {
+  "ours, Jan-Oct 2026, middle values, shares of 2026 for five makers assumed": 745,
+  "ministry, over 1590 (Jan 2026) to 2592 (Sep 2026)": 1002
+ }
+}

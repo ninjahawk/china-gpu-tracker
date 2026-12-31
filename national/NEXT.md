@@ -1,6 +1,6 @@
 # Next steps, by how much each would narrow the answer
-1. **How the ministry itself counts.** The formula of its research institute is found (row K22). Open: does the ministry use it, with which speed per server, and is hardware retired after six years? Look for the forms of the national computing-power survey and the notes of the 2025 and 2026 industry reports. Then split by operator and province.
-2. **What is inside the customs excess.** Eight-digit codes from China's own statistics, monthly 2025 and 2026, by province. Mirror data of Taiwan for 2025 and 2026.
+1. **What is inside the 2026 imports.** Origin of 8471.50 and 8471.80 in 2026 (Comtrade's yearly 2026 data, due in the first half of 2027). Parts, 8473.30: 103.7 B USD in January to November 2026, 4.4 times the same months of 2025; is any of it AI boards or only memory? December bulletin: second half of January.
+2. **How the ministry adds up its figure.** It is called capacity in use, at FP16. Open: survey of centres or calculation, retirement, and the table for all provinces (institute report of September 2026, full text not found; mirrors or provincial press).
 3. **Ascend by model and year.** What Huawei's "over a million" counts; wafers, die sizes and memory stock as a second route (method 04 is still empty).
 4. **Largest Chinese clusters.** FP16 of the Zhengzhou system per card; first-hand records of Alibaba, ByteDance, Tencent, Huawei Cloud and the first Ascend 950 systems.
 5. **TPU units.** Revenue per TPU is an assumption and moves the US side most.
@@ -9,4 +9,4 @@
 8. **Inference cards of Huawei** (Ascend 310 family): no unit number found yet.
 9. **Board IDs on Gitee, ModelScope, GitLab and Hugging Face.** GitHub gives few posts for gaming cards.
 10. **Tenders** of provinces, universities and banks, with delivery notices, to get the first proven deliveries.
-11. Biren rows, Kunlunxin and full Iluvatar prospectuses, Moore Threads 2025 report. The missing outside review round.
+11. Kunlunxin and full Iluvatar prospectuses, Moore Threads 2025 report. The missing outside review round.

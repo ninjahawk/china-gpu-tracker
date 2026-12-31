@@ -36,3 +36,22 @@ One fresh automated reviewer, on the tag `freeze-v1.1`. Verdict: "stands with ch
 | mainland share missing | accepted for inference and workstation cards |
 | small makers counted in two tiers | accepted: Iluvatar and MetaX stay in the training group |
 | price range of workstation cards too narrow | accepted: 500 to 2,000 USD |
+
+## Round 6, customs months of 2026 (31 December 2026)
+One fresh automated reviewer, before the push. Verdict: "stands with changes". Text and answer: `r6-customs-prompt.txt`, `r6-customs-answer.md`. An outside reviewer (another company's model) was not reachable, so that round is still missing.
+
+| finding | answer |
+|---|---|
+| Hong Kong check compared different months | accepted: same months, March 2025 named, "points lower" removed |
+| the result implies a much faster flow in 2026, not said | accepted: stated in ANSWER.md and methods/02 as a result of the method |
+| same AI share for 2026 weakly supported | partly: the share stays as fixed beforehand; a run with 0.6 times the share is shown (13.3 instead of 12.8) |
+| share of the four origins too high | accepted: 0.40 to 0.70, mode 0.55 (amendment 15) |
+| departure from the rule not said in ANSWER.md | accepted |
+| six-year value outdated in methods/06 | accepted: marked as version 1.1 |
+| "in use" does not settle stock or shipments | accepted: left open, row Y08 named |
+| growth comparison mixes periods and scope | accepted: stated |
+| 127,000 was said in December, used for October | partly: the low end leaves room; the effect is below rounding |
+| no lag or own age for 2026 | accepted |
+| cards that need no licence sit inside the excess | AMD's sales taken off; the rest named as a limit |
+| small codes of 1.4 B above the 2025 value | noted, effect under 0.2 B |
+| old label for H200 in REPORT.md | accepted |

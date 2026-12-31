@@ -1,0 +1,63 @@
+| quantity | 10 % / median / 90 % |
+|---|---|
+| china_units_k | 3,292 / 4,665 / 6,604 |
+| china_EF_fp16 | 1,260 / 1,831 / 2,670 |
+| china_H100e_k | 1,274 / 1,850 / 2,698 |
+| china_H100e_geo_k | 1,780 / 2,550 / 3,659 |
+| china_H100e_mem_k | 2,836 / 4,020 / 5,700 |
+| hk_units_k | 37 / 58 / 78 |
+| abroad_units_k | 90 / 222 / 551 |
+| controlled_units_k | 3,854 / 5,343 / 7,424 |
+| controlled_EF | 1,798 / 2,537 / 3,627 |
+| us_units_k | 11,455 / 15,005 / 19,755 |
+| us_EF_fp16 | 18,723 / 24,360 / 31,802 |
+| us_H100e_k | 18,922 / 24,618 / 32,139 |
+| us_controlled_EF | 23,522 / 30,492 / 39,689 |
+| M1 | 8.41 / 13.31 / 21 |
+| M1_controlled | 7.73 / 12.02 / 18.53 |
+| M1_memory | 3.98 / 6.14 / 9.45 |
+| M1_geo | 5.81 / 9.04 / 14.05 |
+| M2 | 15.65 / 45 / 74 |
+| M2_if_unrecorded_larger_cluster | 7.81 / 24 / 53 |
+| customs_excess_2023_25_BUSD | 51 / 51 / 51 |
+| diverted_BUSD | 8.83 / 16.27 / 25 |
+| diverted_2026_BUSD | 2.54 / 4.77 / 7.54 |
+| imports_2026_four_origins_BUSD | 18.95 / 22 / 26 |
+| imports_2026_excess_BUSD | 16.71 / 20 / 23 |
+| DeepSeek_V3_days_us | 0.08 / 0.10 / 0.29 |
+| DeepSeek_V3_days_cn | 3.50 / 4.86 / 7.01 |
+| cluster_us_EF | 391 / 1,127 / 1,476 |
+| cluster_cn_EF | 16.41 / 24 / 33 |
+| us_nvidia_EF | 12,656 / 16,266 / 20,875 |
+| us_custom_EF | 5,255 / 7,875 / 11,998 |
+| domestic_units_k | 1,915 / 2,751 / 3,954 |
+| domestic_share_EF | 0.48 / 0.58 / 0.66 |
+| days_llama_all_us | 0.04 / 0.05 / 0.07 |
+| days_llama_all_cn | 0.47 / 0.69 / 1.00 |
+| days_llama_one_us | 0.85 / 1.12 / 3.21 |
+| days_llama_one_cn | 38 / 53 / 77 |
+
+| chip family (mainland) | units, thousand | EFLOP/s FP16 |
+|---|---|---|
+| A100 (2020-Jan 2023) | 135 / 203 / 305 | 42 / 63 / 95 |
+| A800 (FY24) | 79 / 125 / 195 | 25 / 39 / 61 |
+| H800, H100 legal (FY24) | 60 / 89 / 132 | 59 / 88 / 131 |
+| H20 | 796 / 1,133 / 1,616 | 118 / 168 / 239 |
+| H200 licensed | 20 / 39 / 68 | 20 / 39 / 68 |
+| AMD MI308 | 25 / 36 / 52 | 7.44 / 13.63 / 25 |
+| NVIDIA, not sold under licence | 110 / 243 / 494 | 148 / 337 / 701 |
+| Ascend to 2024 | 133 / 240 / 437 | 46 / 83 / 152 |
+| Ascend 2025 | 131 / 268 / 551 | 63 / 132 / 276 |
+| Ascend 2026 to Oct | 401 / 594 / 870 | 220 / 335 / 503 |
+| T-Head Zhenwu | 444 / 639 / 935 | 71 / 128 / 235 |
+| Cambricon cloud | 198 / 285 / 411 | 81 / 130 / 207 |
+| Kunlunxin P800 | 72 / 138 / 268 | 25 / 48 / 93 |
+| Hygon DCU | 120 / 239 / 475 | 37 / 77 / 161 |
+| MetaX, Moore Threads, Biren, Iluvatar | 135 / 237 / 415 | 29 / 56 / 106 |
+
+**china_units**: China model error (missed channels, bias) +0.94 [A]; share of China-booked and Chinese-made chips inside the mainland +0.12 [A]; T1 packages per stated Ascend unit +0.12 [A]; Ascend 2025, k +0.10 [A]; retirement per year -0.10 [A]; Hygon DCU T1, k +0.09 [A]; AI share of the unexplained customs excess +0.07 [A]
+**china_EF**: China model error (missed channels, bias) +0.87 [A]; AI share of the unexplained customs excess +0.23 [A]; diverted price per GPU with server, k$ -0.21 [R]; T1 packages per stated Ascend unit +0.14 [A]; Ascend 2025, k +0.12 [A]; share of China-booked and Chinese-made chips inside the mainland +0.11 [A]; their mean FP16 PF +0.09 [A]
+**M1**: China model error (missed channels, bias) -0.70 [A]; US model error +0.47 [A]; Broadcom revenue per TPU, k$ -0.20 [A]; AI share of the unexplained customs excess -0.19 [A]; diverted price per GPU with server, k$ +0.18 [R]; share of NVIDIA ex-China units inside the US +0.14 [A]; T1 packages per stated Ascend unit -0.11 [A]
+**M2**: FP16 PF per card, Sugon 8000 -0.38 [A]; share usable as one run (CN) -0.34 [A]; share of Colossus 2 usable as one run +0.34 [A]; GB300 third block running by 31 Oct +0.12 [R]; mean FP16 PF DCU -0.01 [A]; AI share of the unexplained customs excess -0.01 [A]; H20 share of China data-centre revenue FY25 +0.01 [A]
+
+{'china_units': 0.99, 'china_EF': 0.95, 'M1': 0.97, 'M2': 0.97}

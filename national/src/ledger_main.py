@@ -13,7 +13,7 @@ def r(id,side,ct,st,chip,tier,place,val,unit,date,what,src,quote,m,ov='',conf='h
     t=n(open(f'extracts/{src}.txt',errors='replace').read())
     for q in quote.split(' ... '):
         if n(q) not in t: print('MISSING',id,src,q[:80]); global bad; bad=1
-    rows.append(dict(zip(COL,[id,side,ct,st,chip,tier,place,val,unit,date,what,LOG.get(src,'?'),'2026-12-29' if id[0]=='K' else '2026-12-28',quote,m,ov,conf,sou])))
+    rows.append(dict(zip(COL,[id,side,ct,st,chip,tier,place,val,unit,date,what,LOG.get(src,'?'),{'K':'2026-12-29','Y':'2026-12-31'}.get(id[0],'2026-12-28'),quote,m,ov,conf,sou])))
 bad=0
 F='DOCUMENTED'
 r('N01','CN',F,'S1','NVIDIA, all products','T1-T4','CN-M+CN-HK',17108,'M USD','FY2025 (Feb 2024-Jan 2025)','revenue billed to China incl. Hong Kong','nvda-20250126','China (including Hong Kong) | 17,108','03','S1: contains H20')
@@ -89,6 +89,31 @@ r('K21','BOTH','SPEC','','RTX 4090, RTX 3090 Ti, RTX 2080 Ti','T4','','165.2; 80
 r('K22','CN','PARAM','S5','all AI servers','T1+T2','CN-M','sum over the last six years of AI servers shipped x average speed in that year','formula','Sep 2023','how the research institute of the ministry (CAICT) calculates national intelligent computing power','caict23','智能算力规模按照我国近 6 年 AI 服务器算力总量估算。我国智能算力=∑近六年（年 AI 服务器出货规模*当','06','method behind M01 and M02, if the ministry uses it','med: the ministry does not say that it uses this formula; the 2023 paper converts to FP32, the ministry states FP16','official institute')
 r('K23','CN','CHECK','S5','all intelligent computing','T1-T4','CN-M',788,'EFLOP/s FP16','30 Jun 2025','national intelligent computing capacity','m788','截至6月底，我国在用算力中心机架总规模达1085万标准机架，智能算力规模达788EFLOPS（FP16）','06','earlier value of M01','med','official via Xinhua')
 r('K24','CN','CHECK','S5','all intelligent computing','T1-T4','CN-M','over 1590','EFLOP/s, precision not stated','21 Jan 2026','national intelligent computing capacity','m1590','智能算力规模超过1590 EFLOPS','06','earlier value of M01','med','official via Xinhua')
+# session of 31 December 2026
+r('Y01','CN',F,'S1','NVIDIA H200 under licence','T1','CN-M+CN-HK','about 127000','chips','stated 17 Dec 2026','H200 sold to China under licence, sworn oral statement of the US Commerce Secretary; "just under 130,000" at another point; names no single delivery','luttr','They sold about 127,000 chips were sold under the H200 license ... only sold just under 130,000 of those chips','03','same chips as N07 and N08','high','transcript of the hearing')
+r('Y02','CN','CHECK','S1','H200 and MI325X','T1','CN','over 879000','chips approved, not delivered','May 2026','approvals by the US licensing office, stated by a House committee','cnbc1119','approved the sale of more than 879,000 AI chips to Chinese companies','03','contains Y01','med','named press on a committee document')
+r('Y03','CN','CHECK','S5','all intelligent computing','T1-T4','CN-M',1882,'EFLOP/s FP16','31 Mar 2026','national intelligent computing capacity','m1882','截至3月底，我国智能算力规模达1882 EFLOPS（FP16）','06','earlier value of M01','med','official, trade press')
+r('Y04','CN','CHECK','S5','all intelligent computing','T1-T4','CN-M',2592,'EFLOP/s FP16','30 Sep 2026','same figure as M01, here with its precision; 52 sites of over 10,000 cards','prov5','全国智能算力规模达2592EFLOPS（FP16），同比增长146%，万卡以上智算设施建成52个','06','same as M01','med','head of a ministry institute, named press')
+r('Y05','CN','CHECK','S5','all intelligent computing','T1-T4','CN-M',2185,'EFLOP/s FP16, in use','30 Jun 2026','the ministry institute calls the figure capacity in use, next to racks in use','peo912','在用标准机架达1556万架，在用智能算力规模达2185EFLOPS（FP16）','06','same as M02','high','official institute, party press')
+r('Y06','CN','CHECK','S5','all intelligent computing, Hebei','T1-T4','CN-M',556.1,'EFLOP/s, in use','Jun 2026','Hebei province, first in the country, 2.504 million racks in use','heb3','河北省在用智算规模556.1EFLOPS ... 在用标准机架250.4万架，均位居全国第一','06','inside M02','high','named press on the institute report')
+r('Y07','CN','CHECK','S5','all intelligent computing, regions','T1-T4','CN-M','east 55.9; centre 10.6; west 32.6; north-east 0.9','% of M02','30 Jun 2026','regional split of the national figure','miit-jun','其中东部、中部、西部、东北地区智算规模占全国比例分别是55.9%、10.6%、32.6%、0.9%','06','inside M02','high','official press conference')
+r('Y08','CN','CHECK','S5','all intelligent computing, eight national hubs','T1-T4','CN-M',1388,'EFLOP/s, built','2025','87.3 % of the national total, which makes that total 1,590','idx26b','家枢纽（含十大集群）已建成智算规模达 1388EFLOPS，占全国总规 ... 模比重达 87.3%','06','inside K24','high','official institute')
+r('Y09','CN','PARAM','S5','computing centres','-','CN-M','list of projects built, under construction and planned','survey','early 2025','how records reach the authorities: localities report every project upward','idx26b','设施系统性摸排工作，组织各地全面梳理上报已建、在建及拟建项目','06','','med','official institute; does not say that the national figure is the sum of this list')
+r('Y10','CN','CHECK','S5','all intelligent computing','T1-T4','CN-M','1590 (2025); 9800 (target 2030)','EFLOP/s','five-year plan 2026-2030','base value and target of the national plan; no definition given','plan155','智能算力规模（每秒百亿亿次浮点运算） 1590 9800','06','1590 same as K24','high','official plan')
+r('Y11','CN','CHECK','S5','China Unicom','T1-T4','CN-M','over 45','EFLOP/s, precision not stated','30 Jun 2026','operator total','op-2026','智算总规模超45EFLOPS','06','inside M02','med','trade press citing the report')
+r('Y24','CN','CHECK','S5','China Telecom','T1-T4','CN-M','70.8 own; 118.8 with connected','EFLOP/s, precision not stated','30 Sep 2026','operator total','op-2026','智算总规模超118.8EFLOPS，其中自有70.8EFLOPS','06','own part inside M01; connected part belongs to others','med','trade press citing the report')
+r('Y12','CN',F,'S2','Biren BR106','T1','CN-M','590 (2023); 9344 (2024); 2216 (first half 2025)','chips sold','2023 to Jun 2025','units sold per half-year or year','biren-prosp','BR106                  –         590    9,344      600    2,216','04','one of the four smaller makers','high')
+r('Y13','CN',F,'S2','Biren, all computing products','T1','CN-M',1168.1,'M CNY','first half 2026','revenue','biren-ir2026','1,168,117      58,150','04','one of the four smaller makers','high')
+r('Y14','CN','CHECK','','Moore Threads S6000, T1000','T1','CN-M',0,'units sold so far','29 Dec 2026','new training and inference chips announced; no sales revenue yet','mt-1229','该产品尚未形成销售收入','04','','high')
+r('Y15','CN','CHECK','','Hygon DCU-4G','T1','CN-M','samples only','','15 Dec 2026','new chip in customer sampling; no revenue at scale yet','hygon-1215','目前处于客 ... 户送样及生态适配阶段 ... 该产品尚未形成规模化销售收入','04','','high')
+fm=lambda x: f'{float(x):,.0f}'
+GM=[t for t in csv.DictReader(open('data/gacc_monthly.csv')) if t['table']=='14' and t['period'] in('202610','202611')]
+k=16
+for t in GM:
+    nm={'Central processing units':'processing units, HS 8471.50','Parts and accessories of automatic data processing machines':'parts and accessories, HS 8473.30','Automatic data processing machines and parts thereof':'computers and parts, total'}.get(t['line'])
+    if not nm: continue
+    q=t['line']+(' - - '+fm(t['value_kusd'])+' - '+fm(t['value_ytd_kusd']) if not t['qty'] else ' '+t['unit']+' '+' '.join(fm(t[c]) for c in('qty','value_kusd','qty_ytd','value_ytd_kusd')))
+    r(f'Y{k}','CN','CHECK','S1',nm,'T1-T4','CN-M',round(float(t['value_ytd_kusd'])/1e3),'M USD',f"Jan to {t['period'][4:]}/2026",'imports of China from all origins, own monthly customs bulletin','gacc14-'+t['period'][2:],q,'02','holds AI chips, general servers, networking, memory','high'); k+=1
 # customs rows straight from data/trade.csv
 T=list(csv.DictReader(open('data/trade.csv'))); PN={'490':'Taiwan','458':'Malaysia','484':'Mexico'}
 i=0

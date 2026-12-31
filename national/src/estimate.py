@@ -24,16 +24,25 @@ C['A800 (FY24)']=(fy24*sa*1e3/a100p,3.2,.312,2.0); C['H800, H100 legal (FY24)']=
 nondc=tri('China revenue outside data centre FY25, B$',3.0,4.1,5.8,'A from R N01,N02')
 h20s=tri('H20 share of China data-centre revenue FY25',.7,.85,.93,'A'); h20p=tri('H20 price to NVIDIA, k$',9,11,13,'R P02')
 C['H20']=(((17.108-nondc)*h20s+4.6+.06)*1e3/h20p,1.9,.148,4.0)
-h2=(tri('Hopper to China to Jul 2026, B$',.1,.4,.85,'R N08')+2.4)*1e3/tri('H200 price, k$',24,28,34,'A'); cnm=tri('share of licensed H200 inside mainland',.1,.35,.8,'A, press says most must stay outside')
+h2v=tri('Hopper to China to Jul 2026, B$',.1,.4,.85,'R N08')+2.4; h2=tri('H200 sold under licence, k',100,127,135,'R Y01'); cnm=tri('share of licensed H200 inside mainland',.1,.35,.8,'A, press says most must stay outside')
 C['H200 licensed']=(h2*cnm*(.3+.7*lag),.2,.9895,4.8)
 C['AMD MI308']=((.39+.10)*1e3/tri('MI308 price, k$',9,12,15,'A'),.8,tri('MI308 FP16 PF',.15,.25,.8,'A'),4.0)
 TR=[t for t in csv.DictReader(open('data/trade.csv')) if t['series']=='CN imports by partner' and (t['hs6'],t['partner']) in {('847180','490'),('847150','490'),('847150','458'),('847180','484'),('847150','484'),('847150','842'),('847180','842')}]
 yr=lambda y: sum(float(t['value_usd']) for t in TR if t['period']==str(y))/1e9
 base=sum(yr(y) for y in(2020,2021,2022))/3; excess=sum(yr(y)-base for y in(2023,2024,2025))
-legal=(fy24+(17.108-nondc)*h20s+4.6+.39)*tri('customs value over NVIDIA price for legal chips',1,1.15,1.4,'A')
-smv=np.maximum(excess-legal,0)*tri('AI share of the unexplained customs excess',.08,.4,.85,'A')+ln('diverted hardware Jan-Oct 2026, B$',.8,7,'A; no customs data for 2026')
+markup=tri('customs value over NVIDIA price for legal chips',1,1.15,1.4,'A')
+legal=(fy24+(17.108-nondc)*h20s+4.6+.39)*markup
+ais=tri('AI share of the unexplained customs excess',.08,.4,.85,'A')
+# PREREG amendment 13: January to October 2026 from China's own monthly bulletin (all origins)
+G={t['line']:float(t['value_ytd_kusd'])/1e6 for t in csv.DictReader(open('data/gacc_monthly.csv')) if t['table']=='14' and t['period']=='202610'}
+g50=G['Central processing units']; gtot=G['Automatic data processing machines and parts thereof']; grest=2*gtot-sum(G.values())
+v26=(g50+grest-tri('small codes inside the rest line, B$ a year',1.0,1.4,1.8,'R 2022-2025')*10/12)*tri('share of the four origins 2026',.40,.55,.70,'A, PREREG amendment 15; Comtrade 0.69 in 2024, 0.65 in 2025')
+ex26=v26-base*10/12; sm26=np.maximum(ex26-(h2v*cnm+.10)*markup,0)*ais
+if os.environ.get('LOWAI2026'): sm26=sm26*.6
+if os.environ.get('OLD2026'): sm26=ln('diverted hardware Jan-Oct 2026, B$',.8,7,'A; no customs data for 2026')
+smo=np.maximum(excess-legal,0)*ais; smv=smo+sm26
 smp=ln('diverted price per GPU with server, k$',35,83,'R E018 E033 E034')
-C['NVIDIA, not sold under licence']=(smv*1e3/smp,1.6,tri('their mean FP16 PF',.9,1.4,1.9,'A'),5.5)
+C['NVIDIA, not sold under licence']=((smo*sv(1.8)+sm26*(.7+.3*lag)*sv(.4))/sv(1.6)*1e3/smp,1.6,tri('their mean FP16 PF',.9,1.4,1.9,'A'),5.5)
 # domestic
 a26=1000*tri('Ascend 2026 above the stated million',1,1.1,1.3,'R H01')*tri('part shipped by 31 Oct',.7,.79,.86,'A')*(.8+.2*lag)
 t1=tri('T1 packages per stated Ascend unit',.5,.85,1,'A; H01 does not define its unit')
@@ -86,7 +95,7 @@ alt=ln('unrecorded larger Chinese cluster, EF',15,90,'A; scenario only, no recor
 M2=cl_us/cl_cn; M2alt=cl_us/np.maximum(cl_cn,alt)
 # ================= output =================
 out={'asof':'2026-10-31','china_units_k':q(cnU),'china_EF_fp16':q(cnF),'china_H100e_k':q(cnF/H),'china_H100e_geo_k':q(cnG),'china_H100e_mem_k':q(cnMem),'hk_units_k':q(hk),'abroad_units_k':q(ab),'controlled_units_k':q(cwU),'controlled_EF':q(cwF),
- 'us_units_k':q(usU),'us_EF_fp16':q(usF),'us_H100e_k':q(usF/H),'us_controlled_EF':q(uwF),'M1':q(M1),'M1_controlled':q(M1w),'M1_memory':q(Mmem),'M1_geo':q(Mgeo),'M2':q(M2),'M2_if_unrecorded_larger_cluster':q(M2alt),'customs_excess_2023_25_BUSD':[excess]*3,'diverted_BUSD':q(smv),'DeepSeek_V3_days_us':q(2.788e6*H/(cl_us*1e3*24)),'DeepSeek_V3_days_cn':q(2.788e6*H/(cl_cn*1e3*24)),'cluster_us_EF':q(cl_us),'cluster_cn_EF':q(cl_cn),
+ 'us_units_k':q(usU),'us_EF_fp16':q(usF),'us_H100e_k':q(usF/H),'us_controlled_EF':q(uwF),'M1':q(M1),'M1_controlled':q(M1w),'M1_memory':q(Mmem),'M1_geo':q(Mgeo),'M2':q(M2),'M2_if_unrecorded_larger_cluster':q(M2alt),'customs_excess_2023_25_BUSD':[excess]*3,'diverted_BUSD':q(smv),'diverted_2026_BUSD':q(sm26),'imports_2026_four_origins_BUSD':q(v26),'imports_2026_excess_BUSD':q(ex26),'DeepSeek_V3_days_us':q(2.788e6*H/(cl_us*1e3*24)),'DeepSeek_V3_days_cn':q(2.788e6*H/(cl_cn*1e3*24)),'cluster_us_EF':q(cl_us),'cluster_cn_EF':q(cl_cn),
  'by_chip':{k:{'units_k':q(U[k]),'EF':q(F[k])} for k in C},'us_nvidia_EF':q(nvF(us)*mu),'us_custom_EF':q(cuF(us,g_us)*mu),
  'domestic_units_k':q(sum(U[k] for k in list(C)[7:])),'domestic_share_EF':q(sum(F[k] for k in list(C)[7:])/cnF)}
 L=3.8e25 # Llama 3.1 405B, stated in its paper
@@ -98,7 +107,7 @@ S={'china_units':sens(cnU),'china_EF':sens(cnF),'M1':sens(M1),'M2':sens(M2)}
 va=lambda y:[sum(c*c for c,k,s in S[y] if s.startswith('A')),sum(c*c for c,k,s in S[y])]
 out['sensitivity']={k:[[round(c,2),n,s] for c,n,s in v] for k,v in S.items()}; out['assumption_share_of_top_variance']={k:round(va(k)[0]/va(k)[1],2) for k in S}
 out['inputs']={k:{'low':v[1],'high':v[2],'form':v[3],'basis':v[4]} for k,v in INP.items()}
-sfx='_nofactor' if os.environ.get('NOFACTOR') else ''
+sfx='_nofactor' if os.environ.get('NOFACTOR') else '_old2026' if os.environ.get('OLD2026') else '_lowai2026' if os.environ.get('LOWAI2026') else ''
 json.dump(out,open(f'data/estimate{sfx}.json','w'),indent=1,ensure_ascii=False)
 f=lambda v: ' / '.join(f'{x:,.0f}' if abs(x)>=20 else f'{x:,.2f}' for x in v)
 md=['| quantity | 10 % / median / 90 % |','|---|---|']+[f'| {k} | {f(v)} |' for k,v in out.items() if isinstance(v,list) and len(v)==3 and isinstance(v[0],float)]
